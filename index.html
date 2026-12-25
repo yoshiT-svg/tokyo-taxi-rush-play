@@ -2148,6 +2148,149 @@ th {
 .shtab .tot b {
   color: #7cfc7c;
 }
+
+/* ===== タブレット（10〜13インチ）：タッチのボタン・スティックを約1.28倍に（警視庁24時と同仕様を移植）。
+   判定は menu.js の isTablet()（タッチ操作で短辺600px以上・長辺900px以上）→ body.tablet。
+   右側の列（P・発射・ホーン）は alignCluster が実測で積み直すため、大きさだけ変えれば並びは自動でそろう */
+body.tablet #joyBase {
+  left: calc(36px + env(safe-area-inset-left));
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  width: 180px;
+  height: 180px;
+}
+body.tablet #joyKnob {
+  left: 51px;
+  top: 51px;
+  width: 78px;
+  height: 78px;
+}
+body.tablet #lookBase {
+  left: 23px;
+  top: 23px;
+  width: 133px;
+  height: 133px;
+}
+body.tablet #lookKnob {
+  left: 36px;
+  top: 36px;
+  width: 59px;
+  height: 59px;
+}
+body.tablet #lookKnob svg {
+  width: 38px;
+  height: 38px;
+}
+body.tablet .tb {
+  font-size: 15px;
+}
+body.tablet #tFire b {
+  font-size: 28px;
+}
+body.tablet #tHand.heli small {
+  font-size: 12px;
+}
+body.tablet #tHorn {
+  width: 72px;
+  height: 54px;
+  font-size: 22px;
+}
+body.tablet #boostBtn {
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+}
+body.tablet #tl {
+  min-width: 230px;
+  font-size: 12.5px;
+  padding: 7px 12px 8px;
+  border-radius: 14px;
+}
+body.tablet #guide {
+  padding: 4px 16px 4px 8px;
+  border-radius: 14px;
+}
+body.tablet #garrow {
+  font-size: 24px;
+  width: 32px;
+}
+body.tablet #gtext {
+  font-size: 14px;
+}
+body.tablet #gsub {
+  font-size: 11px;
+}
+body.tablet #area {
+  font-size: 15px;
+}
+body.tablet #msg {
+  font-size: 13px;
+  max-width: min(560px, 56vw);
+}
+@media (orientation: landscape) {
+  /* マイクラ風（標準）の乗車中 */
+  body.tablet #touch.mc #tUp {
+    right: calc(16px + env(safe-area-inset-right));
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    width: 92px;
+    height: 118px;
+    font-size: 15px;
+    border-radius: 22px;
+  }
+  body.tablet #touch.mc #tDown {
+    right: calc(120px + env(safe-area-inset-right));
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    width: 80px;
+    height: 74px;
+    font-size: 14px;
+    border-radius: 20px;
+  }
+  body.tablet #touch.mc #tHand {
+    width: 80px;
+    height: 40px;
+    font-size: 14px;
+  }
+  body.tablet #touch.mc #lookZone {
+    right: calc(201px + env(safe-area-inset-right));
+    bottom: calc(2px + env(safe-area-inset-bottom));
+    width: 180px;
+    height: 168px;
+  }
+  body.tablet #touch.mc #tFire {
+    width: 74px;
+    height: 74px;
+    font-size: 12px;
+  }
+  body.tablet #touch.mc #tHorn {
+    width: 62px;
+    height: 42px;
+    font-size: 19px;
+  }
+  /* 従来の操作（マイクラ風でない）の乗車中 */
+  body.tablet #touch:not(.mc) #tUp {
+    right: calc(16px + env(safe-area-inset-right));
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    width: 112px;
+    height: 144px;
+    font-size: 15px;
+  }
+  body.tablet #touch:not(.mc) #tDown {
+    right: calc(140px + env(safe-area-inset-right));
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    width: 98px;
+    height: 98px;
+    font-size: 16px;
+  }
+  body.tablet #touch:not(.mc) #tHand {
+    width: 98px;
+    height: 50px;
+    font-size: 15px;
+  }
+  body.tablet #touch:not(.mc) #tFire {
+    width: 84px;
+    height: 84px;
+    font-size: 13px;
+  }
+}
 </style>
 </head>
 <body>
@@ -2291,7 +2434,7 @@ th {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='70b7cf9921';window.__BUILD=BUILD_ID;
+const BUILD_ID='6d33c6e92a';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -38145,6 +38288,18 @@ function resize() {
   dark.height = cv.height;
   if (typeof resize3 === 'function' && gl) resize3();
   $('rot').style.display = isTouch && H > W ? 'flex' : 'none';
+  tabletCheck();
+}
+// タブレット（10〜13インチ）：タッチ操作で短い辺600px以上・長い辺900px以上。回転・サイズ変更のたびに見直す（警視庁24時と同仕様）
+function isTablet() {
+  const t = isTouch || (navigator.maxTouchPoints || 0) > 1;
+  return t && Math.min(W, H) >= 600 && Math.max(W, H) >= 900;
+}
+function tabletCheck() {
+  const on = isTablet();
+  document.body.classList.toggle('tablet', on);
+  joy.R = on ? 74 : 58; // 移動スティックの大きさに合わせる
+  look.R = on ? 51 : 40;
 }
 window.addEventListener('resize', resize);
 resize();
