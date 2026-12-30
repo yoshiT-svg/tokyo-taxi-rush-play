@@ -3,7 +3,7 @@
   "short_name": "東京タクシー",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "landscape",
   "background_color": "#05070d",
   "theme_color": "#0b0e18",
