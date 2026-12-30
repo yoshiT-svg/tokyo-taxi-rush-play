@@ -2567,7 +2567,7 @@ body.tablet #msg {
     <div style="opacity:.8">ベスト <span id="best">--</span>　車体 <span id="dmgtxt">0/14</span></div>
     <div id="iki" style="display:none"></div>
     <div class="dmg"><div id="dmgbar"></div></div>
-    <div id="tlBtns"><button id="pauseBtn" class="hb" aria-label="一時停止"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button><button id="viewBtn" class="hb">🎥</button><button id="footBtn" class="hb" aria-label="車を降りる・乗る" title="車を降りる・乗る（G）">🚶</button></div>
+    <div id="tlBtns"><button id="pauseBtn" class="hb" aria-label="一時停止"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button><button id="viewBtn" class="hb">🎥</button><button id="offBtn" class="hb" hidden title="終業（勤務終了）"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4v16M5 5h12l-2.5 4L17 13H5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>終業</button><button id="footBtn" class="hb" aria-label="車を降りる・乗る" title="車を降りる・乗る（G）">🚶</button></div>
   </div>
   <div id="guide"><div id="garrow">↑</div><div><div id="gtext">お客さんを探そう</div><div id="gsub"></div></div></div>
   <div id="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
@@ -2599,13 +2599,15 @@ body.tablet #msg {
     <div id="mRow"><span id="mBank"></span><span id="mTitle"></span></div>
     <div id="modeSel"><button data-m="shift">🕔 営業モード</button><button data-m="free">🚕 自由走行</button></div><div id="modeInfo"></div>
     <div id="daily"></div>
-    <div class="opts xo"><button class="b" id="garageBtn">🔧 ガレージ</button><button class="b" id="bookBtn">📖 スタンプ帳</button></div>
+    <div class="opts xo"><button class="b" id="guideBtn">📖 ガイド</button><button class="b" id="bookBtn">📖 スタンプ帳</button><button class="b" id="garageBtn">🔧 ガレージ</button></div>
     <div class="sect">VEHICLE / 車両</div>
     <div id="vsel"></div>
     <div class="sect">DIFFICULTY / 難易度</div><div id="diffSel"><button data-d="easy">イージー</button><button data-d="normal">ノーマル</button><button data-d="hard">ハード</button></div><div id="diffInfo"></div>
-    <div id="startWrap"><button class="b big" id="startBtn">▶ スタート</button><button class="b" id="quitBtn" hidden>🏠 終了してホームへ</button></div>
-    <div class="opts"><button class="b" id="viewMBtn">視点</button><button class="b" id="todBtn">時間帯</button><button class="b" id="qBtn">画質</button><button class="b" id="sndBtn">音</button><button class="b" id="ctrlBtn">操作</button><button class="b" id="sensBtn">ハンドル感度</button><button class="b" id="wxBtn">天気</button><button class="b" id="fsBtn">⛶ 全画面</button></div>
-    <details>
+    <div id="startWrap"><button class="b big" id="startBtn">▶ 出勤</button><button class="b" id="offMBtn" hidden>🏁 終業（勤務終了）</button><button class="b" id="quitBtn" hidden>🏠 終了してホームへ</button></div>
+    <div class="opts"><button class="b" id="viewMBtn">視点</button><button class="b" id="todBtn">時間帯</button><button class="b" id="qBtn">画質</button><button class="b" id="sndBtn">音</button><button class="b" id="ctrlBtn">操作</button><button class="b" id="sensBtn">ハンドル感度</button><button class="b" id="wxBtn">天気</button><button class="b" id="hapBtn">振動</button><button class="b" id="fsBtn">⛶ 全画面</button></div>
+    <div class="sect">RECENT RIDES / 最近の乗車</div>
+    <div id="records"></div>
+    <details id="guideBox">
       <summary>遊び方・操作</summary>
       <div>
       ・路上で<b>手を上げている人</b>（ミニマップの緑）の近くで止まると乗車。行き先（黄色の光の柱）で止まると到着。タイムを競う。<br>
@@ -2631,7 +2633,7 @@ body.tablet #msg {
       ・<b>戦車</b>：装甲車の3倍の強度。ぶつかった車は即大破し、自分は押されない。主砲（弾数無制限）で正面を砲撃。★5で警察戦車が出動し、主砲5発で撃破すると手配度が消える。<br>
       ・<b>🚀チート</b>：戦車以外は画面上部のロケットランチャーボタンでON。正面の照準へ発射し、当たった車は即大破。使用中に★5になると警察装甲車が出動（3発で撃破すると手配度が消える）。<br>
       ・<b>🎯照準</b>：主砲・ロケットは照準を360°回せて、上下（仰角 −18°〜+34°）にも動く。下に向けると手前の地面に着弾、上に向けると車の上を越えて建物の高い所を撃てる。PC＝マウスで狙った所（車・建物・地面）へ発射（Q / E 旋回、Z / X 上下、R で正面に戻す）、スマホ＝画面右側を左右スワイプで旋回・上下スワイプで仰角・タップで発射（ダブルタップで正面）、パッド＝右スティック（左右＝旋回・上下＝仰角）。<br>
-      ・<b>⏸一時停止</b>：左上のステータスモニター内の II ボタン（PCはP / Esc）。一時停止メニューの「🏠 終了してホームへ」を2回押すとホームに戻る（所持金は貯金に入る）。<br>
+      ・<b>⏸一時停止</b>：左上のステータスモニター内の II ボタン（PCはP / Esc）。<b>🏁終業</b>：左上の旗ボタン（2回押し）かホームの「🏁 終業（勤務終了）」で勤務を終える（営業モードは結果の新聞へ、自由走行はホームへ）。一時停止メニューの「🏠 終了してホームへ」を2回押してもホームに戻れる（所持金は貯金に入る）。<br>
       ・<b>💵買収</b>：★2以上で ¥10,000 払うと手配度を解除（人力車・横綱は不可）。所持金が足りなくても払える（マイナスになる）。<br>
       ・<b>🔧修理工場</b>：街に6か所（ミニマップの水色🔧）。ゆっくり入って止まると ¥5,000（倒壊させると値上がり）・3秒で全回復（ゲーム内は1分経過）。所持金が足りなくても修理できる。<br>
       ・<b>💸マイナスの所持金</b>：警察車両を破壊すると ¥0 に戻る。<br>
@@ -2651,8 +2653,6 @@ body.tablet #msg {
       <b>コントローラー</b>：マイクラ風は左スティック=移動（倒した向きへ走る）・右スティック=視点（動かしている間は照準も画面の中央へ）・R3=視点を戻す（RT / LT を押している間は左スティック=ハンドル）。クラシックは左スティック=ハンドル、RT=アクセル、LT=ブレーキ、A=サイド（ヘリは高度）、B=ホーン、Y=視点、X=時間帯、LB=発射、十字キー上=ブースト、右スティック=照準（旋回・上下）、START=一時停止。どちらも Select（ビュー）=全体マップ
       </div>
     </details>
-    <div class="sect">RECENT RIDES / 最近の乗車</div>
-    <div id="records"></div>
   </div>
 </div>
 <div id="garage" class="ov xov" hidden><div class="panel" id="garageBody"></div></div>
@@ -2704,7 +2704,7 @@ body.tablet #msg {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='c39b392d7c';window.__BUILD=BUILD_ID;
+const BUILD_ID='c83a28a203';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -42119,6 +42119,7 @@ function refreshLabels() {
   $('ctrlBtn').textContent = CTRLN[G.ctrl];
   $('touch').classList.toggle('mc', G.ctrl === 'mc');
   $('wxBtn').textContent = G.weather === 'rain' ? '☔ 雨' : '☀️ 晴れ';
+  $('hapBtn').textContent = G.haptic ? '📳 振動：ON' : '📳 振動：OFF';
 }
 const VMAXN = 720; // 速度バーの基準（スーパーカー＝満タン）
 function buildVsel() {
@@ -42187,9 +42188,11 @@ const MENU_SUB0 = $('menuSub').textContent;
 function refreshMenu() {
   refreshDiff();
   refreshLabels();
-  $('startBtn').textContent = G.started ? '▶ 再開' : '▶ スタート';
+  $('startBtn').textContent = G.started ? '▶ 再開' : '▶ 出勤';
   quitReset();
   $('quitBtn').hidden = !G.started;
+  $('offMBtn').hidden = !G.started;
+  $('offBtn').hidden = !G.started;
   $('records').innerHTML = ridesHTML(G.rides);
   $('mMoney').textContent = fmtYen(G.money);
   $('mMoney').classList.toggle('neg', G.money < 0);
@@ -42262,6 +42265,18 @@ $('wxBtn').onclick = () => {
   store.set('wx', G.weather);
   refreshLabels();
 };
+// 振動 ON/OFF（仕組みは core/base.js の HAP が G.haptic を見ている。東京シリーズ統一仕様でボタンだけ追加）
+$('hapBtn').onclick = () => {
+  G.haptic = !G.haptic;
+  store.set('hap', G.haptic);
+  refreshLabels();
+};
+// ガイドボタン：下の「遊び方・操作」を開いて見せる（東京シリーズ統一仕様のガイドボタン）
+$('guideBtn').onclick = () => {
+  const d = $('guideBox');
+  d.open = true;
+  d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
 $('sndBtn').onclick = () => {
   SND.init();
   if (G.sound && G.bgm) G.bgm = false;
@@ -42321,6 +42336,7 @@ $('startBtn').onclick = e => {
     spawnCustomer();
     showMsg('手を上げているお客さん（ミニマップの緑）を拾おう！', 3.5);
     $('hud').classList.add('on');
+    $('offBtn').hidden = false;
   } else {
     // 大破中でも「車両を変えて続ける」から確実に新車で再開できるように
     if (player.dead) respawn();
@@ -42381,6 +42397,45 @@ $('quitBtn').onclick = e => {
   showMsg('🏠 ホームに戻りました', 2);
   refreshExtras();
 };
+// 終業（勤務終了）：警視庁24時の「非番」に相当（東京シリーズ統一仕様）。
+// 左上の終業ボタンは2回押しで確定、ホームの終業ボタンは1回で確定。
+// 営業モード中は営業を締めて結果（新聞）へ、自由走行はホームへ戻る
+const OFFBTN_HTML = $('offBtn').innerHTML;
+var offT = 0;
+function offReset() {
+  clearTimeout(offT);
+  offT = 0;
+  const b = $('offBtn');
+  b.classList.remove('arm');
+  b.innerHTML = OFFBTN_HTML;
+}
+function offDuty(fromMenu) {
+  if (!G.started) return;
+  const b = $('offBtn');
+  if (fromMenu || !$('menu').hidden || b.classList.contains('arm')) {
+    offReset();
+    $('menu').hidden = true;
+    if (G.mode === 'shift' && SH.on && !SH.done) shiftEnd();
+    else {
+      SND.engine(0, false);
+      SND.siren(0);
+      goHome();
+      showMsg('🏁 終業しました', 2);
+      refreshExtras();
+    }
+    return;
+  }
+  b.classList.add('arm');
+  b.textContent = 'もう一度で終業';
+  clearTimeout(offT);
+  offT = setTimeout(offReset, 3000);
+}
+$('offBtn').onclick = e => {
+  e.preventDefault();
+  offDuty(false);
+  e.currentTarget.blur();
+};
+$('offMBtn').onclick = () => offDuty(true);
 function isFS() {
   return !!(document.fullscreenElement || document.webkitFullscreenElement);
 }
