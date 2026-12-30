@@ -2601,6 +2601,75 @@ body.tablet #msg {
 .vc .bst {
   margin-top: auto;
 }
+
+/* ===== ホーム画面の配置統一（警視庁24時 v91 の方式。2026-12-30）
+   ガイド／乗務日誌は横長バナー（見出し＋説明の小文字）。タブレット横向き・PCは左右2列：
+   左＝タイトル・説明・モード・開始・ガレージ・難易度・設定、右＝ガイド・乗務日誌・車両。
+   スマホは1列のまま */
+.guideB {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 8px 0 4px;
+  padding: 9px 10px;
+  font-size: 15px;
+  font-weight: 900;
+  background: linear-gradient(180deg, rgba(41, 121, 255, 0.35), rgba(21, 60, 160, 0.35));
+  border-color: rgba(130, 177, 255, 0.85);
+}
+.guideB small {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+.guideB.garageB {
+  background: linear-gradient(180deg, rgba(255, 176, 66, 0.28), rgba(160, 100, 16, 0.28));
+  border-color: rgba(255, 205, 110, 0.8);
+}
+#menu .vc {
+  background: linear-gradient(160deg, rgba(16, 26, 48, 0.62), rgba(8, 13, 26, 0.72));
+  border-color: rgba(130, 175, 230, 0.18);
+}
+#menu .vc.sel {
+  border-color: #ffd400;
+  background: linear-gradient(160deg, rgba(64, 52, 10, 0.55), rgba(24, 20, 8, 0.74));
+}
+.mpanel.wide {
+  width: min(1160px, 100%);
+  display: grid;
+  grid-template-columns: minmax(330px, 390px) minmax(0, 1fr);
+  column-gap: 26px;
+  align-items: start;
+  padding-right: calc(18px + env(safe-area-inset-right));
+}
+@media (min-width: 860px) and (min-height: 560px) {
+  #menu::after {
+    background: linear-gradient(
+      90deg,
+      rgba(3, 6, 14, 0.93) 0%,
+      rgba(3, 6, 14, 0.86) 50%,
+      rgba(3, 6, 14, 0.6) 100%
+    );
+  }
+}
+.mpanel.wide .mcolR {
+  padding-top: 4px;
+}
+.mpanel.wide .mcolR .guideB {
+  margin-top: 0;
+}
+.mpanel.wide #vsel {
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 8px;
+}
+.mpanel.wide #startWrap {
+  position: static;
+  margin: 8px 0 4px;
+  padding: 0;
+  background: none;
+}
 </style>
 </head>
 <body>
@@ -2648,10 +2717,13 @@ body.tablet #msg {
     <div id="mRow"><span id="mBank"></span><span id="mTitle"></span></div>
     <div id="modeSel"><button data-m="shift">🕔 営業モード</button><button data-m="free">🚕 自由走行</button></div><div id="modeInfo"></div>
     <div id="daily"></div>
-    <div class="opts xo"><button class="b" id="guideBtn">📖 ガイド</button><button class="b" id="bookBtn">📖 乗務日誌</button><button class="b" id="garageBtn">🔧 ガレージ</button></div>
-    <div class="sect">VEHICLE / 車両</div>
+    <button class="b guideB" id="guideBtn">📖 ガイド<small>遊び方・車両・役職・出来事・操作</small></button>
+    <button class="b guideB" id="bookBtn">📖 乗務日誌<small>通算の成績と、これまでの乗車の記録</small></button>
+    <div class="sect" id="secVeh">VEHICLE / 車両</div>
     <div id="vsel"></div>
-    <div class="sect">DIFFICULTY / 難易度</div><div id="diffSel"><button data-d="easy">イージー</button><button data-d="normal">ノーマル</button><button data-d="hard">ハード</button></div><div id="diffInfo"></div>
+    <div class="sect" id="secGarage">GARAGE / ガレージ</div>
+    <button class="b guideB garageB" id="garageBtn">🔧 ガレージ<small>強化・塗装・行灯（貯金で買える）</small></button>
+    <div class="sect" id="secDiff">DIFFICULTY / 難易度</div><div id="diffSel"><button data-d="easy">イージー</button><button data-d="normal">ノーマル</button><button data-d="hard">ハード</button></div><div id="diffInfo"></div>
     <div id="startWrap"><button class="b big" id="startBtn">▶ 出勤</button><button class="b" id="restartBtn" hidden>🆕 最初から<small>平ドライバーから</small></button><button class="b" id="offMBtn" hidden>🏁 終業（勤務終了）</button><button class="b" id="quitBtn" hidden>🏠 記録せずにホームへ</button></div>
     <div class="opts"><button class="b" id="viewMBtn">視点</button><button class="b" id="todBtn">時間帯</button><button class="b" id="qBtn">画質</button><button class="b" id="sndBtn">音</button><button class="b" id="ctrlBtn">操作</button><button class="b" id="sensBtn">ハンドル感度</button><button class="b" id="wxBtn">天気</button><button class="b" id="hapBtn">振動</button><button class="b" id="fsBtn">⛶ 全画面</button></div>
     <details id="guideBox">
@@ -2751,7 +2823,7 @@ body.tablet #msg {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='8d69ce6c18';window.__BUILD=BUILD_ID;
+const BUILD_ID='7af21ed75d';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -44848,6 +44920,7 @@ function resize() {
   if (typeof resize3 === 'function' && gl) resize3();
   $('rot').style.display = isTouch && H > W ? 'flex' : 'none';
   tabletCheck();
+  menuLayout();
 }
 // タブレット（10〜13インチ）：タッチ操作で短い辺600px以上・長い辺900px以上。回転・サイズ変更のたびに見直す（警視庁24時と同仕様）
 function isTablet() {
@@ -44859,6 +44932,52 @@ function tabletCheck() {
   document.body.classList.toggle('tablet', on);
   joy.R = on ? 74 : 58; // 移動スティックの大きさに合わせる
   look.R = on ? 51 : 40;
+}
+// ホーム画面：タブレットの横向き・PCは左右2列（左＝タイトル・出勤・ガレージ・難易度・設定、右＝ガイド・乗務日誌・車両）。スマホは1列のまま（警視庁24時 v91 の menuLayout を移植）
+const MENU_KIDS = [...document.querySelector('#menu .mpanel').children];
+const MENU_RIGHT = ['guideBtn', 'bookBtn', 'secVeh', 'vsel'];
+const MENU_LEFT = [
+  'mtop',
+  'menuSub',
+  'mRow',
+  'modeSel',
+  'modeInfo',
+  'daily',
+  'startWrap',
+  'secGarage',
+  'garageBtn',
+  'secDiff',
+  'diffSel',
+  'diffInfo',
+  'opts',
+  'guideBox'
+];
+const MENU_WIDE = '(min-width: 860px) and (min-height: 560px)';
+function menuLayout() {
+  const mp = document.querySelector('#menu .mpanel');
+  const wide = matchMedia(MENU_WIDE).matches;
+  if (wide === mp.classList.contains('wide')) return;
+  mp.classList.toggle('wide', wide);
+  if (!wide) {
+    mp.replaceChildren(...MENU_KIDS);
+    return;
+  }
+  const key = el => el.id || el.className.split(' ')[0];
+  const L = document.createElement('div'),
+    R = document.createElement('div');
+  L.className = 'mcol mcolL';
+  R.className = 'mcol mcolR';
+  const pick = (ids, box) =>
+    ids.forEach(id => {
+      const el = MENU_KIDS.find(e => key(e) === id);
+      if (el) box.appendChild(el);
+    });
+  pick(MENU_LEFT, L);
+  pick(MENU_RIGHT, R);
+  MENU_KIDS.forEach(e => {
+    if (!e.parentNode || e.parentNode === mp) L.appendChild(e); // 割り振りのない要素は左の最後に
+  });
+  mp.replaceChildren(L, R);
 }
 window.addEventListener('resize', resize);
 resize();
