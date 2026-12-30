@@ -2525,6 +2525,34 @@ body.tablet #msg {
     left: calc(252px + env(safe-area-inset-left));
   }
 }
+
+/* ===== 車両選択カードの大きさを統一（2026-12-30）
+   行ごとに一番背の高いカードへそろえ、カードの中身（サムネイル・名前・能力バー・BEST）も
+   位置を固定して、どの車両でも同じ大きさに見えるようにする */
+#vsel {
+  grid-auto-rows: 1fr;
+}
+.vc {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.vc .vth {
+  flex: none;
+}
+.vc .nm {
+  flex: none;
+  height: 18px;
+  line-height: 18px;
+  overflow: hidden;
+}
+.vc .st2 {
+  flex: none;
+}
+.vc .bst {
+  margin-top: auto;
+}
 </style>
 </head>
 <body>
@@ -2676,7 +2704,7 @@ body.tablet #msg {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='2e50833500';window.__BUILD=BUILD_ID;
+const BUILD_ID='f41f0085f4';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
