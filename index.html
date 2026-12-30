@@ -2291,6 +2291,240 @@ body.tablet #msg {
     font-size: 13px;
   }
 }
+
+/* ===== 混沌の東京：東京ニュース・選択の画面・新聞の結果・人事 ===== */
+#tlBtns #footBtn {
+  width: 30px;
+  padding: 0;
+  font-size: 13px;
+}
+#news {
+  position: absolute;
+  left: 50%;
+  top: calc(50px + env(safe-area-inset-top));
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: top;
+  max-width: min(520px, 62vw);
+  display: flex;
+  align-items: stretch;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  border-radius: 4px;
+  overflow: hidden;
+  opacity: 0;
+  transition: 0.22s;
+  background: rgba(246, 246, 248, 0.94);
+  color: #14161c;
+}
+#news.on {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+#news > b {
+  background: #0b4aa8;
+  color: #fff;
+  padding: 5px 9px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#news i {
+  font-style: normal;
+  background: #e02626;
+  border-radius: 2px;
+  padding: 0 4px;
+}
+#news > span {
+  padding: 5px 11px;
+}
+#news em {
+  font-style: normal;
+  background: #ffd400;
+  border-radius: 2px;
+  padding: 0 4px;
+  margin-right: 6px;
+}
+#news.on ~ #toast {
+  top: 62%;
+}
+#choice {
+  z-index: 11;
+  align-items: center;
+  justify-content: center;
+}
+#choice .panel {
+  width: min(600px, 94vw);
+  border-color: #ff5252;
+}
+#choice p {
+  margin: 4px 0 12px;
+  font-size: 13px;
+}
+.chs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.chs .b {
+  min-height: 62px;
+  font-size: 15px;
+}
+.chs small {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 400;
+  opacity: 0.85;
+  margin-top: 3px;
+}
+.paper {
+  background: #f1ecdd;
+  color: #1c1a16;
+  border-radius: 6px;
+  padding: 8px 14px 9px;
+  text-align: left;
+}
+.pmast {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 3px double #1c1a16;
+  font-size: 11px;
+}
+.pmast b {
+  font:
+    900 21px/1.25 "Hiragino Mincho ProN",
+    "Noto Serif JP",
+    "Yu Mincho",
+    serif;
+  letter-spacing: 0.22em;
+}
+.phead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.paper h2 {
+  font:
+    900 20px/1.3 "Hiragino Mincho ProN",
+    "Noto Serif JP",
+    "Yu Mincho",
+    serif;
+  color: #1c1a16;
+  margin: 5px 0 2px;
+}
+.paper .rank {
+  font-size: 46px;
+  width: 58px;
+  text-shadow: none;
+  color: #5c564a;
+}
+.paper .rank.rS {
+  color: #b8860b;
+}
+.paper .rank.rA {
+  color: #c0392b;
+}
+.paper .rank.rB {
+  color: #1f5fa8;
+}
+.paper .rank.rC {
+  color: #2f7d46;
+}
+.psub {
+  font-size: 11.5px;
+}
+.paper .shtab {
+  font-size: 12px;
+  margin-top: 5px;
+}
+.paper .shtab div {
+  border-color: rgba(0, 0, 0, 0.18);
+  padding: 2px;
+}
+.paper .shtab .tot b {
+  color: #1d7a34;
+}
+.pmeet {
+  font-size: 11.5px;
+  border-top: 1px solid #1c1a16;
+  margin-top: 6px;
+  padding-top: 4px;
+}
+.pmeet em {
+  font-style: normal;
+  font-weight: 900;
+}
+.pmeet .ok {
+  color: #1d7a34;
+}
+.pmeet .ng,
+.pmeet.dn b {
+  color: #b71c1c;
+}
+.pmeet.up b {
+  color: #b8860b;
+}
+.pnews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 11px;
+  margin-top: 4px;
+  opacity: 0.85;
+}
+.rkl {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.rkl .ok {
+  color: #7cfc7c;
+}
+.rpb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  margin: 3px 0;
+}
+.rpb span {
+  width: 92px;
+}
+.rpb i {
+  flex: 1;
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.rpb i b {
+  display: block;
+  height: 100%;
+}
+.rpb em {
+  font-style: normal;
+  width: 26px;
+  text-align: right;
+}
+.paper .shtab .tot span {
+  white-space: nowrap;
+}
+.paper .shtab .tot small {
+  display: block;
+  margin: 0;
+  text-align: right;
+  font-size: 10px;
+}
+.paper .shtab .tot {
+  align-items: flex-start;
+}
+/* タブレット：左上のパネルが大きいぶん、小さな表示を右へずらす */
+@media (orientation: landscape) {
+  body.tablet #xbar {
+    left: calc(252px + env(safe-area-inset-left));
+  }
+}
 </style>
 </head>
 <body>
@@ -2305,11 +2539,11 @@ body.tablet #msg {
     <div style="opacity:.8">ベスト <span id="best">--</span>　車体 <span id="dmgtxt">0/14</span></div>
     <div id="iki" style="display:none"></div>
     <div class="dmg"><div id="dmgbar"></div></div>
-    <div id="tlBtns"><button id="pauseBtn" class="hb" aria-label="一時停止"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button><button id="viewBtn" class="hb">🎥</button></div>
+    <div id="tlBtns"><button id="pauseBtn" class="hb" aria-label="一時停止"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button><button id="viewBtn" class="hb">🎥</button><button id="footBtn" class="hb" aria-label="車を降りる・乗る" title="車を降りる・乗る（G）">🚶</button></div>
   </div>
   <div id="guide"><div id="garrow">↑</div><div><div id="gtext">お客さんを探そう</div><div id="gsub"></div></div></div>
   <div id="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-  <div id="area"></div><div id="msg"></div><div id="banner"></div><div id="wasted">大破</div><canvas id="gauge"></canvas>
+  <div id="area"></div><div id="msg"></div><div id="news"></div><div id="banner"></div><div id="wasted">大破</div><canvas id="gauge"></canvas>
   <div id="xbar"></div><div id="toast"></div>
   <div id="mmHit" title="タップで東京全体マップ（M）"></div>
   <button id="cheatBtn" hidden aria-label="チート：ロケットランチャー" title="チート：ロケットランチャー"><svg viewBox="0 0 64 64"><defs><linearGradient id="rlT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f9a64"/><stop offset=".55" stop-color="#56603a"/><stop offset="1" stop-color="#343b22"/></linearGradient><linearGradient id="rlW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe68a"/><stop offset="1" stop-color="#c98a12"/></linearGradient></defs>
@@ -2354,6 +2588,13 @@ body.tablet #msg {
       ・<b>🚕ライバル</b>：桃色のタクシーが同じお客さんを狙ってくることがある。先に乗せれば +¥600。<br>
       ・<b>🌃街の出来事</b>：⛈ゲリラ豪雨（運賃1.3倍）・🎆花火大会（チップ）・🚧工事の通行止め（ミニマップの赤い✖）・🚃終電ラッシュ（お客さんが近くに。運賃1.3倍）。<br>
       ・<b>🏦貯金と🔧ガレージ</b>：所持金はホームに戻るか営業を終えると貯金に。エンジン・タイヤ・車体の強化、塗装、行灯に使える。<b>📖スタンプ帳</b>：お客さんを乗せて名所の前を通るとスタンプ。称号と<b>📅今日のお題</b>（毎日1つ、達成で貯金 +¥5,000）もある。<br>
+      ・<b>💼役職と給料</b>：平ドライバーから社長まで7段階。運んだ人数・売上・★5・無事故・スタンプの実績で、営業のあとに昇進する（役職手当が増え、新しい車両・塗装・行灯が解放。営業ランクの目標も上がる）。営業4回で1か月。月のノルマを達成するとボーナス。逮捕・大破・苦情などで<b>始末書</b>がたまると、月末の評価会議で降格もある。<br>
+      ・<b>🏢表と🌑裏の評判</b>：警察官・消防士を助けると表の評判（運賃アップ）、組の幹部を運ぶと裏の評判（みかじめ料が安くなる）が上がり、乗ってくるお客さんや事件の起き方が変わる。<br>
+      ・<b>🕴👮👨‍🚒新しいお客さん</b>：組の幹部（高額。手配度が上がり、ライバル組に襲われることも）・警察官（送ると手配度が下がる。違反は1回まで）・消防士（火災現場へ急行。早いほどボーナス）・逃げてきた人。<br>
+      ・<b>🚶徒歩と🔫拳銃</b>：左上の🚶（PC＝G、パッド＝十字キー下）で車を降りる。スティックで歩き、発射ボタンで拳銃（近くの敵を自動でねらう。PCはマウス）。発砲すると手配度が上がるが、襲われたときの反撃は<b>正当防衛</b>で上がらない。関係のない人や車に当てると罪になる。🚕で車に戻る。<br>
+      ・<b>⚔️襲撃・強盗</b>：客を装った強盗・ライバル組・車両強奪。逃げる／戦う／金を渡すから選ぶ。<br>
+      ・<b>🔥火災と倒壊</b>：砲撃・車の爆発・火災で建物が燃え、上の階や隣へ燃え広がって崩れる（名所も）。しばらくすると消防車が来て消火する。自分のせいで倒壊させると、賠償金・手配度・修理費の値上がり。燃えている地区はお客さんが減る。<br>
+      ・<b>🔫🔥🚔大きな出来事</b>：ヤクザの抗争（流れ弾に注意）・ビル火災・大規模な検問（青い🚔は時速40km以下で）。<b>東京ニュース</b>の速報には、自分が起こした事件ものる。<br>
       ・衝突ダメージ：車1／バイク・自転車1/2／歩行者1/3。大破までの回数と警察の厳しさは難易度で変わる。<br>
       ・<b>最高時速</b>：スーパーカー360km・バイク／EVピックアップ250km・タクシー／ハマー180km・装甲車120km・人力車100km（江戸っ子魂MAX）・戦車／横綱80km。警察はパトカー100km・白バイ160kmなので、速い車なら振り切れる。<br>
       ・<b>スーパーカー</b>：最速・強力なブレーキ。ただし強度はタクシーと同じ。<b>EVピックアップ</b>：静かな電動で加速が鋭く、強度は装甲車とハマーの間。<br>
@@ -2364,7 +2605,7 @@ body.tablet #msg {
       ・<b>🎯照準</b>：主砲・ロケットは照準を360°回せて、上下（仰角 −18°〜+34°）にも動く。下に向けると手前の地面に着弾、上に向けると車の上を越えて建物の高い所を撃てる。PC＝マウスで狙った所（車・建物・地面）へ発射（Q / E 旋回、Z / X 上下、R で正面に戻す）、スマホ＝画面右側を左右スワイプで旋回・上下スワイプで仰角・タップで発射（ダブルタップで正面）、パッド＝右スティック（左右＝旋回・上下＝仰角）。<br>
       ・<b>⏸一時停止</b>：左上のステータスモニター内の II ボタン（PCはP / Esc）。一時停止メニューの「🏠 終了してホームへ」を2回押すとホームに戻る（所持金は貯金に入る）。<br>
       ・<b>💵買収</b>：★2以上で ¥10,000 払うと手配度を解除（人力車・横綱は不可）。所持金が足りなくても払える（マイナスになる）。<br>
-      ・<b>🔧修理工場</b>：街に6か所（ミニマップの水色🔧）。ゆっくり入って止まると ¥5,000・3秒で全回復（ゲーム内は1分経過）。所持金が足りなくても修理できる。<br>
+      ・<b>🔧修理工場</b>：街に6か所（ミニマップの水色🔧）。ゆっくり入って止まると ¥5,000（倒壊させると値上がり）・3秒で全回復（ゲーム内は1分経過）。所持金が足りなくても修理できる。<br>
       ・<b>💸マイナスの所持金</b>：警察車両を破壊すると ¥0 に戻る。<br>
       ・<b>🌳森（公園）</b>：代々木公園・新宿御苑・上野公園・日比谷公園の緑地に入ると手配度リセット。警察車両は中に入れない。<br>
       ・<b>🙋お客さん</b>：🙂普通・⚡急ぎ・🛡慎重・🎢スリル好き・👴お年寄り・📸外国人観光客・💎セレブの7種類（手を上げた吹き出しのアイコン）。乗る車との相性で喜んだり嫌がったりする（例：セレブはスーパーカーに大喜びでチップ、お年寄りはバイクや戦車が苦手）。速く走りすぎると「腰が抜けた」と減点、スリル好きは時速200km超えで大喜び。<br>
@@ -2378,7 +2619,7 @@ body.tablet #msg {
       ・<b>警察</b>：パトカーの近くで信号無視・事故を起こすと手配度★。★1〜3は逃げ切れる。★4以上は検問も。止まって囲まれると逮捕。見えない所に隠れて★が点滅し終わるまで逃げろ。<br>
       <b>スマホ（🕹 操作：マイクラ風）</b>：<b>左スティック＝移動</b>。倒した向き（画面で見た向き）へ車が向きを変えて走り、倒す量でスピードが変わる。手前に倒すとブレーキ→バック。右下の<b>▲（アクセル）・▼（ブレーキ／バック）・P（サイド）</b>のボタンも使える（ボタンを押している間は左スティックの左右がハンドル）。ボタンの内側の半透明の<b>視点スティック</b>。左右で車の周りを回り込み、上に倒すと低く遠くまで、下に倒すと上から見下ろす。ダブルタップで車の後ろの視点に戻る（しばらく触らずに走ると自動で戻る）。<b>大砲・ロケットは狙いたい所を画面でタップ</b>（なぞると照準がついてくる）して、視点スティックのすぐ上の発射ボタンで撃つ。画面を2本指で広げる／つまむと拡大・縮小。右上のミニマップをタップ＝東京全体マップ（約3.5秒、もう一度タップで閉じる）。<br>
       <b>スマホ（🕹 操作：クラシック）</b>：画面左側のどこでも指を置くとジョイスティック。左右でハンドル、上に倒すとアクセル、下でブレーキ。右のボタン（▲／▼）でもアクセル／ブレーキ。照準は画面右側をスワイプ。右上のミニマップをタップ＝全体マップ。<br>
-      <b>PC</b>：↑↓←→ / WASD、Space=サイド（ヘリは高度）、H=クラクション、F / Enter / クリック=発射、マウス・Q / E・Z / X=照準（旋回・上下）、R=照準を正面、N / Shift=ブースト、B=買収、C=視点、画面をドラッグ=視点を回す（武器があるときは右ドラッグ）、ホイール=拡大・縮小、V=視点を戻す、M=全体マップ、P / Esc=一時停止<br>
+      <b>PC</b>：↑↓←→ / WASD、Space=サイド（ヘリは高度）、H=クラクション、F / Enter / クリック=発射、マウス・Q / E・Z / X=照準（旋回・上下）、R=照準を正面、N / Shift=ブースト、B=買収、C=視点、画面をドラッグ=視点を回す（武器があるときは右ドラッグ）、ホイール=拡大・縮小、V=視点を戻す、M=全体マップ、G=車を降りる・乗る、P / Esc=一時停止<br>
       <b>コントローラー</b>：マイクラ風は左スティック=移動（倒した向きへ走る）・右スティック=視点（動かしている間は照準も画面の中央へ）・R3=視点を戻す（RT / LT を押している間は左スティック=ハンドル）。クラシックは左スティック=ハンドル、RT=アクセル、LT=ブレーキ、A=サイド（ヘリは高度）、B=ホーン、Y=視点、X=時間帯、LB=発射、十字キー上=ブースト、右スティック=照準（旋回・上下）、START=一時停止。どちらも Select（ビュー）=全体マップ
       </div>
     </details>
@@ -2388,6 +2629,7 @@ body.tablet #msg {
 </div>
 <div id="garage" class="ov xov" hidden><div class="panel" id="garageBody"></div></div>
 <div id="book" class="ov xov" hidden><div class="panel" id="bookBody"></div></div>
+<div id="choice" class="ov" hidden><div class="panel" id="choiceBody"></div></div>
 <div id="result" class="ov" hidden><div class="panel res" id="resBody"></div></div>
 <div id="loading"><svg id="ldart" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>
 <linearGradient id="lsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b24"/><stop offset=".45" stop-color="#2a1747"/><stop offset=".72" stop-color="#8a2e5a"/><stop offset=".86" stop-color="#ff7a45"/><stop offset="1" stop-color="#ffc27a"/></linearGradient>
@@ -2434,7 +2676,7 @@ body.tablet #msg {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='6d33c6e92a';window.__BUILD=BUILD_ID;
+const BUILD_ID='2e50833500';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -4725,6 +4967,43 @@ const VEH = {
     color: '#e8b796',
     draw: 'yoko'
   },
+  // 役職で解放（rk：JOBS の番号）。hpK：大破までの回数（タクシーの何倍か）
+  hire: {
+    name: '黒塗りハイヤー',
+    sn: 'ハイヤー',
+    l: 50,
+    w: 21,
+    max: 440,
+    acc: 300,
+    turn: 3.2,
+    grip: 8.2,
+    mass: 1.3,
+    hp: 18,
+    hpK: 1.3,
+    brk: 1.2,
+    color: '#0d0e12',
+    draw: 'taxi',
+    hire: 1,
+    rk: 3
+  },
+  boss: {
+    name: '社長専用車',
+    l: 60,
+    w: 22,
+    max: 560,
+    acc: 380,
+    turn: 3,
+    grip: 8.6,
+    mass: 1.8,
+    hp: 26,
+    hpK: 1.9,
+    brk: 1.4,
+    color: '#f0ece0',
+    draw: 'taxi',
+    hire: 1,
+    boss: 1,
+    rk: 6
+  },
   // 馬：馬小屋（北東・南西の角）でだけ乗れる。最高100km/h。耐久が0になると爆発せずに逃げ出す（sim/horses.js）
   horse: {
     name: '馬',
@@ -4767,7 +5046,7 @@ const HELI_FARE = 2.2, // ヘリの料金メーターは車の2.2倍の速さで
 // メニューで選べる自車か（馬・ヘリはその場所でだけ乗れる。保存値の確かめにも使う）
 function vehPickable(k) {
   const s = VEH[k];
-  return !!s && !s.at;
+  return !!s && !s.at && !(s.rk > (G.rank || 0));
 }
 const YOKO_KMH = 5 / KMH,
   YOKO_MAXB = 12; // ぶちかまし1回で+5km/h、12回で最高80km/h
@@ -6165,6 +6444,7 @@ Object.assign(G, {
   busts: 0
 });
 G.night = G.tod === 2;
+G.rank = (store.get('pg', null) || {}).rk || 0; // 役職（解放される車両）
 if (!VEH[G.vehKey] || !vehPickable(G.vehKey)) G.vehKey = 'taxi'; // 馬・ヘリは保存されていても初めはタクシー
 const WNT = {
   stars: 0,
@@ -6256,6 +6536,7 @@ function setLane(v, i, j, d, s0) {
     const e = rivalTurn(v, ni, nj, d);
     if (e != null) d2 = e;
   }
+  if (v.ftruck && opts.length) d2 = ftNext(v, ni, nj, opts); // 消防車（sim/fire_crew.js）
   v.next = d2;
   const rel = (d2 - d + 4) & 3;
   v.blink = rel === 1 ? 1 : rel === 3 ? 3 : 0;
@@ -6852,6 +7133,8 @@ const CAFF = {
   tank: [-1, 0, -1, 2, -2, 2, -2],
   yokozuna: [1, -1, -1, 2, 2, 2, -1],
   horse: [1, -2, 1, 1, 1, 2, 1],
+  hire: [1, 1, 2, -1, 2, 1, 2],
+  boss: [1, 1, 1, 0, 1, 2, 2],
   heli: [1, 2, -1, 2, -2, 2, 2]
 };
 // 効果の大きさ
@@ -7187,6 +7470,171 @@ const TITLES = [
   ['t16', '東京制覇', 'stampN', 17, '名所スタンプを全部集める']
 ];
 
+// 【調整値】混沌の東京（2026-12-30）：徒歩と拳銃・襲撃・火災と消防車・役職と給料・評判・追加の出来事とお客さん
+const FOOTSPEC = {
+  name: '徒歩',
+  l: 9,
+  w: 9,
+  max: 112,
+  max0: 112,
+  acc: 200,
+  turn: 13,
+  grip: 9,
+  mass: 0.2,
+  hp: 100,
+  color: '#1b2440',
+  draw: 'foot'
+};
+const FOOTC = {
+  cd: 0.34, // 拳銃の発射間隔（秒）
+  range: 380,
+  dmg: 22, // 襲ってきた相手（体力100）への1発
+  heat: 2, // 発砲の罪の重さ
+  heal: 5, // しばらく撃たれないと戻る体力（毎秒）
+  fee: 3000 // 倒れたときの治療費
+};
+const RAIDC = {
+  robP: 0.05, // ふつうのお客さんが強盗の確率
+  jackP: 0.05, // 空車で止まっているとき、毎秒の車両強奪の確率（3.5秒止まってから）
+  gangP: 0.45, // 幹部を乗せたとき、ライバル組に襲われる確率
+  cool: 100, // 次の襲撃までの最短（秒）
+  pay: 0.3, // 金を渡す：所持金の割合
+  lose: 0.5, // 負け・逃げ切れないとき
+  gangPay: 8000,
+  shake: 15, // 強盗を振り落とす制限時間（秒）
+  flee: 28, // ヤクザの車から逃げ切る時間（秒）
+  win: { rob: 8000, gang: 12000, jack: 6000 },
+  fee: 5000 // 車を奪われたときの代車の手数料
+};
+// 消防車：台数・出てくる距離・出火から来るまでの秒・速さ・止まる距離・着かない時の秒・一度に消す区画・消す強さ・見る距離
+const YR = {
+  ft: { max: 2, from: [700, 1700], wait: 22, sp: 270, near: 150, lim: 70, cells: 7, pw: 0.017, see: 1700 }
+};
+// 破壊の代償：倒壊の賠償金（ビル・名所）、修理費の上がり方（1棟ごと）と上限、客足が減る範囲
+const RUINC = { bill: 10000, billLm: 50000, rep: 0.5, repMax: 4, empty: 620 };
+// ===== 役職：昇進の条件（通算の記録）・役職手当（売上への上乗せ）・営業ランクの目標の倍率・月のノルマ（4営業分）・解放されるもの
+const JOBS = [
+  { n: '平ドライバー', add: 0, goal: 1, quota: 50000, need: {} },
+  { n: '主任', add: 0.05, goal: 1.05, quota: 62000, need: { rides: 10, sales: 30000 }, un: '塗装「若葉」' },
+  {
+    n: '係長',
+    add: 0.1,
+    goal: 1.1,
+    quota: 75000,
+    need: { rides: 25, sales: 100000, s5: 5 },
+    un: '塗装「藍」・行灯「だるま」'
+  },
+  {
+    n: '課長',
+    add: 0.2,
+    goal: 1.15,
+    quota: 90000,
+    need: { rides: 50, sales: 250000, safeBest: 4, stampN: 5 },
+    un: '車両「黒塗りハイヤー」'
+  },
+  {
+    n: '部長',
+    add: 0.3,
+    goal: 1.2,
+    quota: 105000,
+    need: { rides: 90, sales: 500000, s5: 25, stampN: 9 },
+    un: '塗装「螺鈿」・行灯「金の鯱」'
+  },
+  {
+    n: '専務',
+    add: 0.45,
+    goal: 1.25,
+    quota: 120000,
+    need: { rides: 140, sales: 900000, safeBest: 8, stampN: 13 },
+    un: '塗装「白金」'
+  },
+  {
+    n: '社長',
+    add: 0.6,
+    goal: 1.3,
+    quota: 140000,
+    need: { rides: 200, sales: 1500000, s5: 70, stampN: 17 },
+    un: '車両「社長専用車」'
+  }
+];
+const NEEDN = {
+  rides: '運んだ人数',
+  sales: '通算売上',
+  s5: '★5',
+  safeBest: '無事故の連続',
+  stampN: '名所スタンプ'
+};
+const MONTHC = { shifts: 4, bonus: 0.2, demote: 5, warn: 3, hold: 3 }; // 1か月の営業回数・達成ボーナス（ノルマの割合）・降格になる始末書の枚数・注意・降格後に昇進できない営業数
+PAINTS.push(
+  ['wakaba', '若葉', '#8fbf3f', 4000, 1],
+  ['ai', '藍', '#1f3f74', 4000, 2],
+  ['raden', '螺鈿', '#3f8f9a', 12000, 4],
+  ['platinum', '白金', '#d8dde6', 60000, 5]
+);
+PAINTABLE.push('hire');
+LAMPS_T.push(['daruma', '🎎だるま', 9000, 2], ['shachi', '🐟金の鯱', 20000, 4]);
+// ===== 評判（0〜100）：表＝会社の評判、裏＝裏社会での評判
+const REPC = {
+  police: 6,
+  fire: 8,
+  yakuza: 9, // 送り届けて成功したとき
+  fare: 0.15, // 表の評判100で運賃 +15%
+  half: 40,
+  free: 75 // 裏の評判：これ以上でみかじめ料が半額・顔パス
+};
+Object.assign(VIPS, {
+  yakuza: {
+    ic: '🕴',
+    n: '組の幹部',
+    base: 'celeb',
+    d: '高額の運賃とチップ。乗せると手配度が上がり、ライバル組に襲われることも',
+    tip: 7000
+  },
+  police: {
+    ic: '👮',
+    n: '警察官',
+    base: 'careful',
+    d: '送り届けると手配度が下がる。同乗中の違反は見逃してくれない（1回まで）',
+    tip: 1500
+  },
+  fire: {
+    ic: '👨‍🚒',
+    n: '消防士',
+    base: 'hurry',
+    d: '火災現場へ急行！ 早く着くほどボーナス、延焼も食い止められる',
+    tip: 5000
+  },
+  flee: {
+    ic: '😱',
+    n: '逃げてきた人',
+    base: 'hurry',
+    d: 'とにかく遠くへ。撃たれず・ぶつけずに運べば謝礼',
+    tip: 2500
+  }
+});
+Object.assign(EVENTS, {
+  turf: {
+    ic: '🔫',
+    n: 'ヤクザの抗争',
+    d: '流れ弾に注意（ミニマップの赤い💥）。逃げる人・幹部・警察官が現れやすい',
+    dur: 48
+  },
+  fire: { ic: '🔥', n: 'ビル火災', d: '消防士を乗せて現場へ急げ。燃えている地区は客足が減る', dur: 70 },
+  check: {
+    ic: '🚔',
+    n: '大規模な検問',
+    d: '青い🚔は時速40km以下でゆっくり。手配中や訳ありの客は避けよう',
+    dur: 60
+  }
+});
+TITLES.push(
+  ['t17', '炎の送迎人', 'v_fire', 3, '消防士を3回間に合わせる'],
+  ['t18', '署長の信頼', 'v_police', 3, '警察官を3回無事に送る'],
+  ['t19', '裏社会の足', 'v_yakuza', 3, '組の幹部を3回送り届ける'],
+  ['t20', '街の用心棒', 'raidWin', 5, '襲撃を5回返り討ちにする'],
+  ['t21', '社長の椅子', 'rankMax', 6, '社長まで昇進する']
+);
+
 // 経路探索・見通し・公園の進入禁止・人の当たり判定（旧 sim/police.js の共通部分）
 // 2点の間に建物があるか（見通し）
 const tmpO = [];
@@ -7406,6 +7854,19 @@ function addHeat(h, why, msg) {
 }
 function crime(why, h, force) {
   if (G.time < WNT.grace) return;
+  // 警察官が同乗している：違反はぜんぶ見られている（1回目は注意だけ）
+  if (ride.state === 'ride' && ride.vip === 'police' && !(ride.copT > G.time)) {
+    ride.copT = G.time + 3;
+    ride.cop = (ride.cop || 0) + 1;
+    floatText(
+      player.x,
+      player.y - 46,
+      ride.cop > 1 ? '現行犯だ！ 応援を呼ぶ！' : 'おい、いまのは違反だぞ！',
+      '#9fd0ff'
+    );
+    if (ride.cop > 1) force = true;
+    else if (!force) return;
+  }
   if (force) {
     addHeat(h, why);
     return;
@@ -7816,6 +8277,10 @@ function busted() {
   store.set('money', G.money);
   G.busts++;
   comboBreak('逮捕');
+  demerit(1, '逮捕');
+  repAdd('o', -4);
+  newsAdd('タクシー運転手を逮捕　無謀運転などの疑い', true);
+  if (isFoot()) footEnter(true); // 徒歩で捕まったら車に戻して出直し
   SH.holdT = G.time + 3;
   PG.safeRun = 0;
   for (let k = vehicles.length - 1; k >= 0; k--)
@@ -7830,6 +8295,7 @@ function busted() {
   player.vx = player.vy = 0;
   const hadRide = ride.state === 'ride';
   if (hadRide) {
+    vipEnd();
     ride.state = 'empty';
     ride.dest = null;
   }
@@ -7864,6 +8330,10 @@ function addDent(v, nx, ny) {
 }
 const SAY_HIT = ['ちょっと！', 'きゃあ！', 'うわっ！', '運転荒すぎ！', '大丈夫なの!?', 'ひぃっ！'];
 function damagePlayer(amt, nx, ny, kind) {
+  if (isFoot() && !player.dead) {
+    footHurt(kind === 'shot' ? 14 : kind === 'boom' ? 42 : clamp(amt * 22, 5, 45), player.x, player.y);
+    return;
+  }
   if (player.dead || player.burning || G.repair) return;
   if (isHeli(player) && !heliHitOK(kind)) return; // 空のヘリには車・爆発・拳銃が届かない（高さによる）
   // 乗車中の記録（最近の乗車の1行表示に使う）：kind 'shot' はヤクザの拳銃
@@ -7956,6 +8426,13 @@ function wreckPlayerVeh() {
   if (p.dead) return;
   comboBreak('大破');
   PG.safeRun = 0;
+  if (!isFoot(p)) demerit(1, '大破事故');
+  if (isFoot(p)) {
+    // 止めていた車が爆発した
+    p.dead = true;
+    if (ride.state === 'ride') ride.state = 'fail';
+    return;
+  }
   if (p.spec.draw === 'horse') {
     horseBolt();
     return;
@@ -8007,6 +8484,7 @@ function damageNPC(v, amt, nx, ny, byPlayer) {
 function explode(x, y, src, noPlayerBlast) {
   SND.boom(x, y);
   if (src) src.deadAt = G.time;
+  explodeIgnite(x, y, src, !!(src && src !== player && G.time - src.byP < 6)); // 建物に燃え移る（sim/fire_crew.js）
   G.shake = Math.max(G.shake, 18);
   const heavy = !!(src && (src.ptank || src.parmor));
   const byPl = !!(src && src !== player && G.time - src.byP < 6);
@@ -8171,8 +8649,10 @@ function edokko(amt, why) {
 }
 
 // 自車の物理（加速・ハンドル・サスペンション・壁衝突・脱出）。ヘリは sim/heli.js、馬の歩様もここ
-function newPlayer(x, y, a) {
-  const s = VEH[G.vehKey];
+// spec：徒歩（FOOTSPEC）など、G.vehKey 以外で作るとき
+function newPlayer(x, y, a, spec) {
+  if (!spec) footDrop();
+  const s = spec || VEH[G.vehKey];
   player = {
     isPlayer: true,
     kind: s.draw,
@@ -8318,6 +8798,10 @@ function updatePlayer(dt) {
   p.fireT = (p.fireT == null ? 9 : p.fireT) + dt;
   if (G.repair) {
     updateRepair(dt);
+    return;
+  }
+  if (s === FOOTSPEC) {
+    updateFoot(dt); // sim/foot.js
     return;
   }
   if (s.draw === 'heli') {
@@ -8873,7 +9357,7 @@ function updateNPC(v, dt) {
     if (s.type === 'lane') {
       const n = nodes[nid(s.ni, s.nj)];
       const rem = s.len - 22 - s.s;
-      if (n.lights && rem > -4 && !v.rival) {
+      if (n.lights && rem > -4 && !v.rival && !v.ftruck) {
         const ls = lightState(n, s.d & 1);
         if (ls === 2 || (ls === 1 && rem > 28)) avail = Math.max(0, rem);
       }
@@ -8903,7 +9387,7 @@ function updateNPC(v, dt) {
           floatText(v.x, v.y - 20, pick(['プーッ！', '邪魔だよ！', '早く行けー！']), '#ffeb3b');
         }
       }
-      if (v.stuck > (v.rival ? 0.8 : 6)) {
+      if (v.stuck > (v.rival || v.ftruck ? 0.8 : 6)) {
         v.ghost = 1.6;
         v.stuck = 0;
       }
@@ -8982,7 +9466,7 @@ function updateNPC(v, dt) {
 }
 function tryRecover(v) {
   v.still = 0;
-  if (v.retire || v.pv || v.ptank || v.parmor) return;
+  if (v.retire || v.pv || v.ftruck || v.ptank || v.parmor) return;
   const gi = Math.round(v.x / P),
     gj = Math.round(v.y / P);
   const onH = Math.abs(v.y - gj * P) < HR - 6 && Math.abs(v.x - gi * P) > HR + 10,
@@ -9057,6 +9541,10 @@ function updatePed(p, dt) {
         p.say = pick(['イテテ…', '何すんだ！', '訴えてやる！', 'ひどい…', '警察呼ぶぞ！']);
       }
     }
+    return;
+  }
+  if (p.foe) {
+    updateFoe(p, dt); // 襲ってきた相手（sim/raid.js）
     return;
   }
   if (p.state === 'gun' || p.state === 'back') {
@@ -9321,8 +9809,7 @@ function smash(v, c) {
 }
 function collisions() {
   const p = player;
-  if (isHeli(p) || p.jz > 12) return; // ジャンプ中は車・人の上を飛び越える
-  if (isHeli(p)) return; // ヘリは車・人と当たらない（建物は sim/heli.js）
+  if (isHeli(p) || p.jz > 12 || isFoot(p)) return; // ジャンプ中は車・人の上を飛び越える
   const crush = !p.dead && !p.burning && (p.spec.draw === 'tank' || p.spec.isYoko);
   for (const v of vehicles) {
     if (v.gone) continue;
@@ -9642,11 +10129,18 @@ function ykProvoke(v) {
   v.revT = 0;
   v.pathT = 0;
   v.wp = null;
-  floatText(v.x, v.y - 30, pick(['てめぇ、何しやがる！', 'どこ見て運転しとんじゃ！', 'ナメた真似しやがって！']), '#ff8a80');
+  floatText(
+    v.x,
+    v.y - 30,
+    pick(['てめぇ、何しやがる！', 'どこ見て運転しとんじゃ！', 'ナメた真似しやがって！']),
+    '#ff8a80'
+  );
   SND.honk(v.x, v.y);
   showMsg(
     '🔫 ヤクザの車にぶつけてしまった！ 追いかけてきて撃ってくる…' +
-      (G.ykHint ? '' : '<br><span style="font-size:10px">👮 警察の近くまで連れて行けば、警察と撃ち合いになる</span>'),
+      (G.ykHint
+        ? ''
+        : '<br><span style="font-size:10px">👮 警察の近くまで連れて行けば、警察と撃ち合いになる</span>'),
     3.4
   );
   G.ykHint = true;
@@ -9675,7 +10169,12 @@ function updateYakuza(v, dt) {
     ykShootPlayer(v, d, sp);
   }
   if (d < 300 && RR() < dt * 0.22)
-    floatText(v.x, v.y - 30, pick(['待てコラァ！', '逃がすかボケェ！', '止まれや！', 'どこ行くんじゃ！']), '#ff8a80');
+    floatText(
+      v.x,
+      v.y - 30,
+      pick(['待てコラァ！', '逃がすかボケェ！', '止まれや！', 'どこ行くんじゃ！']),
+      '#ff8a80'
+    );
 }
 // 窓から身を乗り出して撃つ。当たれば壁に衝突したのと同じダメージ
 function ykShootPlayer(v, d, sp) {
@@ -9862,7 +10361,8 @@ function ykJoin(f, v, side) {
   v.revT = 0;
   v.pathT = 0;
   v.wp = null;
-  if (side === 'yk') v.yk = 'fight';
+  if (side !== 'pol')
+    v.yk = 'fight'; // yk2：抗争の相手側（sim/turf.js）
   else v.siren = true;
   f.cars.push(v);
 }
@@ -9908,7 +10408,7 @@ function ykGunman(f, car, foe, k, n) {
   if (car.gfSide === 'pol') mkCop(q, false);
   else {
     q.type = 'suit';
-    q.top = k ? '#1a1a1d' : '#2a2a30';
+    q.top = car.gfSide === 'yk2' ? '#e6e0d2' : k ? '#1a1a1d' : '#2a2a30';
     q.bot = q.top;
     q.tie = k ? '#b08d2e' : '#7a1f1f';
     q.hairT = 'short';
@@ -10017,7 +10517,7 @@ function updateFights(dt) {
     if (!f.done) {
       f.t -= dt;
       const ny = f.cars.filter(c => c.gfSide === 'yk').length,
-        np = f.cars.filter(c => c.gfSide === 'pol' && !c.dead).length;
+        np = f.cars.filter(c => c.gfSide === (f.turf ? 'yk2' : 'pol') && !c.dead).length;
       if (f.t <= 0 || !ny || !np) ykEndFight(f);
       continue;
     }
@@ -10035,8 +10535,11 @@ function ykEndFight(f) {
   if (f.done) return;
   f.done = true;
   if (G.started) {
-    showMsg('🚓 銃撃戦が終わった。警察もヤクザも引き上げていく', 2.6);
-    showBanner('CEASEFIRE', '警察もヤクザも解散', '#90a4ae');
+    if (f.turf) showMsg('🕴 抗争が終わった。双方とも引き上げていく', 2.4);
+    else {
+      showMsg('🚓 銃撃戦が終わった。警察もヤクザも引き上げていく', 2.6);
+      showBanner('CEASEFIRE', '警察もヤクザも解散', '#90a4ae');
+    }
   }
 }
 // 銃撃戦から解放：自車から離れる方向の交差点へ走り去り、見えない所で消える（manage の retire）
@@ -10086,7 +10589,8 @@ function ykReset() {
 // BGM 用：ヤクザに追われている（近くで追跡中の車がいる）か、銃撃戦の近くにいる
 function ykHot() {
   if (!player) return false;
-  for (const v of vehicles) if (v.yk === 'hunt' && !v.dead && hyp(v.x - player.x, v.y - player.y) < 700) return true;
+  for (const v of vehicles)
+    if (v.yk === 'hunt' && !v.dead && hyp(v.x - player.x, v.y - player.y) < 700) return true;
   for (const f of fights) if (!f.done && hyp(f.x - player.x, f.y - player.y) < 700) return true;
   return false;
 }
@@ -10167,6 +10671,7 @@ function spawnCustomer() {
   }
   const pt = randCurb((q, t) => {
     const d = hyp(q.lx - player.x, q.ly - player.y);
+    if (t < 500 && FBS.length && fireNear(q.lx, q.ly, RUINC.empty)) return false; // 燃えている地区は客足が減る
     if (EV.k === 'train' && t < 500) return d > 260 && d < 800; // 終電ラッシュ：近くに次々と
     return d > (t < 600 ? 650 : 300) && d < (t < 600 ? (SH.on ? 1200 : 1500) : 3000);
   });
@@ -10212,6 +10717,7 @@ function onBoarded() {
   dpt = vipBoard(c, dpt);
   ride.dest = dpt;
   ride.state = 'ride';
+  ride.copT = 0;
   ride.stn = 0;
   ride.stPen = 0;
   ride.hanabi = false;
@@ -10282,8 +10788,16 @@ function updateRide(dt) {
       G.heliHintT = G.time + 5;
       showMsg('🚁 お客さんの近くの道路や広場に着陸しよう（高度ボタンを押していくと着陸）', 2.6);
     }
-    if (d < 90 && sp < 22 && !p.dead && !p.burning && !G.repair && (!isHeli(p) || heliLanded(p))) {
-      if (WNT.stars > 0 && !(p.spec.isYoko && WNT.stars <= 2)) {
+    if (
+      !isFoot(p) &&
+      d < 90 &&
+      sp < 22 &&
+      !p.dead &&
+      !p.burning &&
+      !G.repair &&
+      (!isHeli(p) || heliLanded(p))
+    ) {
+      if (WNT.stars > 0 && !(p.spec.isYoko && WNT.stars <= 2) && !(c.vip === 'police' && WNT.stars <= 3)) {
         if (c.talk <= 0) {
           c.talk = 2;
           c.say = 'パトカーに追われてる車は嫌！';
@@ -10323,6 +10837,7 @@ function updateRide(dt) {
       G.heliHintT = G.time + 5;
       showMsg('🚁 目的地の近くに着陸してお客さんを降ろそう', 2.4);
     }
+    if (isFoot(p) || RAID.on) return; // 車を降りている・襲われている間は到着しない
     if (vipUpdate(dt, sp, dD)) return; // 立ち寄りの途中
     if (dD < (isHeli(p) ? 110 : 80) && sp < 24 && !p.burning && !p.dead && (!isHeli(p) || heliLanded(p)))
       arrive();
@@ -10369,7 +10884,7 @@ function arrive() {
   const lmb = lmBonus();
   // 連続ボーナスと出来事の割増は運賃に掛ける
   const cb = comboArrive(stars),
-    ev = evFare(),
+    ev = Math.round(evFare() * repFare() * 100) / 100, // 出来事の割増 × 表の評判
     plus = Math.round((fare * (cb.mult * ev - 1)) / 10) * 10;
   let pay = fare + tip + plus + cb.safe;
   if (stars === 1) pay = Math.round((fare * 0.5) / 10) * 10;
@@ -10379,9 +10894,11 @@ function arrive() {
   stat('r_' + vk);
   stat('sales', pay);
   if (stars === 5) stat('s5');
+  if (stars === 1 && !ride.vip) demerit(1, 'お客さんの苦情');
   if (cb.safe) {
     stat('safe');
     PG.safeRun++;
+    if (PG.safeRun % 3 === 0) repAdd('o', 1);
     statMax('safeBest', PG.safeRun);
   } else PG.safeRun = 0;
   pgSave();
@@ -10726,7 +11243,16 @@ function custHail(c) {
     return (
       VIPS[c.vip].ic +
       ' ' +
-      { thief: '早く乗せろ！', baby: 'た、助けて…！', idol: 'こっそりお願い', tour: 'TOUR、OK？' }[c.vip]
+      {
+        thief: '早く乗せろ！',
+        baby: 'た、助けて…！',
+        idol: 'こっそりお願い',
+        tour: 'TOUR、OK？',
+        yakuza: 'おう、乗せてくれや',
+        police: '署まで頼みます！',
+        fire: '火事だ！ 現場へ！',
+        flee: '早く！ ここから出して！'
+      }[c.vip]
     );
   const T = c && CTYPE[c.ctype];
   return (T ? T.icon + ' ' : '') + 'タクシー！';
@@ -11229,7 +11755,12 @@ const PG = Object.assign(
     st: {},
     shift: null,
     daily: null,
-    safeRun: 0
+    safeRun: 0,
+    rk: 0, // 役職（config/chaos.js の JOBS）
+    dem: 0, // 始末書
+    rkHold: 0,
+    rep: { o: 0, u: 0 }, // 表・裏の評判
+    mon: { n: 1, k: 0, s: 0 } // 今月（営業回数・売上）
   },
   store.get('pg', {})
 );
@@ -11333,6 +11864,8 @@ for (const k in VEH) {
 function upgLv(k, part) {
   return (PG.upg[k] && PG.upg[k][part]) || 0;
 }
+// 大破までの回数がある車か（人力車・横綱・馬・ヘリを除く）
+const hasHP = k => !!(BASEHP[k] || VEH[k].hpK);
 function applyUpg() {
   for (const k in VBASE) {
     const s = VEH[k],
@@ -11345,7 +11878,8 @@ function applyUpg() {
     s.grip = b.grip * (1 + 0.1 * t);
     s.turn = b.turn * (1 + 0.03 * t);
     s.brk = b.brk * (1 + 0.1 * t);
-    if (BASEHP[k]) s.hp = Math.round(DP.hpT[k] * (1 + 0.2 * upgLv(k, 'body')) * 2) / 2;
+    if (hasHP(k))
+      s.hp = Math.round((DP.hpT[k] || DP.hpT.taxi * s.hpK) * (1 + 0.2 * upgLv(k, 'body')) * 2) / 2;
     s.color = paintHex(k, b.color);
   }
 }
@@ -11418,6 +11952,8 @@ function runStart() {
   });
   G.combo = 0;
   evReset();
+  raidReset();
+  SH.dem = 0;
   rivalReset();
   if (SH.on) {
     shiftTod();
@@ -11475,7 +12011,7 @@ function updateShift(dt) {
   shiftEnd();
 }
 function shiftRank(s, avg) {
-  for (const r of SHIFT.rank) if (s >= r[1] && avg >= r[2]) return r;
+  for (const r of SHIFT.rank) if (s >= rkGoal(r[1]) && avg >= r[2]) return r; // 目標は役職で上がる
   return ['D', 0, 0, 0];
 }
 function shiftEnd() {
@@ -11492,25 +12028,27 @@ function shiftEnd() {
   stat('shift');
   if (R[0] === 'S') stat('rankS');
   PG.bank += R[3];
+  const C = careerShift(SH.sales, avg, R[0]), // 役職手当・昇進・月末の評価会議（sim/career.js）
+    head = paperHead(R[0], C),
+    others = NEWS.log.filter(n => n.x !== head).slice(-3);
   const dep = bankDeposit();
   G.money = 0;
   store.set('money', 0);
   G.mPrev = 0;
   SND.fanfare();
-  const nx = SHIFT.rank.filter(r => SH.sales < r[1]).pop();
+  const nx = SHIFT.rank.filter(r => SH.sales < rkGoal(r[1])).pop();
+  // 結果は新聞の一面：見出し＝いちばん大きな事件や昇進、記事＝営業の成績、給与欄、月末は評価会議
+  const row = (a, b, c) => `<div${c ? ` class="${c}"` : ''}><span>${a}</span><b>${b}</b></div>`,
+    m = C.meet,
+    pay = dep + R[3] + C.add + (m ? m.bonus : 0);
   $('resBody').innerHTML =
-    `<h2 style="margin:0 0 4px">営業終了 お疲れさまでした</h2><div class="shres"><div class="rank r${R[0]}">${R[0]}</div><div><div class="dim">売上</div><div class="big">¥${SH.sales.toLocaleString()}</div>${
-      best
-        ? '<b style="color:#7CFC7C">🏆 自己ベスト更新！</b>'
-        : `<span class="dim">自己ベスト ¥${old.s.toLocaleString()}（${old.r}）</span>`
-    }</div></div>
-<div class="shtab"><div><span>運んだ人数</span><b>${SH.n} 人</b></div><div><span>平均の評価</span><b>${SH.n ? '★' + avg.toFixed(1) : '－'}</b></div><div><span>最高の連続</span><b>${SH.combo} 連続（×${comboMult(SH.combo)}）</b></div><div><span>スタントのチップ</span><b>¥${SH.tips.toLocaleString()}</b></div>${
-      R[3] ? `<div><span>${R[0]}ランク報酬</span><b>¥${R[3].toLocaleString()}</b></div>` : ''
-    }<div class="tot"><span>貯金へ</span><b>+¥${(dep + R[3]).toLocaleString()}<small>合計 ¥${PG.bank.toLocaleString()}</small></b></div></div>${
-      nx
-        ? `<p class="dim" style="font-size:12px">次は ${nx[0]} ランク：売上 ¥${nx[1].toLocaleString()}${nx[2] ? '・平均★' + nx[2] : ''} 以上</p>`
-        : ''
-    }<div class="rbtns"><button class="b big" id="rbCont">▶ もう1営業<small>同じ車で 17:00 から</small></button><button class="b" id="rbHome">🏠 ホームに戻る<small>ガレージ・スタンプ帳へ</small></button></div>`;
+    `<div class="paper"><div class="pmast"><span>${m ? m.n : PG.mon.n}か月目　${C.rank0}</span><b>東京ニュース</b><span>朝刊　５:００</span></div>
+<div class="phead"><div class="rank r${R[0]}">${R[0]}</div><div><h2>${head}</h2><div class="psub">一夜の売上 <b>¥${SH.sales.toLocaleString()}</b>　${best ? '自己ベスト更新' : `自己ベスト ¥${old.s.toLocaleString()}（${old.r}）`}${nx ? `　次の${nx[0]}ランクは ¥${rkGoal(nx[1]).toLocaleString()}${nx[2] ? '・平均★' + nx[2] : ''}` : ''}</div></div></div>
+<div class="shtab">${row('運んだ人数', SH.n + ' 人')}${row('平均の評価', SH.n ? '★' + avg.toFixed(1) : '－')}${row('最高の連続', `${SH.combo} 連続（×${comboMult(SH.combo)}）`)}${row('スタントのチップ', '¥' + SH.tips.toLocaleString())}${row('手元の所持金', '¥' + dep.toLocaleString())}${C.add ? row(`役職手当（${C.rank0}）`, '¥' + C.add.toLocaleString()) : ''}${R[3] ? row(R[0] + 'ランク報酬', '¥' + R[3].toLocaleString()) : ''}${m && m.bonus ? row('ノルマ達成ボーナス', '¥' + m.bonus.toLocaleString()) : ''}${row('今月の給料（貯金へ）', `+¥${pay.toLocaleString()}<small>貯金 ¥${PG.bank.toLocaleString()}</small>`, 'tot')}</div>
+${m ? `<div class="pmeet"><b>【評価会議】${m.n}か月目</b> 月の売上 ¥${m.s.toLocaleString()} ／ ノルマ ¥${m.q.toLocaleString()} → <em class="${m.ok ? 'ok' : 'ng'}">${m.ok ? '達成' : '未達'}</em>　始末書 ${m.dem}枚${m.dem >= MONTHC.warn && !C.down ? '（厳重注意）' : ''}</div>` : `<div class="pmeet">今月の売上 ¥${PG.mon.s.toLocaleString()} ／ ノルマ ¥${JOBS[PG.rk || 0].quota.toLocaleString()}（営業 ${PG.mon.k}/${MONTHC.shifts} 回）　始末書 ${PG.dem || 0}枚</div>`}
+${C.up ? `<div class="pmeet up"><b>【辞令】${C.up.n}に昇進</b>　解放：${C.up.un}</div>` : C.down ? `<div class="pmeet dn"><b>【辞令】${C.down}に降格</b>　始末書が多すぎた。しばらく昇進できない</div>` : ''}
+${others.length ? `<div class="pnews">${others.map(n => `<span>■ ${n.x}</span>`).join('')}</div>` : ''}</div>
+<div class="rbtns"><button class="b big" id="rbCont">▶ もう1営業<small>同じ車で 17:00 から</small></button><button class="b" id="rbHome">🏠 ホームに戻る<small>ガレージ・スタンプ帳へ</small></button></div>`;
   $('result').hidden = false;
   $('rbCont').onclick = () => {
     goHome();
@@ -11609,6 +12147,7 @@ function stuntTip(yen, name, k) {
 }
 function updateStunts(dt) {
   const p = player;
+  if (isFoot(p)) return;
   updateJump(p, dt);
   if (!G.started || p.dead || p.burning || isHeli(p)) return;
   const sp = hyp(p.vx, p.vy),
@@ -11744,9 +12283,37 @@ function updateJump(p, dt) {
 
 // 特別なお客さん（config/arcade.js の VIPS）。ride.vip：種類のキー、c.vip：手を上げて待っている人
 // 怪盗＝乗ったとたん手配★2／妊婦＝病院へ急ぐ・警察は見逃す／アイドル＝注目度を上げない／観光客＝名所2か所で写真
+// 種類ごとの出やすさ：評判（表＝警察官・消防士、裏＝幹部・怪盗）と、いま起きている出来事で変わる
+function vipWeight(k) {
+  const o = PG.rep.o / 100,
+    u = PG.rep.u / 100,
+    e = EV.k;
+  if (k === 'fire') return (litFires().length ? 1.4 : 0.3) + o + (e === 'fire' ? 9 : 0);
+  if (k === 'police') return 0.8 + o * 2 + (e === 'turf' || e === 'check' ? 3 : 0);
+  if (k === 'yakuza') return 0.7 + u * 3 + (e === 'turf' ? 3 : 0);
+  if (k === 'flee') return e === 'turf' ? 6 : e === 'fire' ? 3 : 0;
+  if (k === 'thief') return 0.9 + u;
+  return 1 + (k === 'idol' ? o * 0.6 : 0);
+}
 function vipRoll(c) {
-  if (!G.evOn || RR() > VIP_P || (PG.st.rides || 0) < 2) return;
-  const k = pick(Object.keys(VIPS).filter(k => k !== G.vipLast && !(k === 'thief' && player.spec.starCap2)));
+  if (!G.evOn || (PG.st.rides || 0) < 2) return;
+  if (RR() > (['turf', 'fire', 'check'].includes(EV.k) ? 0.62 : VIP_P + (PG.rep.o + PG.rep.u) / 1000)) {
+    if (RR() < RAIDC.robP * (1 + PG.rep.u / 80) && (PG.st.rides || 0) >= 3) c.robber = true; // 客を装った強盗
+    return;
+  }
+  const L = Object.keys(VIPS).filter(
+    k =>
+      k !== G.vipLast &&
+      !(['thief', 'yakuza'].includes(k) && player.spec.starCap2) &&
+      !(k === 'fire' && isHeli())
+  );
+  let r = RR() * L.reduce((a, k) => a + vipWeight(k), 0),
+    k = L[0];
+  for (const q of L) {
+    k = q;
+    r -= vipWeight(q);
+    if (r <= 0) break;
+  }
   vipSet(c, k);
 }
 function vipSet(c, k) {
@@ -11766,6 +12333,33 @@ function vipSet(c, k) {
     c.bot = '#f4a6bf';
     c.hairT = 'long';
     c.bag = 1;
+  } else if (k === 'yakuza') {
+    Object.assign(c, {
+      type: 'suit',
+      top: '#17171b',
+      bot: '#17171b',
+      tie: '#b08d2e',
+      hairT: 'short',
+      hairC: '#0e0e0e',
+      shades: true,
+      bag: 0,
+      h: 1.05
+    });
+  } else if (k === 'police') {
+    const cop = mkCop(c, false);
+    cop.cop = false; // 見た目だけ。追いかけてはこない
+  } else if (k === 'fire') {
+    Object.assign(c, { type: 'casual', top: '#c96a1a', bot: '#2b2b2f', hairT: 'cap', bag: 2, h: 1.03 });
+    c.lk = {
+      hd: 'helmet',
+      hc: '#e8c14a',
+      sk: c.sk,
+      bd: 'vest',
+      c1: '#c96a1a',
+      c2: '#2b2b2f',
+      c3: '#e8e14a',
+      sc: [1, 1]
+    };
   } else if (k === 'idol') {
     c.type = 'coat';
     c.top = '#d9c7a0';
@@ -11793,9 +12387,56 @@ function vipBoard(c, dpt) {
   ride.vip = k || null;
   ride.stops = null;
   ride.att = 0;
+  ride.fireF = null;
+  ride.raidAt = 0;
+  ride.robber = !!(c && c.robber);
   if (!k) return dpt;
   if (k === 'baby')
     return Object.assign({}, dpt, { name: pick(['東都ひかり病院', 'さくら台産婦人科', '江戸前中央病院']) });
+  if (k === 'yakuza') {
+    // 組の本部か、抗争の現場へ
+    const T = TURF.f && !TURF.f.done && RR() < 0.6 ? { x: TURF.x, y: TURF.y, name: '抗争の現場' } : null,
+      H = Object.values(GHQ)
+        .map(g => ({ x: g.x, y: g.y, name: g.name, d: hyp(g.x - player.x, g.y - player.y) }))
+        .filter(g => g.d > 1500 && g.d < (SH.on ? 6500 : 9500)),
+      D = T || (H.length ? pick(H) : null),
+      q = D && curbNear(D.x, D.y, 900);
+    ride.raidAt = G.evOn && RR() < RAIDC.gangP * (1 + PG.rep.u / 150) ? 9 + RR() * 14 : 0;
+    return q ? Object.assign(q, { name: D.name }) : Object.assign({}, dpt, { name: '組の別宅' });
+  }
+  if (k === 'police') {
+    ride.cop = 0;
+    const T = TURF.f && !TURF.f.done && RR() < 0.5 ? { x: TURF.x, y: TURF.y, name: '事件現場' } : null,
+      H = SITES.filter(s => ['st', 'kb', 'hq'].includes(s.k))
+        .map(s => ({
+          x: s.x,
+          y: s.y,
+          name: s.k === 'kb' ? distAt(s.x, s.y).n + '交番' : s.name || '警察署',
+          d: hyp(s.x - player.x, s.y - player.y)
+        }))
+        .filter(s => s.d > 1400 && s.d < (SH.on ? 6000 : 9000)),
+      D = T || (H.length ? pick(H) : null),
+      q = D && curbNear(D.x, D.y, 900);
+    return q ? Object.assign(q, { name: D.name }) : Object.assign({}, dpt, { name: '警察署' });
+  }
+  if (k === 'fire') {
+    let f = litFires()
+      .filter(f => hyp(f.o.cx - player.x, f.o.cy - player.y) > 420 && f.st < 3)
+      .sort((a, b) => b.burn - a.burn)[0];
+    if (!f) {
+      const o = firePlace(1100, 2600);
+      f = o && startFire(o, 0.6);
+    }
+    const q = f && curbNear(f.o.cx, f.o.cy, 900);
+    if (!q) {
+      ride.vip = null;
+      return dpt;
+    }
+    ride.fireF = f;
+    f.news = 1;
+    newsAdd(`${fireName(f)}で火災　消防士がタクシーで急行`, true);
+    return Object.assign(q, { name: fireName(f) + '（火災現場）' });
+  }
   if (k === 'tour') {
     const near = (x, y, no) =>
       LANDMARKS.filter(L => L !== no && hyp(L.x - x, L.y - y) > 900)
@@ -11842,7 +12483,14 @@ function vipStart() {
       WNT.heat = Math.max(WNT.heat, STAR_TH[2]);
       addHeat(0.01, '', '🚨 怪盗を追う警察に見つかった！');
     }
-  } else if (ride.vip === 'baby') {
+  } else if (ride.vip === 'yakuza') {
+    if (WNT.grace <= G.time && !parkAt(player.x, player.y))
+      addHeat(Math.max(0.01, STAR_TH[1] - WNT.heat + 0.01), '', '🕴 組の幹部を乗せて警察に目をつけられた');
+  } else if (ride.vip === 'fire') {
+    ride.tGoal = ride.tGoal * 0.92 + 4;
+    SND.alert();
+  } else if (ride.vip === 'flee') SND.alert();
+  else if (ride.vip === 'baby') {
     clearWanted();
     WNT.grace = 1e12; // 緊急搬送：送り届けるまで手配されない
   } else if (ride.vip === 'tour') ride.tGoal += ride.stops.length * 9;
@@ -11926,6 +12574,46 @@ function vipFinish(stars) {
   } else if (k === 'idol') {
     ok = ride.att < 100;
     say = ok ? 'バレずに着けた！ 次のライブ、絶対来てね♪' : 'もう、大騒ぎになっちゃったじゃない…';
+  } else if (k === 'yakuza') {
+    ok = stars >= 2;
+    say = ok ? 'ええ腕しとるな。釣りはいらん、取っとけ。' : 'なんちゅう運転や…指つめるか？';
+    if (ok) repAdd('u', REPC.yakuza);
+    repAdd('o', -2);
+  } else if (k === 'police') {
+    ok = (ride.cop || 0) <= 1;
+    say = ok
+      ? 'ご協力に感謝します。多少のことは大目に見ましょう。'
+      : 'あなた、あとで署まで来てもらいますからね！';
+    if (ok) {
+      repAdd('o', REPC.police);
+      if (WNT.stars > 0) {
+        WNT.heat = Math.max(0, STAR_TH[Math.max(0, WNT.stars - 2)]);
+        WNT.stars = Math.max(0, WNT.stars - 2);
+        if (!WNT.stars) clearWanted('👮 警察官の口添えで手配が取り消された');
+        else showMsg('👮 警察官の口添えで手配度が下がった', 2.2);
+      }
+      WNT.grace = Math.max(WNT.grace, G.time + 20);
+    } else repAdd('o', -4);
+  } else if (k === 'fire') {
+    const r = ride.t / (ride.tGoal || 1),
+      f = ride.fireF,
+      alive = f && f.st < 4;
+    ok = r <= 1.15 && alive;
+    tip = Math.round((V.tip * clamp(1.9 - r, 0.4, 1.4)) / 100) * 100;
+    say = !alive
+      ? 'ああっ…建物が…！ もう少し早ければ…'
+      : ok
+        ? '間に合った！ あとは任せてください！'
+        : '遅い！ でも、まだ助けられるはずだ！';
+    if (alive) fireAid(f);
+    if (ok) {
+      repAdd('o', REPC.fire);
+      newsAdd('タクシーが消防士を緊急搬送　延焼食い止める', true);
+    }
+  } else if (k === 'flee') {
+    ok = !(ride.shots || 0) && (ride.hits || 0) <= 2;
+    say = ok ? '助かった…！ あなたは命の恩人だ！' : 'い、生きた心地がしなかった…';
+    if (ok) repAdd('o', 2);
   } else {
     tip = V.tip * (ride.stops ? ride.stops.length - 1 : 0);
     say = 'BEST TOUR EVER！ 最高の一日だったよ！';
@@ -11950,7 +12638,7 @@ function rivalReset() {
 }
 function rivalRoll(c, pt) {
   rivalReset();
-  if (!G.evOn || c.vip || isHeli() || RR() > RIVAL.p || (PG.st.rides || 0) < 1) return;
+  if (!G.evOn || c.vip || isHeli() || c.robber || RR() > RIVAL.p || (PG.st.rides || 0) < 1) return;
   rivalSpawn(pt);
 }
 function rivalSpawn(pt) {
@@ -12065,10 +12753,11 @@ function evReset() {
   EV.idx = 0;
 }
 const EV_SHIFT = [
-  [48, ['rain', 'works']],
-  [112, ['hanabi']],
-  [178, ['train']],
-  [240, ['works', 'rain']]
+  [38, ['rain', 'works', 'check']],
+  [92, ['turf', 'fire']],
+  [150, ['hanabi']],
+  [196, ['fire', 'turf', 'check', 'works']],
+  [248, ['train', 'rain']]
 ];
 function updateEvents(dt) {
   for (let k = FW.length - 1; k >= 0; k--) {
@@ -12095,6 +12784,8 @@ function updateEvents(dt) {
         floatText(player.x, player.y - 46, pick(['わぁ、花火！', 'たまや〜！', 'きれい…！']), '#fff59d');
       }
     } else if (EV.k === 'works') updateWorks();
+    else if (EV.k === 'turf') updateTurf(dt);
+    else if (EV.k === 'check') updateCheck();
     if (EV.t <= 0) evStop();
     return;
   }
@@ -12109,7 +12800,7 @@ function updateEvents(dt) {
   EV.next -= dt;
   if (EV.next <= 0) {
     EV.next = 70 + RR() * 50;
-    const c = ['rain', 'works'];
+    const c = ['rain', 'works', 'turf', 'fire', 'check'];
     if (G.tod > 0) c.push('hanabi', 'train');
     evStart(pick(c.filter(k => k !== EV.last)));
   }
@@ -12122,11 +12813,22 @@ function evStart(k) {
     G.weather = 'rain';
   }
   if (k === 'works' && !worksOpen()) return;
+  if (k === 'turf' && !turfStart()) return;
+  if (k === 'check' && !checkStart()) return;
+  if (k === 'fire' && !fireEvent()) return;
   EV.k = EV.last = k;
   EV.t = E.dur;
   showBanner(E.ic + ' ' + E.n, E.d, '#80d8ff');
   if (k === 'rain') SND.boomS(player.x + 300, player.y, 0.5);
   else SND.alert();
+  // 出来事に合ったお客さんが近くにいるように、まだ乗せていなければ選び直す
+  if (
+    ['turf', 'fire', 'check'].includes(k) &&
+    ride.state === 'empty' &&
+    (PG.st.rides || 0) >= 2 &&
+    !(ride.cust && hyp(ride.cust.x - player.x, ride.cust.y - player.y) < 420)
+  )
+    spawnCustomer();
   if (
     k === 'train' &&
     ride.state === 'empty' &&
@@ -12148,6 +12850,11 @@ function evStop(quiet) {
     WORKS.length = 0;
     CLOSED.clear();
     route.timer = 0;
+  }
+  checkStop();
+  if (TURF.f) {
+    ykEndFight(TURF.f);
+    TURF.f = null;
   }
   if (quiet) FW.length = 0;
   else if (k) showMsg(`${EVENTS[k].ic} ${EVENTS[k].n}は終わりました`, 1.8);
@@ -12261,6 +12968,2388 @@ function updateWorks() {
       crime('工事現場への進入', 1);
       floatText(e.x, e.y - 20, pick(['こらーっ！', '工事中だぞ！', '危ない！']), '#ffcc80');
     }
+}
+
+// 東京ニュース：抗争・火災・倒壊・襲撃などの速報（#news）。mine：自分が起こした・関わった事件。NEWS.log は営業の結果（新聞）にも使う
+const NEWS = { q: [], log: [], t: 0, last: '' };
+function newsReset() {
+  NEWS.q.length = 0;
+  NEWS.log.length = 0;
+  NEWS.t = 0;
+  $('news').classList.remove('on');
+}
+// big：見出しになりやすい大きな事件
+function newsAdd(text, mine, big) {
+  if (!G.started || text === NEWS.last) return;
+  NEWS.last = text;
+  const N = { x: text, mine: !!mine, big: !!big };
+  NEWS.log.push(N);
+  if (NEWS.log.length > 24) NEWS.log.shift();
+  if (big) NEWS.q.unshift(N);
+  else NEWS.q.push(N);
+  if (NEWS.q.length > 3) NEWS.q.length = 3;
+}
+function updateNews(dt) {
+  if (NEWS.t > 0) {
+    NEWS.t -= dt;
+    if (NEWS.t <= 0) $('news').classList.remove('on');
+    return;
+  }
+  if (!NEWS.q.length || msgT > 0) return; // 案内の文が出ている間は待つ（同じ場所を使う）
+  const N = NEWS.q.shift();
+  $('news').innerHTML = `<b>東京ニュース<i>速報</i></b><span>${N.mine ? '<em>あなた</em>' : ''}${N.x}</span>`;
+  $('news').classList.add('on');
+  NEWS.t = 4.6;
+  SND.tone(988, 0.12, 'triangle', 0.05);
+  SND.tone(1319, 0.2, 'triangle', 0.05, 0.13);
+}
+
+// サラリーマン：役職 PG.rk・始末書 PG.dem・月のノルマ PG.mon・評判 PG.rep（o＝表・u＝裏）。数値は config/chaos.js
+// 保存は 'pg' に項目を足しただけ（前の版のデータはそのまま読める。役職は平ドライバーから、条件を満たしていれば営業のたびに昇進）
+const rkNow = () => JOBS[clamp(PG.rk || 0, 0, JOBS.length - 1)];
+const rkGoal = n => Math.round((n * rkNow().goal) / 100) * 100;
+function rkSet(k) {
+  PG.rk = clamp(k, 0, JOBS.length - 1);
+  G.rank = PG.rk;
+  statMax('rankMax', PG.rk);
+  pgDirty = true;
+}
+function rkMeets(k) {
+  const N = JOBS[k] && JOBS[k].need;
+  if (!N) return false;
+  for (const q in N) if ((PG.st[q] || 0) < N[q]) return false;
+  return true;
+}
+// 始末書（逮捕・大破・★1の苦情・倒壊など）
+function demerit(n, why) {
+  PG.dem = Math.min(9, (PG.dem || 0) + n);
+  pgDirty = true;
+  if (SH.on) SH.dem = (SH.dem || 0) + n;
+  if (G.started) toast('📝 始末書', `${why}（いま ${PG.dem} 枚。月末に ${MONTHC.demote} 枚以上で降格）`);
+}
+// 評判：k 'o'＝表（警察官・消防士・無事故）、'u'＝裏（幹部・抗争）
+function repAdd(k, n) {
+  const R = PG.rep,
+    a = R[k];
+  R[k] = clamp(Math.round((a + n) * 10) / 10, 0, 100);
+  pgDirty = true;
+  if (R[k] === a || !G.started) return;
+  floatText(
+    player.x,
+    player.y - 64,
+    `${k === 'o' ? '🏢 表' : '🌑 裏'}の評判 ${n > 0 ? '+' : ''}${n}`,
+    k === 'o' ? '#80d8ff' : '#ce93d8'
+  );
+  for (const m of [25, 50, 75])
+    if (a < m && R[k] >= m)
+      toast(
+        k === 'o' ? '🏢 会社の評判が上がった' : '🌑 裏の評判が広まった',
+        k === 'o'
+          ? '運賃が上がり、警察官・消防士・セレブが増える'
+          : m >= REPC.half
+            ? 'みかじめ料が安くなり、幹部がよく乗る'
+            : '幹部がよく乗り、襲撃も増える'
+      );
+}
+const repFare = () => 1 + (PG.rep.o / 100) * REPC.fare;
+// 営業の終わり（shiftEnd から）：役職手当・昇進・月末の評価会議。画面に出す内容を返す
+function careerShift(sales, avg, R) {
+  const K0 = PG.rk || 0,
+    out = {
+      add: Math.round((sales * JOBS[K0].add) / 10) * 10,
+      up: null,
+      down: null,
+      meet: null,
+      rank0: JOBS[K0].n
+    },
+    M = (PG.mon = PG.mon || { n: 1, k: 0, s: 0 });
+  PG.bank += out.add;
+  M.k++;
+  M.s += sales;
+  if (PG.rkHold > 0) PG.rkHold--;
+  if (!SH.dem && 'SAB'.includes(R) && PG.dem > 0) PG.dem--; // 無事に稼いだら始末書が1枚減る
+  if (M.k >= MONTHC.shifts) {
+    const q = JOBS[K0].quota,
+      ok = M.s >= q,
+      bonus = ok ? Math.round((q * MONTHC.bonus) / 100) * 100 : 0;
+    PG.bank += bonus;
+    out.meet = { n: M.n, s: M.s, q, ok, bonus, dem: PG.dem || 0 };
+    if ((PG.dem || 0) >= MONTHC.demote && K0 > 0) {
+      rkSet(K0 - 1);
+      PG.rkHold = MONTHC.hold;
+      out.down = rkNow().n;
+    }
+    PG.dem = Math.max(0, (PG.dem || 0) - 2);
+    PG.mon = { n: M.n + 1, k: 0, s: 0 };
+  }
+  if (!out.down && !(PG.rkHold > 0) && (PG.dem || 0) < MONTHC.warn && 'SAB'.includes(R) && rkMeets(K0 + 1)) {
+    rkSet(K0 + 1);
+    out.up = rkNow();
+  }
+  pgSave();
+  return out;
+}
+// 新聞の見出し：いちばん大きな自分の事件 → 昇進・ランク
+function paperHead(R, C) {
+  const big = NEWS.log.filter(n => n.mine),
+    top = big.find(n => n.big) || big[big.length - 1];
+  if (C.up) return `異例の昇進　${C.up.n}に`;
+  if (C.down) return `不祥事続き　${C.down}に降格`;
+  if (top) return top.x;
+  return {
+    S: '売上記録ラッシュ　夜の帝王あらわる',
+    A: '敏腕ドライバー　一夜で荒稼ぎ',
+    B: '堅実な走りで都民の足守る',
+    C: 'まずまずの一夜　営業所長は苦笑い',
+    D: 'タクシー業界に暗雲　売上低迷'
+  }[R];
+}
+function rankInfoHTML() {
+  const k = PG.rk || 0,
+    N = JOBS[k + 1],
+    M = PG.mon || { n: 1, k: 0, s: 0 },
+    q = JOBS[k].quota,
+    bar = (l, v, c) =>
+      `<div class="rpb"><span>${l}</span><i><b style="width:${v}%;background:${c}"></b></i><em>${Math.round(v)}</em></div>`;
+  return `<div class="sect">人事</div><div class="rkl"><b>💼 ${JOBS[k].n}</b>　役職手当 +${Math.round(JOBS[k].add * 100)}%　📝始末書 ${PG.dem || 0}枚</div>
+${bar('🏢 表の評判', PG.rep.o, '#4fc3f7')}${bar('🌑 裏の評判', PG.rep.u, '#ba68c8')}
+<div class="rkl">${M.n}か月目のノルマ：¥${M.s.toLocaleString()} / ¥${q.toLocaleString()}（営業 ${M.k}/${MONTHC.shifts} 回）</div>
+${
+  N
+    ? `<div class="rkl">次は <b>${N.n}</b>：${Object.entries(N.need)
+        .map(
+          ([a, b]) =>
+            `<span class="${(PG.st[a] || 0) >= b ? 'ok' : ''}">${NEEDN[a]} ${Math.min(PG.st[a] || 0, b).toLocaleString()}/${b.toLocaleString()}</span>`
+        )
+        .join('・')}<br>解放：${N.un}</div>`
+    : '<div class="rkl">最高の役職です</div>'
+}`;
+}
+
+// 建物の炎上と倒壊（『東京OUTRAGE』第6版の sim/ruin.js から移植。もとは『東京119』）
+//   ロケラン・主砲・ミサイル・トマホークなどが当たる → 壁に穴があき、まわりから出火 → 燃え広がる → 強度 f.str が0で全壊
+//   建物の外周を「区画×階」に分け、区画ごとに 火の強さ q・燃え残り fu・焦げ c を持つ。f.st 0 無傷・1 損傷・2 一部崩落・3 半壊・4 全壊
+//   拠点・店（o.site）は窓口や乗っ取りに使うので半壊まで。警察署は全壊する。修理工場・馬小屋は壊れない。ホームに戻ると元に戻る（ruinReset）
+//   f.mine：自分のせいの火事・倒壊（賠償・評判・ニュースに使う）。消防車と代償は sim/fire_crew.js
+const FCFG = {
+  cellH: 30,
+  cellW: 27,
+  grow: 0.12,
+  up: 0.085,
+  side: 0.034,
+  down: 0.01,
+  fuel: 105, // 1区画が燃え尽きるまでの秒
+  char: 13,
+  dry: 0.018,
+  burnDown: 75, // 全体が燃え続けて全壊するまでの秒
+  jump: 0.006,
+  jumpR: 46, // となりへの延焼（毎秒）・届く距離
+  maxB: 3, // 1つの出火で燃える建物の上限
+  maxLit: 6, // 同時に燃える建物の上限（重さのため）
+  maxFb: 30, // 作り直した建物の上限
+  stage: [75, 50, 25, 0],
+  flash: 0.5,
+  blast: { rocket: 34, shell: 52, car: 9, wreck: 14 }, // ロケット・主砲・車の爆発・自車の大破
+  fall: { r: 70 } // 倒壊の下敷きになる範囲
+};
+const DMG_LV = ['無傷', '損傷', '一部崩落', '半壊', '全壊'];
+const FBS = [];
+const FIRE = { wind: { a: 0.6, s: 0.5 }, tick: 0 };
+const fHash = (a, b) => {
+  const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+  return v - Math.floor(v);
+};
+const fbLit = () => FBS.reduce((n, f) => n + (f.lit ? 1 : 0), 0);
+function fbOK(o) {
+  if (o && o.lmf) return true; // 名所（sim/ruin_lm.js）
+  if (!o || !o.isB || o.fbGone || o.stable || o.hideG || o.garage) return false;
+  if (o.site) return true;
+  if (o.lm || o.baseH || o.rbTower) return false;
+  const b = blockAt(o.cx, o.cy);
+  return !!b && b.type === 'build' && !b.yasukuni && !b.res && !b.lm && b.blds.includes(o);
+}
+// 壊れた建物が上限まで増えたら、いちばん遠い所（見えない距離）の、火の消えた1棟を元に戻して場所を空ける
+function fbRoom() {
+  const L = FBS.filter(f => f.blast || f.lit || f.st);
+  if (L.length < FCFG.maxFb) return true;
+  let best = null,
+    bd = 1500;
+  for (const f of L) {
+    const d = hyp(f.o.cx - player.x, f.o.cy - player.y);
+    if (f.lit || f.ft || f.o.site || d < bd) continue;
+    bd = d;
+    best = f;
+  }
+  if (!best) return false;
+  fbClear(best);
+  fbMesh(best);
+  return true;
+}
+function fbOf(o) {
+  if (o.fb) return o.fb.blast || o.fb.st || fbRoom() ? o.fb : null;
+  if (o.lmf) return lmFire(o.lmf);
+  if (!fbOK(o) || !fbRoom()) return null;
+  return fbMake(o, blockAt(o.cx, o.cy), o.site && o.site.k === 'kb' ? 24 : HG(o.h || 0));
+}
+function fbMake(o, b, H, nf0) {
+  const W0 = o.x1 - o.x0,
+    D0 = o.y1 - o.y0,
+    nx = clamp(Math.round(W0 / FCFG.cellW), 1, 6),
+    nz = clamp(Math.round(D0 / FCFG.cellW), 1, 6),
+    nr = 2 * (nx + nz),
+    nf = nf0 || clamp(Math.round(H / FCFG.cellH), 1, 14),
+    n = nr * nf;
+  const f = {
+    o,
+    b,
+    H,
+    nx,
+    nz,
+    nr,
+    nf,
+    n,
+    ch: H / nf,
+    q: new Float32Array(n),
+    fu: new Float32Array(n).fill(1),
+    c: new Float32Array(n),
+    w: new Float32Array(n),
+    str: 100,
+    st: 0,
+    sink: 1,
+    lit: 0,
+    burn: 0,
+    lv: 0,
+    flash: 0,
+    flashed: false,
+    blast: 0,
+    seed: (o.x0 * 0.0137 + o.y0 * 0.0071) % 50,
+    ups:
+      o.lmf || o.site
+        ? []
+        : b.blds.filter(q => q !== o && q.baseH && q.cx > o.x0 && q.cx < o.x1 && q.cy > o.y0 && q.cy < o.y1),
+    puffs: [],
+    nb: null,
+    grp: null, // 同じ出火の仲間 { n }
+    sz: clamp(Math.sqrt((W0 * D0 * H) / (75 * 75 * 130)), 0.45, 2.6)
+  };
+  // 区画の位置（面の法線つき）
+  f.P = [];
+  for (let r = 0; r < nr; r++) {
+    let x,
+      y,
+      ax = 0,
+      ay = 0,
+      hw,
+      i,
+      j;
+    if (r < nx) [x, y, ax, ay, hw, i, j] = [o.x0 + ((r + 0.5) / nx) * W0, o.y0, 0, -1, W0 / nx / 2, r, 0];
+    else if (r < nx + nz) {
+      const u = r - nx;
+      [x, y, ax, ay, hw, i, j] = [o.x1, o.y0 + ((u + 0.5) / nz) * D0, 1, 0, D0 / nz / 2, nx - 1, u];
+    } else if (r < 2 * nx + nz) {
+      const u = r - nx - nz;
+      [x, y, ax, ay, hw, i, j] = [o.x1 - ((u + 0.5) / nx) * W0, o.y1, 0, 1, W0 / nx / 2, nx - 1 - u, nz - 1];
+    } else {
+      const u = r - 2 * nx - nz;
+      [x, y, ax, ay, hw, i, j] = [o.x0, o.y1 - ((u + 0.5) / nz) * D0, -1, 0, D0 / nz / 2, 0, nz - 1 - u];
+    }
+    f.P.push({ x, y, ax, ay, hw, i, j });
+  }
+  // 区画ごとの位置（名所は高さで太さが変わる）
+  f.PK = [];
+  for (let i = 0; i < n; i++) f.PK.push(f.P[i % nr]);
+  o.fb = f;
+  FBS.push(f);
+  if (!o.lmf) fbHide3D(f);
+  return f;
+}
+function fbCol(f, i, j) {
+  if (f.st < 2) return 1;
+  if (f.lm) return f.lm.top(f) / f.H;
+  const h = fHash(f.seed + i * 3.1, j * 7.3 + 1),
+    inn = i > 0 && j > 0 && i < f.nx - 1 && j < f.nz - 1;
+  if (f.st === 2) return inn ? 0.5 + 0.35 * h : h < 0.35 ? 0.55 + h * 0.5 : 0.82 + 0.18 * h;
+  if (f.st === 3) return inn ? 0.16 + 0.2 * h : 0.22 + 0.42 * h;
+  return 0.04;
+}
+function fbTop(f) {
+  if (f.lm) return f.st >= 4 ? 0 : f.lm.top(f);
+  return f.st < 2 ? f.H : f.st === 2 ? f.H * 0.88 : f.st === 3 ? f.H * 0.45 : 0;
+}
+const fbRowOn = (f, r, k) => f.st < 2 || (k + 0.6) * f.ch <= f.H * fbCol(f, f.P[r].i, f.P[r].j);
+function fbIgnite(f, r, k, v = 0.16) {
+  if (f.st >= 4) return;
+  const i = k * f.nr + r;
+  if (f.fu[i] > 0.1 && f.q[i] < v && f.w[i] < 0.6) {
+    f.q[i] = v;
+    f.lit = Math.max(1, f.lit);
+  }
+}
+function fbNear(f) {
+  if (f.nb) return f.nb;
+  f.nb = [];
+  const o = f.o,
+    ss = [];
+  solidsNear(o.cx, o.cy, Math.max(o.x1 - o.x0, o.y1 - o.y0) / 2 + FCFG.jumpR + 10, ss);
+  for (const q of ss.slice()) {
+    if (q === o || q.lmf || !fbOK(q)) continue;
+    const gx = Math.max(q.x0 - o.x1, o.x0 - q.x1, 0),
+      gy = Math.max(q.y0 - o.y1, o.y0 - q.y1, 0),
+      g = hyp(gx, gy);
+    if (g < FCFG.jumpR) f.nb.push({ o: q, g, a: Math.atan2(q.cy - o.cy, q.cx - o.cx) });
+  }
+  return f.nb;
+}
+function fbTick(f, dt) {
+  const { nr, nf, q, fu, c, w, n } = f;
+  let lit = 0,
+    sum = 0;
+  if (f.st < 4)
+    for (let k = 0; k < nf; k++)
+      for (let r = 0; r < nr; r++) {
+        const i = k * nr + r;
+        w[i] = Math.max(0, w[i] - FCFG.dry * dt);
+        let v = q[i];
+        if (v <= 0) continue;
+        if (!fbRowOn(f, r, k)) {
+          q[i] = 0;
+          continue;
+        }
+        if (fu[i] > 0)
+          v += v * (1.05 - v) * FCFG.grow * 2 * dt * (1 - w[i]) * (G.weather === 'rain' ? 0.65 : 1);
+        else v -= 0.12 * dt;
+        if (w[i] > 0.55) v -= 0.05 * dt;
+        fu[i] -= (v * dt) / FCFG.fuel;
+        c[i] = Math.min(1, c[i] + (v * dt) / FCFG.char);
+        if (v < 0.035) v = 0;
+        q[i] = v;
+        if (v > 0) {
+          lit++;
+          sum += v;
+        }
+        if (v > 0.3) {
+          const sp = v * dt,
+            ig = (rr, kk, p) => {
+              const j = kk * nr + ((rr + nr) % nr);
+              if (q[j] <= 0 && RR() < p * sp * (1 - w[j])) fbIgnite(f, (rr + nr) % nr, kk);
+            };
+          if (k + 1 < nf) ig(r, k + 1, FCFG.up * 1.6);
+          ig(r + 1, k, FCFG.side * 1.6);
+          ig(r - 1, k, FCFG.side * 1.6);
+          if (k > 0) ig(r, k - 1, FCFG.down * 1.6);
+          if (RR() < sp * 0.004) ig((RR() * nr) | 0, k, 99); // 中を通って別の面へ
+        }
+      }
+  f.lit = lit;
+  f.burn = sum / n;
+  const u = lit / n;
+  f.peak = Math.max(f.peak || 0, u);
+  f.flash = Math.max(0, f.flash - dt);
+  if (!f.flashed && u > FCFG.flash && f.burn > 0.3) fbFlash(f);
+  f.lv = !lit ? 0 : f.flash > 0 ? 4 : u > 0.35 ? 3 : u > 0.06 || lit > 3 ? 2 : 1;
+  if (!lit) return;
+  fbHurt(f, (f.burn * 100 * dt) / FCFG.burnDown, false);
+  // となりへの延焼（風下ほど燃え移りやすい）
+  if (f.grp && f.grp.n < FCFG.maxB && u > 0.3 && fbLit() < FCFG.maxLit)
+    for (const e of fbNear(f)) {
+      if (e.o.fbGone || (e.o.fb && (e.o.fb.lit || e.o.fb.w[0] > 0.6))) continue;
+      const wk = 1 + 1.7 * FIRE.wind.s * Math.cos(angDiff(FIRE.wind.a, e.a));
+      if (RR() < FCFG.jump * dt * (f.burn + 0.3) * Math.max(0.15, wk) * (1.2 - e.g / FCFG.jumpR))
+        fbJump(f, e.o);
+    }
+}
+function fbJump(f, o) {
+  const g = fbOf(o);
+  if (!g || g.st >= 4) return;
+  let r0 = 0,
+    bs = 1e9;
+  g.P.forEach((p, r) => {
+    const d = hyp(p.x + p.ax * 8 - f.o.cx, p.y + p.ay * 8 - f.o.cy);
+    if (d < bs) {
+      bs = d;
+      r0 = r;
+    }
+  });
+  fbIgnite(g, r0, Math.min(g.nf - 1, (RR() * 3) | 0), 0.3);
+  if (!g.grp) {
+    g.grp = f.grp;
+    f.grp.n++;
+  }
+  g.lit = Math.max(1, g.lit);
+  g.mine = f.mine;
+  floatText(o.cx, o.cy, '🔥 となりの建物に延焼！', '#ff8a50', true);
+}
+function fbFlash(f) {
+  f.flashed = true;
+  f.flash = 14;
+  for (let i = 0; i < f.n; i++) if (f.q[i] > 0) f.q[i] = Math.min(1, f.q[i] + 0.35);
+  for (let r = 0; r < f.nr; r++)
+    for (let k = 0; k < f.nf; k++) {
+      if (f.q[k * f.nr + r] <= 0) continue;
+      const p = f.PK[k * f.nr + r];
+      fireJet(p.x, p.y, (k + 0.5) * f.ch, p.ax * 120, p.ay * 120, 30, 13);
+      if (RR() < 0.5)
+        emit('glass', p.x + p.ax * 3, p.y + p.ay * 3, 3, {
+          sp: 70,
+          vx: p.ax * 90,
+          vy: p.ay * 90,
+          life: 1.4,
+          size: 1.6,
+          h: (k + 0.5) * f.ch
+        });
+    }
+  SND.boomS(f.o.cx, f.o.cy, 0.9);
+  SND.glass(f.o.cx, f.o.cy);
+  G.shake = Math.max(G.shake, 8);
+  const d = rectDist(player.x, player.y, f.o);
+  if (d < 75) ruinHurt(26 * (1 - d / 110), f.o);
+}
+function fbHurt(f, v, blast) {
+  if (f.st >= 4) return;
+  f.str = Math.max(0, f.str - v / (blast ? f.sz : 1));
+  const S = FCFG.stage;
+  let st = f.str <= S[3] ? 4 : f.str <= S[2] ? 3 : f.str <= S[1] ? 2 : f.str <= S[0] ? 1 : 0;
+  if (st === 4 && f.o.site && f.o.site.k !== 'st') st = 3; // 拠点・店は半壊まで（警察署は全壊する）
+  if (st > f.st) fbStage(f, st, blast);
+}
+function fbStage(f, st, blast) {
+  const old = f.st;
+  f.st = st;
+  f.an = 0;
+  const o = f.o,
+    big = st === 4;
+  if (st >= 2) {
+    const N = big ? 34 : 16,
+      hh = f.H * (st === 2 ? 0.85 : 0.5);
+    for (let i = 0; i < N; i++) {
+      const p = f.P[(RR() * f.nr) | 0];
+      const s = [RR() * f.H, hh * (0.6 + RR() * 0.6)][big ? 0 : 1];
+      emit('chunk', p.x + p.ax * 4, p.y + p.ay * 4, 1, {
+        sp: 50,
+        vx: p.ax * 45,
+        vy: p.ay * 45,
+        life: 4,
+        size: 5 + RR() * 5,
+        h: s,
+        vh: 30,
+        color: pick(['#8d8a85', '#6a665f', '#4a4642', o.wall3])
+      });
+    }
+    fireDust(f, big ? 46 : 18, big);
+    G.shake = Math.max(G.shake, big ? 20 : 9);
+    SND.boom(o.cx, o.cy);
+    floatText(o.cx, o.cy, '🏚 ' + DMG_LV[st] + '！', '#ffab91', true);
+  } else SND.glass(o.cx, o.cy);
+  if (big) {
+    for (let i = 0; i < f.n; i++) f.q[i] = 0;
+    f.lit = 0;
+    f.burn = 0;
+    f.lv = 0;
+    f.sink = 1;
+    f.sinkT = 0;
+    o.fbGone = true;
+    const gone = f.lm ? f.lm.sol : [o, ...f.ups];
+    f.goneS = f.b.solids.filter(s => gone.includes(s));
+    f.b.solids = f.b.solids.filter(s => !gone.includes(s));
+    // 倒れた衝撃：近くの建物も傷む
+    for (const e of fbNear(f))
+      if (!e.o.fbGone && blast) {
+        const g = fbOf(e.o);
+        if (g) {
+          g.mine = g.mine || f.mine;
+          fbHurt(g, 14, true);
+        }
+      }
+    const d = rectDist(player.x, player.y, o);
+    if (d < 70) ruinHurt(34 * (1 - d / 100), o);
+    ruinFall(f);
+  }
+  fbMesh(f);
+  ruinCost(f, st, old);
+}
+// 倒壊の下敷き：まわりの人・車
+function ruinFall(f) {
+  const o = f.o,
+    R = FCFG.fall.r;
+  for (const q of peds) {
+    if (q.gone || q.state === 'down' || q.state === 'board' || q.isCust) continue;
+    const d = rectDist(q.x, q.y, o);
+    if (d < R) knockPed(q, ((q.x - o.cx) / (d + 30)) * 90, ((q.y - o.cy) / (d + 30)) * 90);
+  }
+  for (const v of vehicles)
+    if (!v.dead && !v.yakuza && !v.pv && rectDist(v.x, v.y, o) < R * 0.6) {
+      toPhys(v);
+      damageNPC(v, 1.5, 0, 1);
+    }
+}
+// 火・倒壊で自分が受けるダメージ（v：0〜34）
+function ruinHurt(v, o) {
+  if (player.spec.draw === 'foot') footHurt(v, o.cx, o.cy);
+  else damagePlayer(v / 14, 0, 1, 'boom');
+}
+// 爆発が建物に当たった：強度を大きく減らし、穴のまわりから出火する。k＝強さ（爆心から遠いほど小さい）
+function fbBlast(o, x, y, h, w, k = 1, mine = false) {
+  if (!FCFG.blast[w] || !fbOK(o)) return false;
+  const f = fbOf(o);
+  return f ? fbBlastF(f, x, y, h, w, k, mine) : false;
+}
+// 鉄骨の塔・専用の形の名所：当たりが伝わらなかった時に近くを見る
+function lmShot(s) {
+  const f = lmHit(s.x, s.y, s.h);
+  if (f) fbBlastF(f, s.x, s.y, s.h, s.k, 1, true);
+  return !!f;
+}
+function fbBlastF(f, x, y, h, w, m = 1, mine = false) {
+  const pw = (FCFG.blast[w] || 0) * m,
+    o = f.o;
+  if (!pw) return false;
+  if (f.st >= 4) return true;
+  f.byW = w;
+  if (mine) f.mine = true;
+  f.blast++;
+  const hot = f.lit || fbLit() < FCFG.maxLit;
+  if (!f.grp) f.grp = { n: 1 };
+  for (let r = 0; r < f.nr; r++)
+    for (let k = 0; k < f.nf; k++) {
+      const i = k * f.nr + r,
+        p = f.PK[i],
+        d = Math.hypot(p.x - x, p.y - y, (k + 0.5) * f.ch - h);
+      if (d < 26 + pw * 0.4) f.c[i] = Math.max(f.c[i], 0.85);
+      if (hot && d < 40 + pw * 0.6) fbIgnite(f, r, k, 0.35 + 0.4 * fHash(i, f.blast));
+    }
+  for (let i = 0; i < 9; i++)
+    emit('chunk', x, y, 1, {
+      sp: 120,
+      life: 3,
+      size: 4,
+      h,
+      vh: 90,
+      color: pick(['#8d8a85', '#5a5650', o.wall3])
+    });
+  fbHurt(f, pw, true);
+  if (f.st < 4) fbMesh(f);
+  return true;
+}
+function fireDust(f, n, big) {
+  const o = f.o;
+  for (let i = 0; i < n; i++) {
+    const p = f.P[(RR() * f.nr) | 0];
+    emit('tsmoke', p.x, p.y, 1, {
+      sp: big ? 60 : 26,
+      vx: p.ax * (big ? 90 : 40),
+      vy: p.ay * (big ? 90 : 40),
+      life: big ? 5 : 3.2,
+      size: big ? 24 : 13,
+      color: pick(['#b5aea3', '#989188', '#c8c1b4']),
+      h: RR() * f.H * (big ? 0.5 : 0.8),
+      vh: 8,
+      g: -2,
+      jit: 18
+    });
+  }
+}
+// 噴き出す炎（爆発的燃焼）
+const JETS = [];
+function fireJet(x, y, h, vx, vy, vh, s) {
+  if (JETS.length < 160)
+    JETS.push({
+      x,
+      y,
+      h,
+      vx: vx * (0.5 + RR()),
+      vy: vy * (0.5 + RR()),
+      vh: vh * (0.5 + RR()),
+      s,
+      t: 0,
+      m: 0.5 + RR() * 0.5
+    });
+}
+let fireFxT = 0;
+function updateRuin(dt) {
+  if (!FBS.length) return;
+  FIRE.tick += dt;
+  const p = player;
+  // 風：ゆっくり変わる
+  FIRE.wind.a += Math.sin(G.time * 0.07) * 0.02 * dt;
+  while (FIRE.tick >= 0.1) {
+    FIRE.tick -= 0.1;
+    for (const f of FBS)
+      if (f.lit || f.w[0] > 0) fbTick(f, hyp(f.o.cx - p.x, f.o.cy - p.y) > 1300 ? 0.045 : 0.1); // 遠くの火はゆっくり
+    // 熱
+    let heat = 0;
+    for (const f of FBS) {
+      if (!f.lit || rectDist(p.x, p.y, f.o) > 34) continue;
+      for (let r = 0; r < f.nr; r++) {
+        const c = f.PK[r],
+          d = hyp(c.x - p.x, c.y - p.y);
+        if (d < 34) heat = Math.max(heat, (f.q[r] + (f.nf > 1 ? f.q[f.nr + r] * 0.4 : 0)) * (1 - d / 40));
+      }
+    }
+    // 通行人は燃えている建物から逃げる
+    for (const f of FBS)
+      if (f.lit && hyp(f.o.cx - p.x, f.o.cy - p.y) < 700)
+        for (const q of peds)
+          if (!q.gone && rectDist(q.x, q.y, f.o) < 60) q.panic = Math.max(q.panic || 0, 1.5);
+    if (heat > 0.05 && p.spec.draw === 'foot') {
+      ruinHurt(heat * 3, { cx: p.x, cy: p.y });
+      if (G.time - (FIRE.hotT || -9) > 5) {
+        FIRE.hotT = G.time;
+        showMsg('🥵 熱い！ 炎から離れろ', 1.6);
+      }
+    }
+  }
+  for (const f of FBS)
+    if (f.lm && f.st > 0 && f.st < 4 && f.an < 1) {
+      // 名所が折れる・傾く動き
+      const a0 = f.an;
+      f.an = Math.min(1, f.an + dt / 1.7);
+      if (((a0 * 18) | 0) !== ((f.an * 18) | 0) || f.an === 1) fbMesh(f);
+    }
+  for (const f of FBS)
+    if (f.st === 4 && f.sink > 0) {
+      f.sinkT += dt;
+      const s = Math.max(0, 1 - Math.pow(f.sinkT / 2.1, 1.7));
+      if (f.sink - s > 0.035 || s === 0) {
+        f.sink = s;
+        fbMesh(f);
+        fireDust(f, 5, true);
+        G.shake = Math.max(G.shake, 7 * s);
+      }
+    }
+  for (let i = JETS.length - 1; i >= 0; i--) {
+    const j = JETS[i];
+    j.t += dt;
+    j.x += j.vx * dt;
+    j.y += j.vy * dt;
+    j.h += j.vh * dt;
+    j.vx *= 1 - 1.6 * dt;
+    j.vy *= 1 - 1.6 * dt;
+    if (j.t > j.m) JETS.splice(i, 1);
+  }
+  // 火の粉
+  fireFxT -= dt;
+  if (fireFxT <= 0) {
+    fireFxT = 0.08;
+    const wx = Math.cos(FIRE.wind.a) * FIRE.wind.s * 60,
+      wy = Math.sin(FIRE.wind.a) * FIRE.wind.s * 60;
+    for (const f of FBS) {
+      if (!f.lit || hyp(f.o.cx - p.x, f.o.cy - p.y) > 1000) continue;
+      const m = Math.min(3, 1 + ((f.burn * 4) | 0));
+      for (let t = 0; t < m; t++) {
+        const r = (RR() * f.nr) | 0,
+          k = (RR() * f.nf) | 0,
+          v = f.q[k * f.nr + r];
+        if (v < 0.25) continue;
+        const c = f.PK[k * f.nr + r];
+        emit('ember', c.x + c.ax * 5, c.y + c.ay * 5, 1, {
+          sp: 16,
+          vx: wx + c.ax * 14,
+          vy: wy + c.ay * 14,
+          life: 2.6,
+          size: 1.2,
+          h: (k + 0.6) * f.ch,
+          vh: 30
+        });
+      }
+      // 延焼の前兆の見た目：火が大きくなると、風下へ濃い煙が流れ出す
+      if (f.burn > 0.28 && RR() < 0.6)
+        emit('tsmoke', f.o.cx + Math.cos(FIRE.wind.a) * 26, f.o.cy + Math.sin(FIRE.wind.a) * 26, 1, {
+          sp: 10,
+          vx: wx * 0.8,
+          vy: wy * 0.8,
+          life: 2.6,
+          size: 11,
+          color: '#5d5850',
+          h: f.H * 0.45,
+          vh: 10,
+          g: -3,
+          jit: 16
+        });
+    }
+  }
+}
+// 1棟を元に戻す
+function fbClear(f) {
+  if (f.o.fbGone) {
+    f.o.fbGone = false;
+    f.b.solids.push(...(f.goneS || []));
+    f.goneS = null;
+  }
+  f.q.fill(0);
+  f.w.fill(0);
+  f.c.fill(0);
+  if (f.fu0) f.fu.set(f.fu0);
+  else f.fu.fill(1);
+  Object.assign(f, {
+    str: 100,
+    st: 0,
+    sink: 1,
+    lit: 0,
+    burn: 0,
+    lv: 0,
+    flash: 0,
+    flashed: false,
+    blast: 0,
+    grp: null,
+    peak: 0,
+    puffs: [],
+    litT: 0,
+    ft: null,
+    ftN: 0,
+    mine: false,
+    news: 0,
+    aid: 0
+  });
+}
+function ruinReset() {
+  for (const f of FBS) {
+    const was = f.blast || f.st || f.c.some(v => v > 0);
+    fbClear(f);
+    if (was) fbMesh(f);
+  }
+  JETS.length = 0;
+  FIRE.wind = { a: RR() * 6.28, s: 0.3 + RR() * 0.7 };
+  crewReset();
+}
+
+// 名所の炎上と、名所ごとの壊れ方
+//   名所の3Dは元の形を作ってから、頂点を動かして「折れる・傾く・つぶれる」を作る（def）。段階が変わると an 0→1 で動く
+//   lat：鉄骨の塔（壁がないので、すすは描かない）／row：出火する段／max：これより高い所は燃えない（放水が届く高さ）
+const lmSm = u => u * u * (3 - 2 * u);
+const LMV = [0, 0, 0];
+// hb より上を、向き d へ ang だけ折る（w：折れ目までの半幅）
+function lmFold(x, y, z, cx, cz, hb, d, ang, w) {
+  if (y <= hb) return;
+  const dx = Math.cos(d),
+    dz = Math.sin(d),
+    a = (x - cx) * dx + (z - cz) * dz - w,
+    b = -(x - cx) * dz + (z - cz) * dx,
+    c = y - hb,
+    a2 = a * Math.cos(ang) + c * Math.sin(ang) + w,
+    c2 = -a * Math.sin(ang) + c * Math.cos(ang);
+  LMV[0] = cx + dx * a2 - dz * b;
+  LMV[1] = Math.max(1.5, hb + c2);
+  LMV[2] = cz + dz * a2 + dx * b;
+}
+const lmN = (x, z) => fHash(Math.floor(x / 13), Math.floor(z / 13));
+function lmCut(x, y, z, lim, amp, k) {
+  const L = lim + amp * (lmN(x, z) - 0.5);
+  if (y > L) LMV[1] = lerp(y, L, k);
+}
+const lmBox =
+  (q, m = 6) =>
+  (x, z) =>
+    x > q.x0 - m && x < q.x1 + m && z > q.y0 - m && z < q.y1 + m;
+const lmTab = T => h => {
+  for (let i = 0; i < T.length - 1; i++)
+    if (h <= T[i + 1][0]) return lerp(T[i][1], T[i + 1][1], (h - T[i][0]) / (T[i + 1][0] - T[i][0]));
+  return T[T.length - 1][1];
+};
+const LMF = {
+  ttower: {
+    n: '東京タワー',
+    lat: 1,
+    H: 640,
+    reg: b => ({ x0: b.cx - 104, y0: b.cy - 104, x1: b.cx + 104, y1: b.cy + 104 }),
+    hw: lmTab([
+      [0, 104],
+      [36, 86],
+      [80, 71],
+      [130, 58],
+      [190, 47],
+      [255, 39],
+      [318, 33],
+      [372, 31],
+      [410, 28],
+      [470, 20],
+      [640, 11]
+    ]),
+    row: 6,
+    max: 430,
+    cut: 418,
+    def(f, b, x, y, z, k) {
+      const d = f.seed;
+      if (f.st === 2) lmFold(x, y, z, b.cx, b.cy, 418, d, 0.42 * k, 22);
+      else if (f.st === 3) lmFold(x, y, z, b.cx, b.cy, 418, d, 0.42 + 2.3 * k, 22);
+    }
+  },
+  skytree: {
+    n: '東京スカイツリー',
+    lat: 1,
+    H: 1100,
+    c: b => [b.lm.x, b.lm.y],
+    reg: b => ({ x0: b.lm.x - 84, y0: b.lm.y - 84, x1: b.lm.x + 84, y1: b.lm.y + 84 }),
+    hw: lmTab([
+      [0, 84],
+      [120, 74],
+      [260, 64],
+      [420, 56],
+      [600, 48],
+      [840, 40],
+      [1100, 30]
+    ]),
+    row: 2,
+    max: 440,
+    cut: 760,
+    def(f, b, x, y, z, k) {
+      const d = f.seed,
+        L = b.lm;
+      if (f.st === 2) lmFold(x, y, z, L.x, L.y, 1000, d, 0.55 * k, 30);
+      else if (f.st === 3) lmFold(x, y, z, L.x, L.y, 760, d, 2.5 * k, 44);
+    }
+  },
+  tocho: {
+    n: '東京都庁',
+    m: 15,
+    H: 590,
+    reg: b => b.lm.main,
+    row: 3,
+    max: 430,
+    cut: 380,
+    def(f, b, x, y, z, k) {
+      const m = b.lm.main,
+        s = z > (m.y0 + m.y1) / 2;
+      // 双塔が片方ずつ崩れる
+      if (f.st === 2 && s) lmCut(x, y, z, 392, 60, k);
+      else if (f.st === 3) lmCut(x, y, z, s ? 330 : 372, 70, s ? 1 : k);
+    }
+  },
+  station: {
+    n: '東京駅',
+    H: 112,
+    reg: b => ({ x0: b.lm.x0, y0: b.lm.y0, x1: b.lm.x1, y1: b.lm.y1 }),
+    m: 14,
+    row: 1,
+    max: 999,
+    cut: 84,
+    def(f, b, x, y, z, k) {
+      const L = b.lm,
+        d0 = z < L.domes[0].y1 + 4,
+        d1 = z > L.domes[1].y0 - 4;
+      if (f.st === 2 && d0) lmCut(x, y, z, 88, 16, k);
+      else if (f.st === 3) lmCut(x, y, z, d0 ? 74 : 80, 26, d0 ? 1 : k);
+    }
+  },
+  dome: {
+    n: '東京ドーム',
+    H: 66,
+    c: b => [b.cx, b.cy],
+    reg: b => ({ x0: b.cx - 92, y0: b.cy - 92, x1: b.cx + 92, y1: b.cy + 92 }),
+    in: b => (x, z) => hyp(x - b.cx, z - b.cy) < 112,
+    pos(b, r, nr) {
+      // 角の丸い四角を45度回した外形
+      const t = ((r + 0.5) / nr) * 6.2832,
+        c = Math.cos(t),
+        s = Math.sin(t),
+        u = Math.sign(c) * Math.sqrt(Math.abs(c)) * 88,
+        v = Math.sign(s) * Math.sqrt(Math.abs(s)) * 88,
+        q = Math.SQRT1_2,
+        x = (u - v) * q,
+        y = (u + v) * q,
+        l = hyp(x, y);
+      return { x: b.cx + x, y: b.cy + y, ax: x / l, ay: y / l };
+    },
+    row: 1,
+    max: 999,
+    cut: 30,
+    def(f, b, x, y, z, k) {
+      // 膜屋根がしぼんで落ちくぼむ
+      const r = Math.min(1, hyp(x - b.cx, z - b.cy) / 90);
+      if (y < 27) return;
+      const g =
+        f.st === 2
+          ? lerp(y, 26 + (y - 26) * 0.35, k)
+          : f.st === 3
+            ? lerp(26 + (y - 26) * 0.35, 8 + 20 * r * r, k)
+            : y;
+      LMV[1] = g;
+    }
+  },
+  sunshine: {
+    n: 'サンシャイン60',
+    H: 624,
+    reg: b => b.lm.t,
+    row: 3,
+    max: 430,
+    cut: 360,
+    def(f, b, x, y, z, k) {
+      if (f.st === 2) lmCut(x, y, z, 490, 80, k);
+      else if (f.st === 3) lmCut(x, y, z, 330, 110, k);
+    }
+  },
+  mori: {
+    n: '六本木ヒルズ森タワー',
+    m: 20,
+    H: 640,
+    reg: b => ({ x0: b.lm.x - 60, y0: b.lm.y - 60, x1: b.lm.x + 60, y1: b.lm.y + 60 }),
+    row: 3,
+    max: 430,
+    cut: 350,
+    def(f, b, x, y, z, k) {
+      if (f.st === 2) lmCut(x, y, z, 500, 90, k);
+      else if (f.st === 3) lmCut(x, y, z, 320, 120, k);
+    }
+  },
+  diet: {
+    n: '国会議事堂',
+    H: 62,
+    reg: b => ({ x0: b.lm.x0 - 4, y0: b.lm.y0, x1: b.lm.x1 + 10, y1: b.lm.y1 }),
+    m: 12,
+    row: 1,
+    max: 999,
+    cut: 62,
+    def(f, b, x, y, z, k) {
+      // 中央の塔が傾き、崩れ落ちる
+      const L = b.lm;
+      if (Math.abs(z - b.cy) > 40 && f.st < 3) return;
+      if (f.st === 2) lmFold(x, y, z, L.xc, b.cy, 72, 0, 0.38 * k, 20);
+      else if (f.st === 3) lmCut(x, y, z, 58, 30, k);
+    }
+  },
+  bigsight: {
+    n: '東京ビッグサイト',
+    H: 150,
+    c: b => [b.lm.x, b.lm.y],
+    reg: b => ({ x0: b.lm.x - 54, y0: b.lm.y - 54, x1: b.lm.x + 54, y1: b.lm.y + 54 }),
+    hw: h => lerp(30, 54, clamp((h - 34) / 116, 0, 1)),
+    m: 10,
+    row: 2,
+    max: 999,
+    cut: 120,
+    def(f, b, x, y, z, k) {
+      // 逆三角形が柱からずれて傾く
+      if (f.st === 2) lmFold(x, y, z, b.lm.x, b.lm.y, 30, 1.2, 0.16 * k, 30);
+      else if (f.st === 3) lmFold(x, y, z, b.lm.x, b.lm.y, 30, 1.2, 0.16 + 0.42 * k, 30);
+    }
+  },
+  fujitv: {
+    n: 'フジテレビ',
+    H: 300,
+    reg: b => ({ x0: b.lm.x0, y0: b.lm.y0, x1: b.lm.x1, y1: b.lm.y1 }),
+    m: 14,
+    row: 2,
+    max: 999,
+    cut: 200,
+    def(f, b, x, y, z, k) {
+      // 球体が外れて落ち、広場へ転がる
+      const s = b.lm.sph,
+        d = Math.hypot(x - s.x, y - s.h, z - s.y);
+      if (f.st >= 2 && d < s.r + 3 && z < s.y + s.r * 0.98) {
+        const u = f.st === 2 ? k : 1,
+          fall = Math.min(1, u * 1.7),
+          roll = Math.max(0, u - 0.45) / 0.55;
+        LMV[1] = y - (s.h - s.r - 1) * fall * fall;
+        LMV[2] = z - 46 * fall - 74 * roll;
+        return;
+      }
+      if (f.st === 3) lmCut(x, y, z, 190, 90, k);
+    }
+  }
+};
+for (const b of blocks) {
+  const D = LMF[b.type];
+  if (!D || !b.lm) continue;
+  const R = D.reg(b),
+    inn = lmBox(R, 4);
+  b.lmSol = [];
+  for (const q of b.blds) if (q.lm && inn(q.cx, q.cy)) q.lmf = b;
+  for (const q of b.solids)
+    if (inn((q.x0 + q.x1) / 2, (q.y0 + q.y1) / 2)) {
+      b.lmSol.push(q);
+      if (!q.water && !q.pond) q.lmf = b;
+    }
+}
+function lmFire(b) {
+  const D = LMF[b.type];
+  if (!D) return null;
+  const o = b.lmO || (b.lmO = { lmf: b });
+  if (o.fb) return o.fb;
+  const R = D.reg(b);
+  Object.assign(o, {
+    x0: R.x0,
+    y0: R.y0,
+    x1: R.x1,
+    y1: R.y1,
+    cx: (R.x0 + R.x1) / 2,
+    cy: (R.y0 + R.y1) / 2,
+    h: (D.H - 18) / 600,
+    isB: 1,
+    lm: 1,
+    sty: 1,
+    seed: 0.5,
+    wall3: '#a9a7a2',
+    lmf: b
+  });
+  const f = fbMake(o, b, D.H, clamp(Math.round(D.H / (D.H > 400 ? 46 : 28)), 2, 24));
+  f.an = 1;
+  f.lm = {
+    D,
+    b,
+    lat: D.lat,
+    row: () => D.row,
+    sol: b.lmSol,
+    top: q => (q.st < 3 ? D.H : D.cut)
+  };
+  const hw0 = (R.x1 - R.x0) / 2;
+  for (let i = 0; i < f.n; i++) {
+    const r = i % f.nr,
+      k = (i / f.nr) | 0,
+      h = (k + 0.5) * f.ch;
+    if (h > D.max) f.fu[i] = 0;
+    if (D.pos) f.PK[i] = Object.assign({}, f.P[r], D.pos(b, r, f.nr), { hw: 16 });
+    else if (D.hw) {
+      const s = D.hw(h) / hw0,
+        p = f.P[r];
+      f.PK[i] = Object.assign({}, p, {
+        x: o.cx + (p.x - o.cx) * s,
+        y: o.cy + (p.y - o.cy) * s,
+        hw: p.hw * s
+      });
+    }
+  }
+  f.fu0 = f.fu.slice();
+  fbHide3D(f);
+  return f;
+}
+// 鉄骨の塔（東京タワー・スカイツリー）に弾が当たったか。まだ燃えていない塔も見る
+const LMLAT = blocks.filter(b => b.lm && LMF[b.type] && LMF[b.type].lat);
+function lmHit(x, y, h) {
+  if (h < 70) return null;
+  for (const b of LMLAT) {
+    const D = LMF[b.type],
+      f = b.lmO && b.lmO.fb,
+      R = D.reg(b);
+    if ((f && (f.st >= 4 || h > fbTop(f))) || h > D.H) continue;
+    const w = D.hw(h) + 4;
+    if (Math.abs(x - (R.x0 + R.x1) / 2) < w && Math.abs(y - (R.y0 + R.y1) / 2) < w) return lmFire(b);
+  }
+  return null;
+}
+// 名所のメッシュ：元の形を作り、燃えた段は黒く、壊れた段階に合わせて頂点を動かす
+function lmMesh(B, f) {
+  const b = f.lm.b,
+    D = f.lm.D,
+    inn = D.in ? D.in(b) : lmBox(f.o, D.m || 8);
+  buildLandmark3D(B, b);
+  const cr = [];
+  for (let k = 0; k < f.nf; k++) {
+    let s = 0;
+    for (let r = 0; r < f.nr; r++) s += f.c[k * f.nr + r];
+    cr[k] = s / f.nr;
+  }
+  const k = lmSm(f.an == null ? 1 : f.an);
+  for (const g of B.list)
+    for (let i = 0; i < g.nv; i++) {
+      const o = i * 8,
+        x = g.F[o],
+        y = g.F[o + 1],
+        z = g.F[o + 2];
+      if (!inn(x, z) || y < 2) continue;
+      const q = i * 32 + 12,
+        m = 1 - 0.68 * (cr[Math.min(f.nf - 1, (y / f.ch) | 0)] || 0) - (f.st >= 2 ? 0.12 : 0);
+      if (m < 0.995) for (let t = 0; t < 3; t++) g.U[q + t] *= m;
+      LMV[0] = x;
+      LMV[1] = y;
+      LMV[2] = z;
+      if (f.st >= 2 && f.st < 4) D.def(f, b, x, y, z, k);
+      else if (f.st === 4) {
+        const j = lmN(x, z);
+        LMV[1] = Math.max(1.2, Math.min(y, D.cut) * f.sink * (0.4 + 0.6 * j) + 6 * j);
+        LMV[0] = x + (x - f.o.cx) * 0.25 * (1 - f.sink) * j;
+        LMV[2] = z + (z - f.o.cy) * 0.25 * (1 - f.sink) * j;
+      }
+      g.F[o] = LMV[0];
+      g.F[o + 1] = LMV[1];
+      g.F[o + 2] = LMV[2];
+    }
+}
+
+// 火災まわり：出火・消防車（OUTRAGE第6版の sim/ruin_fx.js を、タクシーの車の走り方に合わせたもの）・消防士の消火・破壊の代償
+const FT = []; // 消火中のもの { v（消防車か消防士の位置）, f, st:'go'|'on', man }
+const BURNT = { n: 0 }; // 自分のせいで倒壊させた数（修理費が上がる）
+let ftT = 0;
+function crewReset() {
+  FT.length = 0;
+  BURNT.n = 0;
+}
+const repairCost = () => Math.round((5000 * Math.min(RUINC.repMax, 1 + BURNT.n * RUINC.rep)) / 100) * 100;
+const fireName = f =>
+  f.lm ? f.lm.D.n : distAt(f.o.cx, f.o.cy).n + (f.o.site && f.o.site.k === 'st' ? 'の警察署' : 'のビル');
+// 出火（火災イベント・消防士の行き先）。o：建物
+function startFire(o, q = 0.55) {
+  const f = fbOf(o);
+  if (!f || f.st >= 4) return null;
+  if (!f.grp) f.grp = { n: 1 };
+  const r0 = (RR() * f.nr) | 0,
+    k0 = Math.min(f.nf - 1, 1 + ((RR() * 3) | 0));
+  for (let d = 0; d < 3; d++)
+    for (let k = k0; k < Math.min(f.nf, k0 + 2); k++) fbIgnite(f, (r0 + d) % f.nr, k, q - d * 0.1);
+  f.lit = Math.max(1, f.lit);
+  return f;
+}
+// 自車から見て min〜max の距離にある、燃やせる建物
+function firePlace(min, max, x = player.x, y = player.y) {
+  const L = [];
+  for (const b of blocks) {
+    if (b.type !== 'build' || b.water) continue;
+    const d = hyp(b.cx - x, b.cy - y);
+    if (d < min || d > max) continue;
+    for (const o of b.blds) if (fbOK(o) && !o.fb && !o.site && !o.baseH && HG(o.h) > 60) L.push(o);
+  }
+  return L.length ? pick(L) : null;
+}
+const litFires = () => FBS.filter(f => f.lit && f.st < 4);
+function fireNear(x, y, r) {
+  for (const f of FBS) if (f.lit && f.st < 4 && hyp(f.o.cx - x, f.o.cy - y) < r) return f;
+  return null;
+}
+// ===== 破壊の代償（fbStage から）
+function ruinCost(f, st, old) {
+  const nm = fireName(f);
+  if (st >= 3 && old < 3 && st < 4) newsAdd(`${nm}が半壊${f.mine ? '　原因はタクシーか' : ''}`, f.mine);
+  if (st === 4) {
+    newsAdd(`${nm}が倒壊${f.mine ? '　タクシー運転手の関与か' : ''}`, f.mine, 1);
+    stat('collapse');
+  }
+  if (!f.mine) return;
+  if (st === 4) {
+    const c = f.lm ? RUINC.billLm : RUINC.bill;
+    BURNT.n++;
+    G.money -= c;
+    store.set('money', G.money);
+    crime('建物の倒壊', 6, true);
+    repAdd('o', f.lm ? -20 : -8);
+    demerit(2, '建物の倒壊');
+    showBanner('COLLAPSE', `${nm}が倒壊　賠償金 −¥${c.toLocaleString()}`, '#ff7043');
+    showMsg(
+      `🏚 賠償金 ¥${c.toLocaleString()}。修理工場の料金も ¥${repairCost().toLocaleString()} に値上がりした`,
+      3.4
+    );
+  } else if (st >= 2) crime('建物の破壊', 2, true);
+}
+// 主砲・ロケットが建物に当たった
+function ruinShot() {
+  crime('街なかでの砲撃', 1);
+}
+// ===== 消防車
+function ftDist(f) {
+  if (f.dm && f.dmC === CLOSED.size) return f.dm;
+  const N = (NB + 1) * (NB + 1),
+    d = new Int16Array(N).fill(-1),
+    q = [],
+    i0 = Math.floor(f.o.cx / P),
+    j0 = Math.floor(f.o.cy / P);
+  // 建物の区画がまとまっているときは、いちばん近い交差点から
+  for (let r = 0; r < 4 && !q.length; r++)
+    for (let i = i0 - r; i <= i0 + 1 + r; i++)
+      for (let j = j0 - r; j <= j0 + 1 + r; j++) {
+        if (
+          i < 0 ||
+          j < 0 ||
+          i > NB ||
+          j > NB ||
+          d[nid(i, j)] === 0 ||
+          ![0, 1, 2, 3].some(e => hasRoad(i, j, e))
+        )
+          continue;
+        d[nid(i, j)] = 0;
+        q.push(nid(i, j));
+      }
+  for (let h = 0; h < q.length; h++) {
+    const n = q[h],
+      i = n % (NB + 1),
+      j = (n / (NB + 1)) | 0;
+    for (let e = 0; e < 4; e++) {
+      if (!hasRoad(i, j, e)) continue;
+      const m = nid(i + DX[e], j + DY[e]);
+      if (d[m] < 0) {
+        d[m] = d[n] + 1;
+        q.push(m);
+      }
+    }
+  }
+  f.dmC = CLOSED.size;
+  return (f.dm = d);
+}
+// 次に曲がる向き（sim/spawn.js の setLane から）
+function ftNext(v, i, j, opts) {
+  const f = v.ftruck.f,
+    D = ftDist(f);
+  let be = opts[0],
+    bs = 1e18;
+  for (const e of opts) {
+    const k = D[nid(i + DX[e], j + DY[e])],
+      s = (k < 0 ? 999 : k) * 1e5 + hyp((i + DX[e] * 0.5) * P - f.o.cx, (j + DY[e] * 0.5) * P - f.o.cy);
+    if (s < bs) {
+      bs = s;
+      be = e;
+    }
+  }
+  return be;
+}
+function ftSpawn(f) {
+  const o = f.o,
+    L = [],
+    F = YR.ft;
+  for (let i = 0; i <= NB; i++)
+    for (let j = 0; j <= NB; j++) {
+      const x = i * P,
+        y = j * P,
+        d = hyp(x - o.cx, y - o.cy);
+      if (
+        d < F.from[0] ||
+        d > F.from[1] ||
+        ftDist(f)[nid(i, j)] < 1 ||
+        hyp(x - player.x, y - player.y) < 260 ||
+        !hiddenFromCam(x, y)
+      )
+        continue;
+      L.push([i, j]);
+    }
+  if (!L.length) return null;
+  const [i, j] = pick(L),
+    ds = [0, 1, 2, 3].filter(e => hasRoad(i, j, e)),
+    v = makeNPC('truck'),
+    t = { v, f, st: 'go', t: 0, cell: null };
+  Object.assign(v, {
+    ftruck: t,
+    fireCar: 1,
+    l: 66,
+    w: 26,
+    hp: 6,
+    mass: 2.6,
+    color: '#d3231f',
+    box: '#d3231f',
+    maxSp: F.sp,
+    siren: true
+  });
+  setLane(v, i, j, ftNext(v, i, j, ds), 0);
+  placeSeg(v);
+  if (vehicles.some(q => hyp(q.x - v.x, q.y - v.y) < 80)) return null;
+  v.speed = F.sp * 0.6;
+  vehicles.push(v);
+  FT.push(t);
+  f.ft = t;
+  return t;
+}
+function ftLeave(t) {
+  t.f.ft = null;
+  t.f.ftN = (t.f.ftN || 0) + 1;
+  if (t.man) return;
+  t.v.ftruck = null; // 見た目は消防車のまま、ふつうの車として帰っていく（tryRecover）
+  t.v.siren = false;
+  t.v.maxSp = 170;
+}
+// 消防士を送り届けた：ホースをつないで消火に加わる
+function fireAid(f) {
+  const p = player,
+    a = Math.atan2(f.o.cy - p.y, f.o.cx - p.x);
+  FT.push({
+    v: { x: p.x + Math.cos(a) * 26, y: p.y + Math.sin(a) * 26, a },
+    f,
+    st: 'on',
+    man: 1,
+    t: 0,
+    cell: null
+  });
+}
+function updateCrew(dt) {
+  ftT -= dt;
+  if (ftT <= 0) {
+    ftT = 1;
+    for (const f of FBS) {
+      if (!f.lit || f.st >= 4) continue;
+      if (!f.news) {
+        f.news = 1;
+        if (hyp(f.o.cx - player.x, f.o.cy - player.y) < 2600)
+          newsAdd(`${fireName(f)}で火災　消防が出動`, f.mine);
+      }
+      f.litT = (f.litT || 0) + 1;
+      if (
+        f.litT >= YR.ft.wait &&
+        !f.ft &&
+        (f.ftN || 0) < 3 &&
+        FT.filter(t => !t.man).length < YR.ft.max &&
+        hyp(f.o.cx - player.x, f.o.cy - player.y) < YR.ft.see
+      )
+        ftSpawn(f);
+    }
+  }
+  for (let i = FT.length - 1; i >= 0; i--) {
+    const t = FT[i],
+      { v, f } = t;
+    t.t += dt;
+    if (!t.man && (v.dead || !vehicles.includes(v))) {
+      if (v.dead && G.time - v.byP < 10) {
+        crime('消防車を壊した', 5, true);
+        repAdd('o', -10);
+        demerit(1, '消防車の破壊');
+        newsAdd('出動中の消防車が破壊される　タクシーの犯行か', true, 1);
+      }
+      f.ft = null;
+      f.ftN = (f.ftN || 0) + 1;
+      FT.splice(i, 1);
+      continue;
+    }
+    if (!f.lit || f.st >= 4 || (t.st === 'go' && t.t > YR.ft.lim) || (t.man && t.t > 40)) {
+      if (t.st === 'on' && !f.lit && f.st < 4 && hyp(v.x - player.x, v.y - player.y) < 700)
+        showMsg('🚒 火が消し止められた', 2);
+      ftLeave(t);
+      FT.splice(i, 1);
+      continue;
+    }
+    if (t.st === 'go') {
+      if (rectDist(v.x, v.y, f.o) < YR.ft.near) {
+        t.st = 'on';
+        toPhys(v);
+        SND.honk(v.x, v.y);
+        if (hyp(v.x - player.x, v.y - player.y) < 700) showMsg('🚒 消防車が到着。放水が始まった', 2);
+      }
+      continue;
+    }
+    if (!t.man) {
+      v.vx *= Math.exp(-5 * dt);
+      v.vy *= Math.exp(-5 * dt);
+    }
+    t.wt = (t.wt || 0) - dt;
+    if (t.wt > 0) continue;
+    t.wt = 0.1;
+    const H = [];
+    for (let k = 0; k < f.n; k++) if (f.q[k] > 0) H.push(k);
+    H.sort((a, b) => f.q[b] - f.q[a]);
+    const pw = YR.ft.pw * (t.man ? 1.6 : 1);
+    for (const k of H.slice(0, YR.ft.cells + (t.man ? 4 : 0))) {
+      f.q[k] = Math.max(0, f.q[k] - pw * 2.2);
+      f.w[k] = Math.min(1, f.w[k] + pw * 2.4);
+    }
+    if (!t.cell || !(f.q[t.cell.k] > 0) || RR() < 0.04) {
+      const vis = H.filter(k => (v.x - f.PK[k].x) * f.PK[k].ax + (v.y - f.PK[k].y) * f.PK[k].ay > 0),
+        k = vis.length ? vis[0] : H[0];
+      t.cell = k == null ? null : { k, x: f.PK[k].x, y: f.PK[k].y, h: (((k / f.nr) | 0) + 0.5) * f.ch };
+    }
+    if (t.cell && RR() < 0.5)
+      emit('tsmoke', t.cell.x, t.cell.y, 1, {
+        sp: 12,
+        life: 1.6,
+        size: 6,
+        color: '#dfe6ea',
+        h: t.cell.h,
+        vh: 14,
+        g: -3,
+        jit: 6
+      });
+  }
+}
+// 車の爆発・自車の大破が建物のそばで起きると、ときどき燃え移る（sim/damage.js の explode から）
+function explodeIgnite(x, y, src, byPl) {
+  if (!src || (!G.evOn && src !== player)) return;
+  const own = src === player;
+  if (RR() > (own ? 0.7 : 0.3) || fbLit() >= FCFG.maxLit) return;
+  const ss = [];
+  solidsNear(x, y, 44, ss);
+  let best = null,
+    bd = 40;
+  for (const o of ss) {
+    if (!fbOK(o)) continue;
+    const d = rectDist(x, y, o);
+    if (d < bd) {
+      bd = d;
+      best = o;
+    }
+  }
+  if (!best) return;
+  fbBlast(
+    best,
+    clamp(x, best.x0, best.x1),
+    clamp(y, best.y0, best.y1),
+    12,
+    own ? 'wreck' : 'car',
+    1,
+    own || byPl
+  );
+}
+
+// 追加の出来事の中身：抗争（yk と yk2 の銃撃戦）・大規模な検問・火災。出来事の始まりと終わりは sim/events.js
+const TURF = { f: null, x: 0, y: 0, polT: 0, fireT: 0 };
+const CHK = []; // 検問 { x, y, v（縦の道か）, done, cars }
+// 自車から min〜max の距離の、橋でない道路の区間のまん中
+function segSpot(min, max, ok) {
+  const L = [];
+  for (let i = 0; i <= NB; i++)
+    for (let j = 0; j <= NB; j++)
+      for (const v of [0, 1]) {
+        if (v ? !hasV(i, j) : !hasH(i, j) || isBridgeH(i, j)) continue;
+        const x = v ? i * P : (i + 0.5) * P,
+          y = v ? (j + 0.5) * P : j * P,
+          d = hyp(x - player.x, y - player.y);
+        if (d > min && d < max && !CLOSED.has(segKey(i, j, v)) && (!ok || ok(x, y)))
+          L.push({ x, y, v, i, j });
+      }
+  return L.length ? pick(L) : null;
+}
+function turfStart() {
+  const S = segSpot(520, 900, (x, y) => hiddenFromCam(x, y)) || segSpot(520, 1100);
+  if (!S) return false;
+  const f = { x: S.x, y: S.y, t: EVENTS.turf.dur - 3, cars: [], men: [], done: false, endT: 0, turf: true };
+  fights.push(f);
+  Object.assign(TURF, { f, x: S.x, y: S.y, polT: 15, fireT: 14 + RR() * 14 });
+  for (let k = 0; k < 4; k++) {
+    const v = mkYakuza(),
+      al = (k < 2 ? -1 : 1) * (62 + (k & 1) * 14),
+      la = (k & 1 ? 1 : -1) * 24;
+    v.x = S.x + (S.v ? la : al);
+    v.y = S.y + (S.v ? al : la);
+    v.a = (S.v ? Math.PI / 2 : 0) + (k & 1 ? 0.5 : -0.5) + (k < 2 ? 0 : Math.PI);
+    if (k >= 2) v.color = '#ece7da';
+    v.mode = 'phys';
+    vehicles.push(v);
+    ykJoin(f, v, k < 2 ? 'yk' : 'yk2');
+  }
+  for (const v of vehicles)
+    if (!v.gf && !v.mine && hyp(v.x - S.x, v.y - S.y) < 120 && v.mode === 'ai') v.gone = true;
+  for (let k = vehicles.length - 1; k >= 0; k--) if (vehicles[k].gone) vehicles.splice(k, 1);
+  newsAdd(`${distAt(S.x, S.y).n}で暴力団同士の抗争　発砲音相次ぐ`, false, 1);
+  return true;
+}
+function updateTurf(dt) {
+  const f = TURF.f;
+  if (!f || f.done) return;
+  const p = player,
+    d = hyp(p.x - f.x, p.y - f.y);
+  // 流れ弾
+  if (d < 190 && !p.dead && !heliAir(p) && RR() < dt * 0.32) {
+    const a = RR() * 6.28;
+    ykTracer(p.x + Math.cos(a) * 160, p.y + Math.sin(a) * 160, 12, p.x, p.y, 9);
+    if (isFoot(p)) footHurt(12, f.x, f.y);
+    else damagePlayer(WALL_DMG, Math.cos(a), Math.sin(a), 'shot');
+    floatText(p.x, p.y - 22, '流れ弾！', '#ff5252');
+  }
+  if (TURF.polT > 0 && (TURF.polT -= dt) <= 0)
+    for (let k = 0; k < 2; k++) {
+      const v = turfCop(f);
+      if (v) ykJoin(f, v, 'pol');
+    }
+  if (TURF.fireT > 0 && (TURF.fireT -= dt) <= 0 && RR() < 0.5) {
+    const o = firePlace(0, 300, f.x, f.y);
+    if (o) startFire(o);
+  }
+}
+function turfCop(f) {
+  const L = nodes.filter(
+    n =>
+      n.deg && hyp(n.x - f.x, n.y - f.y) > 380 && hyp(n.x - f.x, n.y - f.y) < 900 && hiddenFromCam(n.x, n.y)
+  );
+  if (!L.length) return null;
+  const n = pick(L),
+    v = makeNPC('sedan');
+  Object.assign(v, {
+    police: true,
+    color: '#f4f4f4',
+    hp: 6,
+    x: n.x,
+    y: n.y,
+    a: Math.atan2(f.y - n.y, f.x - n.x),
+    mode: 'phys',
+    siren: true
+  });
+  vehicles.push(v);
+  return v;
+}
+// ===== 大規模な検問
+function checkStart() {
+  CHK.length = 0;
+  for (let k = 0; k < 6; k++) {
+    const S = segSpot(
+      420,
+      1700,
+      (x, y) =>
+        !CHK.some(c => hyp(c.x - x, c.y - y) < P * 2) &&
+        !(fights.length && hyp(fights[0].x - x, fights[0].y - y) < 500)
+    );
+    if (!S) continue;
+    const c = { x: S.x, y: S.y, v: S.v, done: false, cars: [], cop: null };
+    for (const s of [-1, 1]) {
+      const v = makeNPC('sedan');
+      Object.assign(v, {
+        police: true,
+        mode: 'block',
+        x: S.x + (S.v ? s * 40 : s * 34),
+        y: S.y + (S.v ? s * 34 : s * 40),
+        a: (S.v ? Math.PI / 2 : 0) + (s > 0 ? Math.PI : 0),
+        hp: 6,
+        siren: true,
+        color: '#f4f4f4',
+        chk: 1
+      });
+      vehicles.push(v);
+      c.cars.push(v);
+    }
+    CHK.push(c);
+  }
+  if (CHK.length) newsAdd('都内各所で大規模検問　警視庁', false);
+  return CHK.length > 0;
+}
+function checkStop() {
+  for (const c of CHK)
+    for (const v of c.cars)
+      if (!v.dead && v.mode === 'block') {
+        v.mode = 'phys';
+        v.siren = false;
+        v.chk = 0;
+        v.still = 2;
+      }
+  CHK.length = 0;
+}
+const shady = () => ride.state === 'ride' && (ride.vip === 'yakuza' || ride.vip === 'thief');
+function updateCheck() {
+  const p = player;
+  if (p.dead || heliAir(p)) return;
+  for (const c of CHK) {
+    const al = c.v ? p.y - c.y : p.x - c.x,
+      la = c.v ? p.x - c.x : p.y - c.y;
+    if (c.done || Math.abs(al) > 60 || Math.abs(la) > HR) continue;
+    const kmh = hyp(p.vx, p.vy) * KMH;
+    if (WNT.stars > 0) {
+      c.done = true;
+      addHeat(1, '検問', '🚔 手配中の車だ！ 検問で見つかった');
+    } else if (kmh > 48) {
+      c.done = true;
+      crime('検問の突破', 2, true);
+      newsAdd('検問を突破　タクシーが逃走', true);
+    } else if (Math.abs(al) < 22) {
+      c.done = true;
+      if (shady() && RR() < 0.6) {
+        addHeat(
+          3,
+          '検問',
+          ride.vip === 'yakuza' ? '🚔 後ろの席の幹部に気づかれた！' : '🚔 後ろの席の怪盗に気づかれた！'
+        );
+      } else {
+        repAdd('o', 1);
+        floatText(
+          c.x,
+          c.y - 26,
+          pick(['ご協力ありがとうございます！', 'お気をつけて！', '免許証、確認しました']),
+          '#9fd0ff'
+        );
+        SND.chime();
+      }
+    }
+  }
+}
+// ===== 火災
+function fireEvent() {
+  const o = firePlace(500, 1300);
+  return !!(o && startFire(o, 0.7));
+}
+
+// 徒歩：車を降りて歩く・拳銃（警視庁24時／OUTRAGE の徒歩の仕組みを、タクシー用に小さくしたもの）
+// player.spec === FOOTSPEC のとき徒歩。降りた車は FOOT.car（v.pv）として止まっていて、近づいて乗る。G.vehKey は車のまま
+// 体力は player.dmg（0〜100。100で倒れる）。撃つと手配度が上がるが、襲われている間（selfDefense）は上がらない
+const FOOT = { car: null, aim: 0, aimT: -9, cd: 0, hurtT: -99, foeT: -99, hintT: 0, me: null };
+const isFoot = p => (p || player) && (p || player).spec === FOOTSPEC;
+// 新しい車で始めるとき（newPlayer から）：止めてある車を片付ける
+function footDrop() {
+  const v = FOOT.car;
+  FOOT.car = null;
+  const i = v ? vehicles.indexOf(v) : -1;
+  if (i >= 0) vehicles.splice(i, 1);
+}
+function footCan() {
+  const p = player,
+    d = p && p.spec.draw;
+  return !!(
+    G.started &&
+    !G.paused &&
+    p &&
+    !p.dead &&
+    !p.burning &&
+    !G.repair &&
+    !p.jv &&
+    !['heli', 'horse', 'yoko', 'rick'].includes(d)
+  );
+}
+function footToggle() {
+  if (!footCan()) {
+    if (G.started && !G.paused && player && !player.dead)
+      showMsg(`🚶 ${player.spec.name}では降りられません`, 1.6);
+    return;
+  }
+  SND.init();
+  if (isFoot()) footEnter();
+  else if (hyp(player.vx, player.vy) > 40) showMsg('🚗 スピードを落としてから降りよう', 1.6);
+  else footExit();
+}
+function footExit(quiet) {
+  const p = player,
+    v = parkedFromPlayer(),
+    ca = Math.cos(p.a),
+    sa = Math.sin(p.a),
+    side = p.w / 2 + 9;
+  v.police = false; // parkedFromPlayer は警察車両として作るため
+  v.mine = true;
+  v.vx = v.vy = 0;
+  v.x = p.x;
+  v.y = p.y;
+  vehicles.push(v);
+  FOOT.car = null;
+  newPlayer(p.x + sa * side, p.y - ca * side, p.a, FOOTSPEC);
+  FOOT.car = v;
+  unstickH(player);
+  FOOT.aim = p.a;
+  touch.up = touch.down = 0;
+  SND.click();
+  if (!quiet)
+    showMsg(
+      G.footHint
+        ? '🚶 車を降りた'
+        : '🚶 車を降りた。スティックで歩く・🔫で拳銃（近くの敵を自動でねらう）・🚕で車に戻る<br><span style="font-size:9.5px">発砲は手配度が上がる。襲われたときの反撃は正当防衛</span>',
+      G.footHint ? 1.4 : 4
+    );
+  G.footHint = 1;
+  hudExtra();
+}
+function boardDist(v, x, y) {
+  const c = Math.cos(v.a),
+    s = Math.sin(v.a),
+    dx = x - v.x,
+    dy = y - v.y;
+  return hyp(
+    Math.max(Math.abs(dx * c + dy * s) - v.l / 2, 0),
+    Math.max(Math.abs(-dx * s + dy * c) - v.w / 2, 0)
+  );
+}
+function footEnter(force) {
+  const v = FOOT.car,
+    p = player;
+  if (!v || v.dead || !vehicles.includes(v)) return false;
+  if (!force && boardDist(v, p.x, p.y) > 26) {
+    showMsg('🚕 自分の車に近づいて乗ろう（ミニマップの黄色い🚕）', 1.8);
+    return false;
+  }
+  footDrop();
+  newPlayer(v.x, v.y, v.a);
+  Object.assign(player, {
+    dmg: Math.min(v.hits || 0, player.spec.hp - 0.5),
+    dents: v.dents || [],
+    lostWheel: v.lostWheel ?? -1,
+    wrot: v.wrot || 0
+  });
+  SND.click();
+  hudExtra();
+  return true;
+}
+// 襲われているか（この間の発砲は正当防衛）
+function selfDefense() {
+  if (RAID.on && RAID.phase === 'fight') return true;
+  if (G.time - FOOT.foeT < 6) return true;
+  for (const v of vehicles)
+    if (v.yk === 'hunt' && !v.dead && hyp(v.x - player.x, v.y - player.y) < 600) return true;
+  return false;
+}
+// 入力（readInput から）：倒した向き（カメラから見た向き）へ歩く
+function footInput(dt) {
+  let x = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0),
+    y = (keys.ArrowDown || keys.KeyS ? 1 : 0) - (keys.ArrowUp || keys.KeyW ? 1 : 0);
+  if (touch.up) y = -1;
+  if (touch.down) y = 1;
+  if (joy.active) {
+    x = joy.x;
+    y = joy.y;
+  }
+  if (look.active) {
+    lookStick(look.x, look.y, dt);
+    camU.idle = 0;
+  }
+  G.gpFire = 0;
+  for (const gp of navigator.getGamepads ? navigator.getGamepads() : []) {
+    if (!gp || !gp.connected) continue;
+    const bv = i => (gp.buttons[i] ? gp.buttons[i].value || (gp.buttons[i].pressed ? 1 : 0) : 0),
+      edge = i => {
+        const d = bv(i) > 0.5,
+          was = gpPrev[i];
+        gpPrev[i] = d;
+        return d && !was;
+      };
+    if (hyp(gp.axes[0] || 0, gp.axes[1] || 0) > 0.2) {
+      x = gp.axes[0];
+      y = gp.axes[1];
+    }
+    const dz = v => (Math.abs(v || 0) > 0.15 ? v : 0);
+    if (dz(gp.axes[2]) || dz(gp.axes[3])) lookStick(dz(gp.axes[2]), dz(gp.axes[3]), dt);
+    G.gpFire = bv(4) > 0.5 || bv(7) > 0.5 ? 1 : 0;
+    if (edge(13)) footToggle();
+    if (edge(3)) cycleView();
+    if (edge(9)) togglePause();
+    if (edge(8)) toggleBigMap();
+    break;
+  }
+  const m = hyp(x, y);
+  input.steer = input.thr = input.brk = input.hand = 0;
+  input.mm = m < 0.14 ? 0 : Math.min(1, m / 0.85);
+  mcd.ref = null;
+  mcd.want = null;
+  if (input.mm) {
+    const sa = Math.atan2(x, -y);
+    input.ma = (G.view === '2d' || !gl3ok ? -Math.PI / 2 : camLookYaw()) + sa;
+    if (Math.abs(sa) < 1.3 && G.view !== '2d') mcd.want = input.ma - camU.yaw;
+  }
+}
+function updateFoot(dt) {
+  const p = player,
+    s = p.spec,
+    v = FOOT.car;
+  if (!v || v.dead || !vehicles.includes(v)) {
+    if (v && v.dead) {
+      showMsg('💥 止めていた車が爆発した！', 2);
+      wreckPlayerVeh();
+    } else footLostCar();
+    return;
+  }
+  const m = input.mm || 0,
+    tx = m ? Math.cos(input.ma) * s.max * m : 0,
+    ty = m ? Math.sin(input.ma) * s.max * m : 0,
+    k = Math.min(1, dt * 11);
+  p.vx += (tx - p.vx) * k;
+  p.vy += (ty - p.vy) * k;
+  p.x += p.vx * dt;
+  p.y += p.vy * dt;
+  const sp = hyp(p.vx, p.vy),
+    aim = G.time - FOOT.aimT < 1,
+    ta = aim ? FOOT.aim : m ? input.ma : p.a;
+  p.a = wrapA(p.a + clamp(angDiff(p.a, ta), -s.turn * dt, s.turn * dt));
+  p.aimOff = wrapA(FOOT.aim - p.a);
+  p.aimP = 0;
+  p.anim = (p.anim || 0) + (sp > 3 ? 4 + sp * 0.14 : 0) * dt;
+  p.steer = 0;
+  p.brake = false;
+  if (pushOutH(p, 5)) {
+    p.vx *= 0.8;
+    p.vy *= 0.8;
+  }
+  const lim = -HR + 8,
+    l2 = WORLD + HR - 8;
+  p.x = clamp(p.x, lim, l2);
+  p.y = clamp(p.y, lim, l2);
+  if (G.time - FOOT.hurtT > 5) p.dmg = Math.max(0, p.dmg - FOOTC.heal * dt);
+  footTraffic(p);
+  if (boardDist(v, p.x, p.y) > 700 && G.time > FOOT.hintT) {
+    FOOT.hintT = G.time + 12;
+    showMsg('🚕 車から離れすぎています。ミニマップの黄色い🚕に戻ろう', 2.2);
+  }
+}
+// 走ってきた車にはねられる・車体は通り抜けない
+function footTraffic(p) {
+  for (const v of vehicles) {
+    if (Math.abs(v.x - p.x) > 70 || Math.abs(v.y - p.y) > 70) continue;
+    const c = Math.cos(v.a),
+      s = Math.sin(v.a),
+      dx = p.x - v.x,
+      dy = p.y - v.y,
+      lx = dx * c + dy * s,
+      ly = -dx * s + dy * c,
+      ex = v.l / 2 + 5 - Math.abs(lx),
+      ey = v.w / 2 + 5 - Math.abs(ly);
+    if (ex <= 0 || ey <= 0) continue;
+    const vx = v.mode === 'ai' ? c * v.speed : v.vx,
+      vy = v.mode === 'ai' ? s * v.speed : v.vy,
+      sp = hyp(vx, vy);
+    if (sp > 55 && p.hitCD <= 0 && !v.mine) {
+      p.hitCD = 1.2;
+      footHurt(clamp(sp * 0.16, 8, 45), v.x, v.y);
+      SND.thud(p.x, p.y);
+      p.vx += vx * 0.9;
+      p.vy += vy * 0.9;
+    }
+    if (ex < ey) {
+      const q = Math.sign(lx || 1) * ex;
+      p.x += c * q;
+      p.y += s * q;
+    } else {
+      const q = Math.sign(ly || 1) * ey;
+      p.x -= s * q;
+      p.y += c * q;
+    }
+  }
+  p.hitCD -= 1 / 60;
+}
+function footHurt(v, x, y) {
+  const p = player;
+  if (p.dead || !isFoot(p)) return;
+  p.dmg += v;
+  FOOT.hurtT = G.time;
+  G.hitF = Math.min(1, G.hitF + 0.3 + v * 0.01);
+  G.shake = Math.max(G.shake, 4);
+  HAP.play('hurt', 0.9);
+  if (p.dmg >= 100) footDown();
+}
+// 倒れた：車へ戻され、治療費を払う（襲撃の最中なら負け）
+function footDown() {
+  if (RAID.on) {
+    raidLose('倒れてしまった');
+    return;
+  }
+  const c = FOOTC.fee;
+  G.money -= c;
+  store.set('money', G.money);
+  G.grayT = 1.2;
+  showBanner('DOWN', '同僚が車まで運んでくれた', '#ff8a80');
+  showMsg(`🏥 倒れてしまった… 治療費 −¥${c.toLocaleString()}`, 2.8);
+  if (ride.state === 'ride') comboBreak('倒れた');
+  if (!footEnter(true)) footLostCar();
+}
+// 車がなくなったとき：代車で出直す
+function footLostCar() {
+  footDrop();
+  respawn();
+}
+// ===== 拳銃
+function footTarget() {
+  const p = player;
+  let best = null,
+    bd = FOOTC.range;
+  for (const q of peds) {
+    if (!q.foe || q.gone || q.state === 'down') continue;
+    const d = hyp(q.x - p.x, q.y - p.y);
+    if (d < bd && !occluded(p.x, p.y, q.x, q.y)) {
+      bd = d;
+      best = q;
+    }
+  }
+  if (best) return best;
+  for (const v of vehicles) {
+    if (v.yk !== 'hunt' || v.dead) continue;
+    const d = hyp(v.x - p.x, v.y - p.y);
+    if (d < bd && !occluded(p.x, p.y, v.x, v.y)) {
+      bd = d;
+      best = v;
+    }
+  }
+  return best;
+}
+// 毎フレーム（updateWeapon から）
+function footWeapon(dt) {
+  FOOT.cd = Math.max(0, FOOT.cd - dt);
+  const T = footTarget(),
+    free = G.time - Math.max(G.tapAimT ?? -99, G.mouseT ?? -99) < 2.5;
+  if (T && !free) {
+    FOOT.aim = Math.atan2(T.y - player.y, T.x - player.x);
+    FOOT.aimT = G.time;
+  }
+  const tap = G.tapFire && G.time - G.tapFire < 0.5;
+  if (
+    (keys.KeyF || keys.Enter || touch.fire || G.gpFire || G.mouseFire || tap) &&
+    FOOT.cd <= 0 &&
+    !G.repair
+  ) {
+    G.tapFire = 0;
+    if (!T && !free) FOOT.aim = player.a;
+    FOOT.aimT = G.time;
+    footFire();
+  }
+}
+function footFire() {
+  const p = player,
+    a = FOOT.aim + (RR() - 0.5) * 0.045,
+    ca = Math.cos(a),
+    sa = Math.sin(a),
+    x0 = p.x + ca * 7,
+    y0 = p.y + sa * 7,
+    def = selfDefense();
+  FOOT.cd = FOOTC.cd;
+  p.recoil = 1;
+  let ex = x0,
+    ey = y0,
+    hit = null;
+  for (let d = 0; d < FOOTC.range && !hit; d += 5) {
+    ex = x0 + ca * d;
+    ey = y0 + sa * d;
+    for (const q of peds)
+      if (!q.gone && q.state !== 'down' && q.state !== 'board' && (q.x - ex) ** 2 + (q.y - ey) ** 2 < 42) {
+        hit = { p: q };
+        break;
+      }
+    if (hit) break;
+    for (const v of vehicles)
+      if (!v.mine && Math.abs(v.x - ex) < 50 && Math.abs(v.y - ey) < 50 && boardDist(v, ex, ey) <= 0) {
+        hit = { v };
+        break;
+      }
+    if (hit) break;
+    solidsNear(ex, ey, 3, tmpS2);
+    for (const o of tmpS2)
+      if (!o.water && !o.pond && ex > o.x0 && ex < o.x1 && ey > o.y0 && ey < o.y1) {
+        hit = { o };
+        break;
+      }
+  }
+  ykTracer(x0, y0, 12, ex, ey, hit && hit.o ? 12 : 9);
+  SND.gun(x0, y0);
+  ykPanic(x0, y0);
+  G.shake = Math.max(G.shake, 1.6);
+  HAP.play('fire', 0.6);
+  if (hit) emit('spark', ex, ey, 5, { sp: 90, life: 0.3, size: 1.5, h: 9, vh: 40 });
+  stat('shot');
+  // 線引き：襲われている間の発砲は正当防衛。ただし関係のない人・車に当てたら罪になる
+  if (hit && hit.p) {
+    const q = hit.p;
+    if (q.foe) {
+      foeHurt(q, FOOTC.dmg, ca, sa);
+      return;
+    }
+    knockPed(q, ca * 60, sa * 60);
+    if (q.cop) crime('警察官への発砲', 5, true);
+    else if (!q.gf) crime('発砲による人身事故', 4, true);
+    return;
+  }
+  if (hit && hit.v) {
+    const v = hit.v;
+    if (v.yakuza) {
+      v.shotN = (v.shotN || 0) + 1;
+      if (v.yk === 'hunt' && v.shotN >= 5) {
+        floatText(v.x, v.y - 26, 'タイヤがパンク！', '#ffcc80');
+        ykCalm(v);
+        v.retire = true;
+        v.shotN = 0;
+      } else ykProvoke(v);
+      if (def) return;
+    } else {
+      damageNPC(v, 0.6, -ca, -sa, true);
+      if (v.police) {
+        crime('パトカーへの発砲', 3, true);
+        return;
+      }
+      crime('車への発砲', 3);
+      return;
+    }
+  }
+  if (!def) crime('発砲', FOOTC.heat);
+  else if (!G.defHint) {
+    G.defHint = 1;
+    showMsg('⚖️ 襲われている間の反撃は正当防衛（手配度は上がらない）', 2.4);
+  }
+}
+// 描画用：自分の体（human3D・drawHuman2D に渡す）
+function footMe() {
+  const p = player,
+    q = FOOT.me || (FOOT.me = { seed: 0.3, h: 1.02, sk: '#e9c39b', talk: 0, me2d: 1 });
+  Object.assign(q, {
+    x: p.x,
+    y: p.y,
+    a: p.a,
+    anim: p.anim || 0,
+    state: G.time - FOOT.aimT < 1 ? 'gun' : 'walk',
+    sp: hyp(p.vx, p.vy),
+    fireF: FOOT.cd > FOOTC.cd - 0.07 ? 0.05 : 0
+  });
+  q.top = q.bot = '#1b2440';
+  q.type = 'suit';
+  q.hairC = '#1a1a1a';
+  q.hairT = 'cap';
+  q.lk = q.lk || {
+    hd: 'cap',
+    hc: '#1a1a1a',
+    sk: '#e9c39b',
+    bd: 'suit',
+    c1: '#1b2440',
+    c2: '#1b2440',
+    c3: '#f2b800',
+    it: 'pistol',
+    sc: [1, 1],
+    me: 1
+  };
+  return q;
+}
+
+// 襲撃・強盗：客を装った強盗（rob）・ライバル組の襲撃（gang）・車両強奪（jack）。「逃げる／戦う／金を渡す」で結果が変わる
+// RAID.phase：'ask'（選ぶ画面）→ 'run'（逃げる）・'fight'（降りて撃ち合う）。敵は q.foe の歩行者
+const RAID = { on: false, k: null, phase: null, t: 0, g: 0, foes: [], cars: [], cd: 40, stopT: 0, n0: 0 };
+const RAIDN = { rob: '客を装った強盗', gang: 'ライバル組の襲撃', jack: '車両強奪' };
+function raidReset() {
+  for (const q of RAID.foes) q.gone = true;
+  Object.assign(RAID, { on: false, k: null, phase: null, t: 0, g: 0, foes: [], cars: [], cd: 40, stopT: 0 });
+  $('choice').hidden = true;
+}
+// 金を渡すときの額
+function raidPay() {
+  if (RAID.k === 'gang')
+    return PG.rep.u >= REPC.free ? 0 : PG.rep.u >= REPC.half ? RAIDC.gangPay / 2 : RAIDC.gangPay;
+  return clamp(Math.round((G.money * RAIDC.pay) / 100) * 100, 1000, 20000);
+}
+function raidStart(k) {
+  if (RAID.on || player.dead || player.burning || G.repair || isFoot() || isHeli()) return false;
+  Object.assign(RAID, { on: true, k, phase: 'ask', t: 0, g: 0, foes: [], cars: [], n0: ride.hits || 0 });
+  G.paused = true;
+  SND.engine(0, false);
+  SND.alert();
+  const c = raidPay(),
+    T = {
+      rob: ['🔪 「金を出せ！」', 'お客さんは強盗だった！ 後ろの席から凶器を突きつけている。'],
+      gang: ['🚗 ライバル組の車が前後をふさいだ！', '「その幹部を降ろせ。邪魔するなら運転手も容赦せん」'],
+      jack: ['🔫 「降りろ！ この車はもらう」', '止まっているところをねらわれた。ドアに手がかかっている。']
+    }[k],
+    H = {
+      rob: '急ハンドル・ドリフト・交番の前で降参させる',
+      gang: `${RAIDC.flee}秒のあいだ追っ手をかわす`,
+      jack: '急発進で振り切る（少し車が傷む）'
+    }[k];
+  $('choiceBody').innerHTML =
+    `<h2>${T[0]}</h2><p>${T[1]}</p><div class="chs"><button class="b" data-r="run">💨 逃げる<small>${H}</small></button><button class="b" data-r="fight">🔫 戦う<small>車を降りて撃ち合う（正当防衛）。勝てば謝礼</small></button><button class="b" data-r="pay">💴 金を渡す<small>${c ? '−¥' + c.toLocaleString() : '裏の評判で顔パス（¥0）'}</small></button></div>`;
+  $('choice').hidden = false;
+  $('touch').style.visibility = 'hidden';
+  return true;
+}
+$('choiceBody').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b && RAID.phase === 'ask') raidChoose(b.dataset.r);
+});
+function raidClose() {
+  $('choice').hidden = true;
+  $('touch').style.visibility = 'visible';
+  G.paused = false;
+  last = performance.now();
+}
+function raidChoose(r) {
+  if (!RAID.on || RAID.phase !== 'ask') return;
+  raidClose();
+  stat('raid');
+  const k = RAID.k;
+  if (r === 'pay') {
+    const c = raidPay();
+    G.money -= c;
+    store.set('money', G.money);
+    showMsg(
+      k === 'gang'
+        ? c
+          ? `💴 ¥${c.toLocaleString()} で話がついた`
+          : '🕴 「…あんたの顔に免じて引いてやる」'
+        : `💴 ¥${c.toLocaleString()} を渡した。相手は走り去っていく…`,
+      2.6
+    );
+    if (k !== 'gang') raidFlee();
+    raidEnd(null);
+    if (k === 'rob') rideDrop();
+    return;
+  }
+  RAID.phase = r;
+  RAID.t = 0;
+  if (r === 'run') {
+    if (k === 'rob') showMsg('💨 急ハンドルとドリフトで振り落とせ！ 交番の前を通れば降参する', 3);
+    else if (k === 'gang') {
+      raidCars(2, true);
+      showMsg(`💨 ${RAIDC.flee}秒逃げ切れ！ 警察の近くへ連れて行くのも手`, 3);
+    } else {
+      // 強奪：急発進で振り切る（エンジンの強化で成功しやすい）
+      const ok = RR() < 0.6 + 0.12 * upgLv(G.vehKey, 'engine');
+      raidFlee();
+      if (ok) {
+        const a = player.a;
+        player.vx = Math.cos(a) * 150;
+        player.vy = Math.sin(a) * 150;
+        damagePlayer(0.5, 0, 1);
+        showMsg('💨 急発進で振り切った！', 2);
+        raidEnd('run');
+      } else {
+        damagePlayer(2, 0, 1);
+        const c = raidPay();
+        G.money -= c;
+        store.set('money', G.money);
+        showMsg(`🪟 窓を割られて ¥${c.toLocaleString()} 奪われた…`, 2.6);
+        raidEnd(null);
+      }
+    }
+    return;
+  }
+  // 戦う：車を降りて、相手は少し離れて身がまえる
+  player.vx = player.vy = 0;
+  footExit(true);
+  FOOT.foeT = G.time;
+  const n = k === 'gang' ? 3 : k === 'jack' ? 2 : 1;
+  if (k === 'gang') raidCars(1, false);
+  for (let i = 0; i < n; i++) raidFoe(i, n);
+  showBanner('FIGHT', `${RAIDN[k]}（${n}人）`, '#ff5252');
+  showMsg('🔫 正当防衛！ 発射ボタンで反撃（自動でねらう）。止まらず動くと当たりにくい', 3);
+}
+function raidFoe(i, n) {
+  const p = player;
+  let x = p.x,
+    y = p.y;
+  for (let t = 0; t < 30; t++) {
+    const a = p.a + Math.PI + (i - (n - 1) / 2) * 0.7 + (RR() - 0.5) * (0.4 + t * 0.2),
+      d = 90 + RR() * 50;
+    x = p.x + Math.cos(a) * d;
+    y = p.y + Math.sin(a) * d;
+    const b = blockAt(x, y);
+    if (!(b && b.water) && !occluded(p.x, p.y, x, y)) break;
+  }
+  const q = mkPed(x, y, cellBlock(x, y));
+  Object.assign(q, {
+    foe: 1,
+    hp: 100,
+    type: 'suit',
+    hairT: 'short',
+    hairC: '#0e0e0e',
+    bag: 0,
+    shades: true,
+    state: 'gun',
+    gunT: 1.4 + RR() * 1.2,
+    sp: 60,
+    side: i % 2 ? 1 : -1,
+    top: RAID.k === 'gang' ? '#e6e0d2' : pick(['#3a2f2f', '#2f3a2f', '#4a4a4a'])
+  });
+  q.bot = RAID.k === 'gang' ? '#e6e0d2' : '#23262b';
+  q.tie = '#7a1f1f';
+  unstickH(q);
+  peds.push(q);
+  RAID.foes.push(q);
+  return q;
+}
+// 敵の動き（updatePed から）：ほどよい距離を保って横に動きながら撃つ
+function updateFoe(q, dt) {
+  const p = player,
+    dx = p.x - q.x,
+    dy = p.y - q.y,
+    d = hyp(dx, dy) || 1;
+  q.fireF = Math.max(0, (q.fireF || 0) - dt);
+  if (!RAID.on || p.dead) {
+    q.foe = 0;
+    q.state = 'walk';
+    q.panic = 6;
+    q.b = cellBlock(q.x, q.y);
+    if (q.b) retarget(q);
+    return;
+  }
+  const see = !occluded(q.x, q.y, p.x, p.y),
+    f = d > 170 || !see ? 1 : d < 70 ? -0.7 : 0,
+    s = f === 0 ? 0.55 * q.side : 0.15;
+  if (RR() < dt * 0.35) q.side *= -1;
+  const mx = (dx / d) * f - (dy / d) * s,
+    my = (dy / d) * f + (dx / d) * s;
+  q.x += mx * 62 * dt;
+  q.y += my * 62 * dt;
+  pushOutH(q, 5);
+  q.a = Math.atan2(dy, dx);
+  q.anim += dt * 9;
+  q.state = 'gun';
+  q.gunT -= dt;
+  if (q.gunT > 0 || !see || d > 360) return;
+  q.gunT = 1.2 + RR() * 1.1;
+  q.fireF = 0.07;
+  const sp = hyp(p.vx, p.vy),
+    foot = isFoot(p),
+    hit = RR() < lerp(0.5, 0.2, clamp(d / 330, 0, 1)) * (foot && sp > 50 ? 0.55 : 1),
+    a = q.a + (hit ? 0 : (RR() < 0.5 ? -1 : 1) * (0.07 + RR() * 0.12)),
+    L = hit ? d : d + 60;
+  FOOT.foeT = G.time;
+  ykTracer(
+    q.x + Math.cos(q.a) * 6,
+    q.y + Math.sin(q.a) * 6,
+    12,
+    q.x + Math.cos(a) * L,
+    q.y + Math.sin(a) * L,
+    8
+  );
+  SND.gun(q.x, q.y);
+  if (hit) {
+    if (foot) footHurt(13 + RR() * 6, q.x, q.y);
+    else damagePlayer(WALL_DMG, -dx / d, -dy / d, 'shot');
+  }
+}
+function foeHurt(q, v, ca, sa) {
+  q.hp -= v;
+  emit('spark', q.x, q.y, 4, { sp: 60, life: 0.3, size: 1.3, h: 9 });
+  if (q.hp > 0) {
+    q.x += ca * 3;
+    q.y += sa * 3;
+    q.gunT = Math.max(q.gunT, 0.45);
+    return;
+  }
+  q.foe = 0;
+  knockPed(q, ca * 70, sa * 70);
+  q.t = 9;
+  q.panic = 12;
+  floatText(q.x, q.y - 14, pick(['ま、参った…', 'ぐわっ！', '覚えてろ…']), '#ffcc80');
+}
+// ライバル組の車。hunt なら追いかけてくる
+function raidCars(n, hunt) {
+  const p = player;
+  for (let i = 0; i < n; i++) {
+    const v = mkYakuza();
+    v.color = '#ece7da';
+    const a = p.a + Math.PI + (i ? 0.5 : -0.35) * (hunt ? 1 : 2);
+    let ok = false;
+    for (let d = hunt ? 190 : 110; d < 420; d += 30) {
+      const x = p.x + Math.cos(a) * d,
+        y = p.y + Math.sin(a) * d;
+      if (blockAt(x, y) || vehicles.some(q => hyp(q.x - x, q.y - y) < 46)) continue;
+      v.x = x;
+      v.y = y;
+      ok = true;
+      break;
+    }
+    if (!ok) {
+      const N = nodes[nid(clamp(Math.round(p.x / P), 0, NB), clamp(Math.round(p.y / P), 0, NB))];
+      v.x = N.x + i * 50;
+      v.y = N.y;
+    }
+    v.a = Math.atan2(p.y - v.y, p.x - v.x);
+    v.raid = 1;
+    v.mode = 'phys';
+    v.vx = v.vy = 0;
+    vehicles.push(v);
+    RAID.cars.push(v);
+    if (hunt) {
+      G.ykHint = true;
+      ykProvoke(v);
+    } else v.pv = undefined;
+  }
+}
+// 相手が走って逃げていく
+function raidFlee() {
+  const p = player,
+    q = mkPed(p.x + Math.sin(p.a) * 18, p.y - Math.cos(p.a) * 18, cellBlock(p.x, p.y));
+  q.panic = 9;
+  q.top = '#3a2f2f';
+  unstickH(q);
+  if (q.b) retarget(q);
+  peds.push(q);
+}
+// r：'win'（戦って勝った）・'run'（逃げ切った）・null（金を渡した・負けた）
+function raidEnd(r) {
+  const k = RAID.k;
+  if (r) {
+    const pay = Math.round(RAIDC.win[k] * (r === 'win' ? 1 : 0.5));
+    addCash(pay);
+    stat('raidWin');
+    if (k === 'gang') repAdd('u', r === 'win' ? 6 : 3);
+    else repAdd('o', r === 'win' ? 5 : 3);
+    showBanner(
+      r === 'win' ? 'VICTORY' : 'ESCAPED',
+      `${k === 'gang' ? '組からの礼金' : '感謝金'} +¥${pay.toLocaleString()}`,
+      '#8dff7a'
+    );
+    SND.fanfare();
+    newsAdd(
+      r === 'win' ? `${RAIDN[k]}、タクシー運転手が返り討ち` : `${RAIDN[k]}からタクシーが逃走に成功`,
+      true
+    );
+  }
+  for (const v of RAID.cars) {
+    if (v.yk === 'hunt') ykCalm(v);
+    v.retire = true;
+    v.raid = 0;
+  }
+  if (ride.state === 'ride') ride.tGoal += RAID.t; // もめている時間は目標タイムに足す
+  Object.assign(RAID, { on: false, k: null, phase: null, foes: [], cars: [], cd: RAIDC.cool, stopT: 0 });
+  if (isFoot()) showMsg('🚕 車に戻ろう（🚕ボタン・G）', 2.4);
+}
+function raidLose(why) {
+  const k = RAID.k,
+    c = clamp(Math.round((G.money * RAIDC.lose) / 100) * 100, 2000, 60000) + (k === 'jack' ? RAIDC.fee : 0);
+  for (const q of RAID.foes) q.foe = 0;
+  G.money -= c;
+  store.set('money', G.money);
+  G.grayT = 1.3;
+  comboBreak('襲撃');
+  newsAdd(`${RAIDN[k]}、タクシー運転手が被害に`, true);
+  raidEnd(null);
+  showBanner('ROBBED', k === 'jack' ? '車を奪われた…代車で出直し' : why, '#ff5252');
+  showMsg(`😵 ¥${c.toLocaleString()} を失った（${k === 'jack' ? '代車の手数料込み' : '治療費込み'}）`, 3);
+  if (k === 'jack') footLostCar();
+  else {
+    if (isFoot() && !footEnter(true)) footLostCar();
+    if (k === 'rob') rideDrop();
+    else if (ride.state === 'ride') rideDrop();
+  }
+}
+// 乗車を打ち切って、次のお客さんへ
+function rideDrop() {
+  if (ride.state !== 'ride' && ride.state !== 'empty') return;
+  vipEnd();
+  ride.state = 'empty';
+  ride.dest = null;
+  ride.vip = null;
+  ride.robber = false;
+  if (!ride.cust) spawnCustomer();
+}
+function updateRaid(dt) {
+  const p = player;
+  if (!G.started || p.dead) {
+    if (RAID.on && p.dead) raidReset();
+    return;
+  }
+  if (!RAID.on) {
+    RAID.cd -= dt;
+    if (!G.evOn || RAID.cd > 0 || isFoot() || p.burning || G.repair || isHeli()) return;
+    if (ride.state === 'ride') {
+      if (ride.robber && ride.t > 7) {
+        ride.robber = false;
+        raidStart('rob');
+      } else if (ride.raidAt && ride.t > ride.raidAt) {
+        ride.raidAt = 0;
+        raidStart('gang');
+      }
+      return;
+    }
+    // 空車で止まり続けていると、車ごとねらわれる
+    const idle =
+      ride.state === 'empty' &&
+      hyp(p.vx, p.vy) < 8 &&
+      WNT.stars === 0 &&
+      (PG.st.rides || 0) >= 3 &&
+      !(ride.cust && hyp(ride.cust.x - p.x, ride.cust.y - p.y) < 130);
+    RAID.stopT = idle ? RAID.stopT + dt : 0;
+    if (RAID.stopT > 3.5 && RR() < RAIDC.jackP * (1 + PG.rep.u / 60) * dt) raidStart('jack');
+    return;
+  }
+  RAID.t += dt;
+  if (RAID.phase === 'run') {
+    if (RAID.k === 'rob') {
+      const lat = Math.abs(-p.vx * Math.sin(p.a) + p.vy * Math.cos(p.a)),
+        yaw = Math.abs(p.steer || 0) * Math.min(1, hyp(p.vx, p.vy) / 140);
+      RAID.g = Math.min(
+        100,
+        RAID.g +
+          (lat > 45 ? 34 : 0) * dt +
+          (yaw > 0.55 ? 16 : 0) * dt +
+          Math.max(0, (ride.hits || 0) - RAID.n0) * 18
+      );
+      RAID.n0 = Math.max(RAID.n0, ride.hits || 0);
+      const kb = SITES.some(s => (s.k === 'kb' || s.k === 'st') && hyp(s.x - p.x, s.y - p.y) < 150);
+      if (RAID.g >= 100 || kb) {
+        raidFlee();
+        showMsg(kb ? '👮 交番の前で強盗が降参した！' : '💨 強盗を振り落とした！', 2.4);
+        raidEnd('run');
+        rideDrop();
+      } else if (RAID.t > RAIDC.shake) {
+        damagePlayer(1.5, 0, 1);
+        raidLose('逃げ切れなかった');
+      }
+    } else if (RAID.k === 'gang') {
+      const near = RAID.cars.some(v => !v.dead && vehicles.includes(v) && v.yk === 'hunt');
+      if (RAID.t > RAIDC.flee || (!near && RAID.t > 3)) {
+        showMsg('💨 追っ手をまいた！', 2);
+        raidEnd('run');
+      }
+    }
+    return;
+  }
+  if (RAID.phase === 'fight') {
+    const left = RAID.foes.filter(q => q.foe && !q.gone && peds.includes(q)).length;
+    RAID.left = left;
+    if (!left) {
+      const k = RAID.k;
+      raidEnd('win');
+      if (k === 'rob') rideDrop();
+      return;
+    }
+    if (!isFoot(p) && RAID.foes.every(q => !q.foe || hyp(q.x - p.x, q.y - p.y) > 520)) {
+      showMsg('🚗 車でその場を離れた', 2);
+      const k = RAID.k;
+      raidEnd(null);
+      if (k === 'rob') rideDrop();
+    }
+  }
 }
 
 // 馬：耐久が0になっても爆発しない。馬は驚いて走り去り（数秒で消える）、乗車はそこで終わり（大破と同じ扱い）
@@ -12750,7 +15839,7 @@ function baseVeh() {
 }
 function updateSwap(dt) {
   const p = player;
-  if (!G.started || !p || p.dead || p.burning || G.repair) return;
+  if (!G.started || !p || p.dead || p.burning || G.repair || isFoot(p)) return;
   if (vehPickable(G.vehKey)) G.baseVeh = G.vehKey;
   const S = swapSpot(p);
   if (!S || (SWAP.lock && SWAP.lock !== S.at)) SWAP.lock = null;
@@ -13393,7 +16482,7 @@ function manage() {
   for (let k = vehicles.length - 1; k >= 0; k--) {
     const v = vehicles[k];
     const d2 = (v.x - p.x) ** 2 + (v.y - p.y) ** 2;
-    if (v.rival) continue; // お客さんへ向かっているライバル
+    if (v.rival || v.ftruck || v.raid || v.mine) continue; // ライバル・消防車・襲撃の車・自分の車
     if (v.yk === 'hunt' || v.gf) continue; // 追跡中のヤクザと銃撃戦中の車は消さない
     if (v.pv && d2 < 16e6) continue; // 着陸して止めたヘリなど
     if (
@@ -13405,7 +16494,7 @@ function manage() {
   }
   for (let k = peds.length - 1; k >= 0; k--) {
     const q = peds[k];
-    const keep = q.kbCop || q.isCust;
+    const keep = q.kbCop || q.isCust || q.foe;
     if (q.gone || (!keep && (q.x - p.x) ** 2 + (q.y - p.y) ** 2 > 2560000)) {
       PEDSET.delete(q);
       peds.splice(k, 1);
@@ -13414,7 +16503,7 @@ function manage() {
   const dn = distAt(p.x, p.y);
   const q = G.q === 'low' ? 0.7 : 1;
   const vT = Math.round(clamp(46 * dn.den.c, 28, 90) * q),
-    pT = Math.round(clamp(66 * dn.den.p, 30, 170) * q);
+    pT = Math.round(clamp(66 * dn.den.p, 30, 170) * q * (fireNear(p.x, p.y, RUINC.empty) ? 0.45 : 1)); // 火事の近くは人が減る
   let c = 0,
     nv = 0;
   for (const v of vehicles) if (v.mode !== 'chase' && v.mode !== 'block') nv++;
@@ -13549,6 +16638,10 @@ function update(dt) {
   updateRunaway(dt);
   updateStunts(dt);
   updateRival(dt);
+  updateRuin(dt); // 建物の炎上と倒壊（sim/ruin.js）
+  updateCrew(dt); // 消防車・消防士（sim/fire_crew.js）
+  updateRaid(dt); // 襲撃・強盗（sim/raid.js）
+  updateNews(dt);
   updateEvents(dt);
   updateShift(dt);
   updateToast(dt);
@@ -13681,7 +16774,7 @@ function updateHUD() {
       ? fmtT(ride.t) + (ride.tGoal ? ' / 目標' + fmtT(ride.tGoal) : '')
       : '--:--.-';
   $('best').textContent = fmtT(G.best[G.vehKey]);
-  $('dmgtxt').textContent = p.spec.inv ? '大破しない' : p.dmg.toFixed(1) + '/' + p.spec.hp;
+  $('dmgtxt').textContent = isFoot(p) ? '－' : p.spec.inv ? '大破しない' : p.dmg.toFixed(1) + '/' + p.spec.hp;
   const ik = $('iki');
   if (p.spec.isRick) {
     ik.style.display = 'block';
@@ -17137,12 +20230,14 @@ const ROCKM = {
   hummer: [-5, 28.2, 0],
   rick: [-6, 30.4, 0],
   armor: [-11, 30.2, 5.2],
-  yoko: [-0.8, 26.4, -7.6]
+  yoko: [-0.8, 26.4, -7.6],
+  foot: [2, 13, 2]
 };
 function weaponKind() {
   const p = player;
   if (!G.started || !p || p.dead || p.burning) return null;
   if (p.spec.draw === 'tank') return 'shell';
+  if (isFoot(p)) return 'pistol'; // 徒歩（sim/foot.js）
   return G.cheat ? 'rocket' : null;
 }
 // 照準：p.aimOff（車体に対する砲塔／ランチャーの向き、実際値）と p.aimT（目標値）
@@ -17187,6 +20282,11 @@ function muzzle(p, k) {
 function setAimWorld(ang, pit) {
   const p = player;
   if (!p) return;
+  if (isFoot(p)) {
+    FOOT.aim = ang;
+    FOOT.aimT = G.time;
+    return;
+  }
   p.aimT = wrapA(ang - p.a);
   if (pit != null) p.aimPT = clamp(pit, PMIN, PMAX);
 }
@@ -17195,6 +20295,8 @@ function vHitH(v) {
   return v.ptank ? 36 : v.parmor ? 34 : v.kind === 'bus' ? 40 : v.kind === 'truck' ? 36 : 32;
 }
 function solidTop(o) {
+  if (o.lmf && o.isB && o.lmf.lmO && o.lmf.lmO.fb) return Math.min(HG(o.h), fbTop(o.lmf.lmO.fb)); // 折れた名所は低くなる
+  if (o.fb) return Math.min(HG(o.h), fbTop(o.fb));
   return o.isB ? HG(o.h) : o.gwall ? 22 : o.pillar ? 40 : o.water || o.pond ? -1 : 70;
 }
 // 位置(x,y,高さh)で何かに当たるか：{t:'veh',v} / {t:'wall',o} / {t:'ground'} / null
@@ -17342,6 +20444,10 @@ function fireWeapon(k) {
   }
 }
 function updateWeapon(dt) {
+  if (isFoot() && !player.dead) {
+    footWeapon(dt);
+    return;
+  }
   G.wcd = Math.max(0, G.wcd - dt);
   const k = weaponKind(),
     p = player;
@@ -17444,6 +20550,10 @@ function updateShots(dt) {
   }
 }
 function shotHit(s) {
+  if (lmShot(s)) {
+    miniBoom(s.x, s.y, 1, false, false, s.h); // 鉄骨の塔（東京タワー・スカイツリー）
+    return true;
+  }
   const r = hitAt(s.x, s.y, s.h, vehicles);
   if (!r) return false;
   if (r.t === 'ground') {
@@ -17460,6 +20570,7 @@ function shotHit(s) {
     return true;
   }
   miniBoom(s.x - s.vx * 0.004, s.y - s.vy * 0.004, s.k === 'shell' ? 1 : 0.9, s.h < 20, false, s.h);
+  if (r.o && fbBlast(r.o, s.x, s.y, s.h, s.k, 1, true)) ruinShot();
   return true;
 }
 function hitVehicle(v, s) {
@@ -17648,7 +20759,7 @@ function bribe() {
     );
 }
 function toggleCheat() {
-  if (!G.started || !player || player.spec.draw === 'tank') return;
+  if (!G.started || !player || player.spec.draw === 'tank' || isFoot()) return;
   SND.init();
   G.cheat = !G.cheat;
   if (G.cheat) {
@@ -17676,7 +20787,8 @@ function checkGarage(dt) {
     showMsg(`🔧 ${g.name}：どこも壊れていません（修理不要）`, 2.2);
     return;
   }
-  G.money -= 5000;
+  const cost = repairCost(); // 建物を倒壊させると値上がりする
+  G.money -= cost;
   store.set('money', G.money);
   const ta = Math.atan2(g.vy, g.vx);
   G.repair = {
@@ -17695,7 +20807,7 @@ function checkGarage(dt) {
   SND.ratchet(p.x, p.y);
   showBanner('REPAIR', g.name, '#4fc3f7');
   showMsg(
-    '🔧 修理開始（¥5,000）' +
+    `🔧 修理開始（¥${cost.toLocaleString()}）` +
       (G.money < 0 ? ` <span style="color:#ff8a80">所持金 ${fmtYen(G.money)}</span>` : ''),
     1.8
   );
@@ -17760,11 +20872,13 @@ function hudExtra() {
     hl = na ? (na.d > 0 ? '▲' : '▼') + HELI_ALTN[na.k] + 'へ' : 'P';
   if (hb.dataset.l !== hl) {
     hb.dataset.l = hl;
-    hb.innerHTML = na ? `<span class="arw">${na.d > 0 ? '▲' : '▼'}</span><small>${HELI_ALTN[na.k]}へ</small>` : 'P';
+    hb.innerHTML = na
+      ? `<span class="arw">${na.d > 0 ? '▲' : '▼'}</span><small>${HELI_ALTN[na.k]}へ</small>`
+      : 'P';
     hb.classList.toggle('heli', !!na);
   }
   const cb = $('cheatBtn'),
-    showC = !!G.started && !tk && !isHeli(p) && p.spec.draw !== 'horse';
+    showC = !!G.started && !tk && !isHeli(p) && p.spec.draw !== 'horse' && !isFoot(p);
   if (cb.hidden === showC) cb.hidden = !showC;
   cb.classList.toggle('on', !!G.cheat);
   // ブースト（sim/booster.js）：遊んでいる間はいつも表示。持っていない時は灰色
@@ -17791,8 +20905,11 @@ function hudExtra() {
   if (sf && tf.dataset.k2 !== wk) {
     tf.dataset.k2 = wk;
     // 警視庁24時と同じ表示：主砲だけ「砲撃」の文字つき、ロケットはアイコンのみ
-    tf.innerHTML = wk === 'shell' ? '<b>💥</b>砲撃' : '<b>🚀</b>';
+    tf.innerHTML = wk === 'shell' ? '<b>💥</b>砲撃' : wk === 'pistol' ? '<b>🔫</b>' : '<b>🚀</b>';
   }
+  const fb = $('footBtn'),
+    fl = isFoot(p) ? '🚕' : '🚶';
+  if (fb.textContent !== fl) fb.textContent = fl;
   const ru = $('repUI'),
     R = G.repair;
   if (!!R === ru.hidden) ru.hidden = !R;
@@ -17850,6 +20967,9 @@ function goHome() {
   shiftOff();
   evStop(true);
   rivalReset();
+  raidReset();
+  ruinReset(); // 燃えた・崩れた建物を元に戻す
+  newsReset();
   G.combo = 0;
   $('result').hidden = true;
   $('wasted').style.display = 'none';
@@ -17955,15 +21075,18 @@ function render() {
   drawSites2D();
   drawTurbo2D();
   drawArcade2D();
+  drawChaos2D();
   for (const q of peds) if (inView(q.x, q.y, 20)) drawHuman2D(q);
   for (const v of vehicles) if (inView(v.x, v.y, 60)) drawVehicle(v);
   drawRunaway2D();
   drawHeliDecor2D();
   drawAura2D();
-  if (!player.hidden) drawVehicle(player);
+  if (isFoot()) drawHuman2D(footMe());
+  else if (!player.hidden) drawVehicle(player);
   drawAuraSparks2D();
   drawSignals(false);
   drawTall(camx, camy);
+  drawFire2D();
   drawRail2D(camx, camy);
   drawParts();
   drawShots2D();
@@ -19347,6 +22470,7 @@ function drawTall(cx, cy) {
   visB.length = 0;
   for (const b of visBlocks) {
     for (const o of b.blds) {
+      if (o.fbGone) continue; // 倒壊した建物（sim/ruin.js）
       o.dd = hyp(o.cx - cx, o.cy - cy) - o.baseH * 1000;
       visB.push(o);
     }
@@ -20229,6 +23353,7 @@ function mmExtra(tx, ty, rot, S, mx, my) {
     circ(ctx, x, y, 2.4);
   }
   mmArcade(tx, ty, mx, my, lim);
+  mmChaos(tx, ty, mx, my, lim);
   // 皇居のブースター（取れる時は黄色、待ち時間中は灰色）
   if (BSTR) {
     let x = tx(BSTR.x),
@@ -20503,6 +23628,7 @@ function drawBigMap() {
   ctx.fillStyle = '#7fe8ff';
   for (const t of TURBOS) if (t.cd <= 0) circ(ctx, tx(t.x), ty(t.y), 2.2);
   mmArcade(tx, ty);
+  mmChaos(tx, ty);
   if (BSTR) {
     ctx.globalAlpha = a * (BSTR.wait > 0 ? 0.5 : 1);
     bigIcon(tx(BSTR.x), ty(BSTR.y), '⚡', BSTR.wait > 0 ? '#9a9a9a' : '#ffe14d', 13);
@@ -20914,7 +24040,7 @@ function drawReticle(is3, cx, cy) {
   ctx.restore();
   const deg = Math.round(pp * 57.3);
   let lb =
-    (k === 'shell' ? '主砲' : 'ROCKET') +
+    (k === 'shell' ? '主砲' : k === 'pistol' ? 'PISTOL' : 'ROCKET') +
     (deg ? ` ${deg > 0 ? '↑' : '↓'}${Math.abs(deg)}°` : '') +
     (tgt ? ' ・ LOCK' : rdy ? ' ・ READY' : ' ・ 装填中');
   if (hv) {
@@ -21230,6 +24356,104 @@ function mmArcade(tx, ty, mx, my, lim) {
     ctx.fill();
     ctx.stroke();
   }
+}
+
+// 2D：建物の火・消防車・検問・徒歩の自分。ミニマップ・全体マップの印 mmChaos もここ
+function drawChaos2D() {
+  for (const f of FBS) {
+    const o = f.o;
+    if (!inView(o.cx, o.cy, 200)) continue;
+    if (o.fbGone) {
+      ctx.fillStyle = '#4a4540';
+      ctx.fillRect(o.x0, o.y0, o.x1 - o.x0, o.y1 - o.y0);
+      for (let k = 0; k < 14; k++) {
+        ctx.fillStyle = k % 2 ? '#7d7a74' : '#2f2b28';
+        ctx.fillRect(o.x0 + fHash(k, 1) * (o.x1 - o.x0 - 12), o.y0 + fHash(k, 2) * (o.y1 - o.y0 - 12), 12, 9);
+      }
+    }
+  }
+  for (const c of CHK) {
+    if (!inView(c.x, c.y, 90)) continue;
+    ctx.strokeStyle = '#4a90ff';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([8, 6]);
+    ctx.beginPath();
+    if (c.v) {
+      ctx.moveTo(c.x - HR, c.y);
+      ctx.lineTo(c.x + HR, c.y);
+    } else {
+      ctx.moveTo(c.x, c.y - HR);
+      ctx.lineTo(c.x, c.y + HR);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  for (const q of RAID.foes)
+    if (q.foe && !q.gone) {
+      ctx.strokeStyle = '#ff5252';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(q.x, q.y, 10, 0, 6.3);
+      ctx.stroke();
+    }
+  if (isFoot() && FOOT.car) {
+    ctx.strokeStyle = '#ffd54f';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(FOOT.car.x, FOOT.car.y, 32, 0, 6.3);
+    ctx.stroke();
+  }
+}
+// 建物の上に重ねる炎（2D）
+function drawFire2D() {
+  for (const f of FBS) {
+    if (!f.lit || !inView(f.o.cx, f.o.cy, 200)) continue;
+    const n = Math.min(16, 3 + ((f.burn * 40) | 0));
+    for (let k = 0; k < n; k++) {
+      const x = lerp(f.o.x0, f.o.x1, fHash(k, 3)),
+        y = lerp(f.o.y0, f.o.y1, fHash(k, 4)),
+        r = (6 + 8 * fHash(k, 5)) * (0.8 + 0.3 * Math.sin(G.time * 9 + k));
+      ctx.fillStyle = 'rgba(255,90,20,.6)';
+      circ(ctx, x, y, r);
+      ctx.fillStyle = 'rgba(255,210,80,.7)';
+      circ(ctx, x, y, r * 0.5);
+    }
+  }
+}
+function mmChaos(tx, ty, mx, my, lim) {
+  const at = (wx, wy, clampIt) => {
+    let x = tx(wx),
+      y = ty(wy);
+    if (lim != null) {
+      const d = hyp(x - mx, y - my);
+      if (d > lim) {
+        if (!clampIt) return null;
+        x = mx + ((x - mx) / d) * lim;
+        y = my + ((y - my) / d) * lim;
+      }
+    }
+    return [x, y];
+  };
+  const mark = (wx, wy, s, c, sz = 11) => {
+    const q = at(wx, wy, c);
+    if (!q) return;
+    ctx.font = `${sz}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(s, q[0], q[1]);
+  };
+  ctx.fillStyle = '#fff';
+  for (const f of FBS) if (f.lit && f.st < 4) mark(f.o.cx, f.o.cy, '🔥', ride.fireF === f);
+  if (TURF.f && !TURF.f.done) mark(TURF.x, TURF.y, '💥', true, 12);
+  for (const c of CHK) if (!c.done) mark(c.x, c.y, '🚔');
+  for (const t of FT) if (!t.man) mark(t.v.x, t.v.y, '🚒');
+  if (isFoot() && FOOT.car) mark(FOOT.car.x, FOOT.car.y, '🚕', true, 12);
+  ctx.fillStyle = '#ff3b3b';
+  for (const q of RAID.foes)
+    if (q.foe && !q.gone) {
+      const a = at(q.x, q.y, true);
+      if (a) circ(ctx, a[0], a[1], 3);
+    }
 }
 
 // WebGLの土台と形状ヘルパー（hexa/boxM/cyl/beam…）
@@ -23245,14 +26469,23 @@ function buildBlock(B, b) {
     else if (l.t === 'rail') rectY(B, l.x0, l.y0, l.x1, l.y1, 1.05, COLS.ballast, 8);
     else rectY(B, l.x0, l.y0, l.x1, l.y1, 1.05, C('#cfc8b8'), 8);
   }
-  for (const o of b.blds) buildBld(B, o, b);
+  for (const o of b.blds) {
+    fbRec(B, o); // 燃えた時にこの建物の三角形だけ消せるように、場所を覚える（render3d/ruin3d.js）
+    buildBld(B, o, b);
+    fbRecEnd(B, o);
+  }
   for (const t of b.trees) buildTree(B, t);
   // 名所（render3d/landmarks3d.js・landmarks3d_2.js）。三角形の数を b.tri3d に残す（テスト・負荷の確認用）
   if (b.lm || b.hachi) {
     const tri = () => B.list.reduce((n, g) => n + g.ni, 0) / 3,
       n0 = tri(),
       fm = flyMark3D(B);
+    if (LMF[b.type] && b.lm) {
+      b.lmO = { lmf: b, _r: null };
+      fbRec(B, b.lmO);
+    }
     buildLandmark3D(B, b);
+    if (b.lmO) fbRecEnd(B, b.lmO);
     b.tri3d = tri() - n0;
     if (b.lm) flyScan3D(B, fm, b); // 名所の高さを、建物を避けて飛ぶ経路の地図へ（sim/flight.js）
   }
@@ -23848,7 +27081,7 @@ function sitesFX3D(R_, U_, vis) {
     }
   }
 }
-// 拠点の建物は区画ごとの別の入れ物 SITE_SB に作る（city_build.js の buildBld、roads_rail.js の buildWorld3D）。タクシー版では壊れない
+// 拠点の建物は区画ごとの別の入れ物 SITE_SB に作る（city_build.js の buildBld、roads_rail.js の buildWorld3D）。燃えた拠点は render3d/ruin3d.js の専用のメッシュで描く
 let CUR_CH = 0; // いま作っている区画（roads_rail.js の buildWorld3D がブロックごとに入れる）
 const SITE_SB = {};
 function siteChunk(k) {
@@ -23856,6 +27089,31 @@ function siteChunk(k) {
 }
 function siteBuild3D(B, o) {
   buildSite3D(B, o);
+}
+// 拠点の区画を作り直す（燃えた建物を抜く）
+function siteRebuild3D(o) {
+  if (typeof gl === 'undefined' || !gl || !chunks.length || o.sch == null) return;
+  const S = SITE_SB[o.sch],
+    ch = chunks[o.sch];
+  if (!S || !ch) return;
+  const nL = LAMPS.length;
+  S.sb = new SB();
+  for (const q of S.os) if (!q.fbHid) siteBuild3D(S.sb, q);
+  LAMPS.length = nL; // 交番の赤い灯りは最初の分だけ
+  for (const b of ch.sbufs) {
+    gl.deleteBuffer(b.vb);
+    gl.deleteBuffer(b.ib);
+  }
+  ch.sbufs = S.sb.list.filter(b => b.ni).map(b => upload(b));
+}
+function siteWallC(o) {
+  const k = o.site.k;
+  if (k === 'kb') return C('#d9d4c8');
+  if (k === 'hq') return C('#d8cdb6');
+  if (k === 'st') return C('#d9dde0');
+  if (k === 'ichigaya') return C('#e6e4dc');
+  if (k === 'ayashii') return C('#2b1b33');
+  return SITE_WALL[k] ? C(SITE_WALL[k]) : ghqWall(o.site.fac);
 }
 
 // 3D：文京の通信施設（警視庁24時のドローン基地の建物と敷地をそのまま風景として使う。ドローンは飛ばない）
@@ -27149,17 +30407,25 @@ function buildWorld3D() {
   }
   buildRoads(SBs, signs);
   buildRail(SBs);
+  const fbMap = new Map();
   for (let k = 0; k < NCH * NCH; k++) {
     const cz = Math.floor(k / NCH),
       cx = k % NCH;
     chunks.push({
       x: cx * CSZ - HR + CSZ / 2,
       z: cz * CSZ - HR + CSZ / 2,
-      bufs: SBs[k].list.filter(b => b.ni).map(b => upload(b)),
+      bufs: SBs[k].list
+        .filter(b => b.ni)
+        .map(b => {
+          const u = upload(b);
+          fbMap.set(b, u);
+          return u;
+        }),
       sbufs: SITE_SB[k] ? SITE_SB[k].sb.list.filter(b => b.ni).map(b => upload(b)) : [], // 拠点の建物（壊れると作り直す）
       lamps: LAMPS.filter(l => l.ch === k)
     });
   }
+  fbLink3D(fbMap); // 燃える建物の三角形の場所（render3d/ruin3d.js）
   if (!useH) store.set('vbh', { b: BUILD_ID, q: G.q, n: SBs.map(s => [s.list[0].nv, s.list[0].ni]) });
   const g = new SB();
   rectY(g, -12000, -12000, WORLD + 12000, WORLD + 12000, -6, COLS.water, 10);
@@ -27315,7 +30581,7 @@ function buildDetailBlock(b) {
   const B = new SB(8192),
     F = new SB(8192); // F＝LOD1高精細レイヤー（STEP 2）：近づいた時だけ描く小さな部品専用
   if (b.type === 'park') detailPark(B, b);
-  for (const o of b.blds) if (o.isB && !o.lm) detailBld(B, o, b);
+  for (const o of b.blds) if (o.isB && !o.lm && !o.fbHid) detailBld(B, o, b);
   if (b.type === 'build') detailStreet(B, b, F);
   if (b.res === 'ichigaya') detailMod(B, b);
   for (const t of b.trees) if (!t.pine) detailTree(B, t);
@@ -28375,6 +31641,10 @@ function veh3Dm(B, v, lod) {
     playerModel(B, v, M, st, dead);
     WM = null;
     WSTEER = 0;
+    return;
+  }
+  if ((v.ftruck || v.fireCar) && !lod) {
+    pumperModel(B, v, M, st, dead, v.wrot || 0); // 消防車（vehicles/pumper.js）
     return;
   }
   if (k === 'moto' || k === 'bicycle') {
@@ -30750,6 +34020,21 @@ function taxiLamp(B, M, T) {
       );
       boxM(B, M, x, 26.2, z, 0.45, 0.45, 0.45, q % 2 ? C('#ff3d6e') : C('#40c4ff'), 2);
     }
+  } else if (k === 'daruma') {
+    // だるま
+    ellip(B, M, -1, 23.6, 0, 3, 3.1, 3.2, C('#d32f2f'), 2, 12, 8);
+    ellip(B, M, 0.9, 24.2, 0, 1.5, 1.5, 2, C('#f6e7cf'), 2, 10, 6);
+    for (const z of [-0.8, 0.8]) boxM(B, M, 2.35, 24.6, z, 0.15, 0.4, 0.3, RMP_K);
+    boxM(B, M, 2.2, 22.2, 0, 0.3, 0.25, 1.4, C('#ffd54f'), 2);
+  } else if (k === 'shachi') {
+    // 金の鯱（しゃちほこ）
+    for (const z of [-3.4, 3.4]) {
+      hexa(B, M, -2.6, 0.8, z - 1.1, z + 1.1, -2.2, 0.2, z - 0.8, z + 0.8, 20.6, 23.4, C('#ffc928'), 2);
+      hexa(B, M, -2.4, -0.4, z - 0.8, z + 0.8, -3.8, -2.8, z - 0.5, z + 0.5, 23.4, 26.4, C('#ffc928'), 2);
+      hexa(B, M, -4.6, -2.2, z - 0.3, z + 0.3, -5.4, -1.2, z - 0.2, z + 0.2, 26.4, 28.4, C('#ffe082'), 2);
+      boxM(B, M, 0.7, 22.6, z, 0.25, 0.3, 0.9, RMP_K);
+    }
+    boxM(B, M, -1, 21.1, 0, 2.4, 0.5, 5, C('#263238'), 12);
   } else if (k === 'neon') {
     for (let q = 0; q < 7; q++) {
       const h = T * 0.5 + q / 7,
@@ -30763,6 +34048,520 @@ function taxiLamp(B, M, T) {
   } else {
     hexa(B, M, -3.2, 1.2, -3.6, 3.6, -2.7, 0.7, -3, 3, 20.6, 23.6, C('#fff4dc'), 12);
     boxM(B, M, -1, 22, 0, 2.25, 0.5, 3.65, C('#e65100'), 2);
+  }
+}
+
+// 3D：燃える建物・炎・煙・消防車の放水（『東京OUTRAGE』第6版から移植）
+// 元の建物は区画のメッシュの中にあるので、燃えた建物だけ三角形を消し（fbHide3D）、専用のメッシュ（fbMesh）で描き直す
+function fbRec(SBx, o) {
+  o._r = { l0: SBx.list.length - 1, n0: SBx.list[SBx.list.length - 1].ni, sb: SBx };
+}
+function fbRecEnd(SBx, o) {
+  const r = o._r,
+    out = [];
+  for (let l = r.l0; l < SBx.list.length; l++) {
+    const g = SBx.list[l],
+      a = l === r.l0 ? r.n0 : 0;
+    if (g.ni > a) out.push([g, a, g.ni]);
+  }
+  o._r = out;
+}
+// 区画を GPU へ送ったあと：頂点の入れ物の代わりに GPU のバッファを覚える
+function fbLink3D(map) {
+  for (const b of blocks)
+    for (const o of b.lmO ? [...b.blds, b.lmO] : b.blds)
+      if (Array.isArray(o._r)) {
+        o._r = o._r.map(e => [map.get(e[0]) || e[0], e[1], e[2]]);
+        if (o.fbHid) fbZero(o);
+      }
+  for (const f of FBS) fbMesh(f);
+}
+function fbZero(o) {
+  if (!gl || !Array.isArray(o._r)) return;
+  for (const [u, a, e] of o._r) {
+    if (!u || !u.ib) continue;
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, u.ib);
+    gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER, a * 2, new Uint16Array(e - a));
+  }
+}
+function fbHide3D(f) {
+  if (!gl3ok) return;
+  for (const o of f.lm ? [f.o] : [f.o, ...f.ups]) {
+    o.fbHid = true;
+    if (o.site) siteRebuild3D(o);
+    else fbZero(o);
+  }
+  // 近くの細部（ベランダ・室外機など）も作り直す
+  const e = DETAIL.cache.get(f.b);
+  if (e) {
+    for (const q of [...e.bufs, ...(e.fine || [])]) {
+      gl.deleteBuffer(q.vb);
+      gl.deleteBuffer(q.ib);
+    }
+    DETAIL.cache.delete(f.b);
+  }
+  fbMesh(f);
+}
+const FB_CONC = C('#8d8a85'),
+  FB_BURN = C('#2a2523'),
+  FB_IN = C('#191614'),
+  FB_BAR = C('#5a3b2c'),
+  FB_RUB = [C('#7d7a74'), C('#6a665f'), C('#55514b'), C('#8e877a'), C('#3c3834')];
+function fbMesh(f) {
+  if (typeof gl === 'undefined' || !gl || !chunks.length) return;
+  const B = new SB(4096),
+    o = f.o,
+    nL = LAMPS.length;
+  if (f.lm) lmMesh(B, f);
+  else if (f.st < 2) {
+    if (o.site) buildSite3D(B, o);
+    else buildBld(B, o, f.b);
+    for (const q of f.ups) buildBld(B, q, f.b);
+    if (f.st === 1) fbHoles(B, f, 10);
+  } else if (f.st < 4 || f.sink > 0.03) fbRuin(B, f);
+  if (f.st >= 2 && (!f.lm || f.st >= 4)) fbRubble(B, f);
+  LAMPS.length = nL;
+  if (f.bufs)
+    for (const b of f.bufs) {
+      gl.deleteBuffer(b.vb);
+      gl.deleteBuffer(b.ib);
+    }
+  f.bufs = B.list.filter(g => g.ni).map(g => upload(g));
+}
+// 壁の穴と落ちた外壁
+function fbHoles(B, f, n) {
+  for (let i = 0; i < n; i++) {
+    const r = (fHash(f.seed, i) * f.nr) | 0,
+      k = (fHash(f.seed + 3, i) * f.nf) | 0;
+    if (!fbRowOn(f, r, k)) continue;
+    const p = f.P[r],
+      hw = p.hw * (0.3 + 0.35 * fHash(i, 5)),
+      hh = f.ch * (0.2 + 0.2 * fHash(i, 7)),
+      h = (k + 0.5) * f.ch,
+      tx = p.ay ? 1 : 0,
+      tz = p.ax ? 1 : 0;
+    boxA(
+      B,
+      p.x - tx * hw - tz * 0.5,
+      h - hh,
+      p.y - tz * hw - tx * 0.5,
+      p.x + tx * hw + tz * 0.5,
+      h + hh,
+      p.y + tz * hw + tx * 0.5,
+      FB_IN
+    );
+    boxA(
+      B,
+      p.x - tx * hw * 1.15 - tz * 0.8,
+      h - hh - 1.4,
+      p.y - tz * hw * 1.15 - tx * 0.8,
+      p.x + tx * hw * 1.15 + tz * 0.8,
+      h - hh,
+      p.y + tz * hw * 1.15 + tx * 0.8,
+      FB_CONC
+    );
+  }
+}
+function fbRuin(B, f) {
+  const o = f.o,
+    W0 = (o.x1 - o.x0) / f.nx,
+    D0 = (o.y1 - o.y0) / f.nz,
+    cm = f.c.reduce((a, v) => a + v, 0) / f.n,
+    wc = CS_(o.site ? siteWallC(o) : C(o.wall3), 1 - 0.62 * cm),
+    uv = [o.sty || 1, o.seed],
+    top = f.st === 4 ? f.H * 0.6 * f.sink : f.H,
+    lean = f.st === 4 ? (1 - f.sink) * 26 : f.st === 3 ? 4 : 0,
+    la = fHash(f.seed, 9) * 6.28,
+    lx = Math.cos(la) * lean,
+    lz = Math.sin(la) * lean;
+  for (let i = 0; i < f.nx; i++)
+    for (let j = 0; j < f.nz; j++) {
+      const q = f.st === 4 ? Math.min(1, 0.4 + 0.6 * fHash(f.seed + i, j)) : fbCol(f, i, j),
+        h = top * q,
+        x0 = o.x0 + i * W0,
+        z0 = o.y0 + j * D0;
+      if (h < 3) continue;
+      const k = h / f.H;
+      hexa(
+        B,
+        ID,
+        x0,
+        x0 + W0,
+        z0,
+        z0 + D0,
+        x0 + lx * k,
+        x0 + W0 + lx * k,
+        z0 + lz * k,
+        z0 + D0 + lz * k,
+        0,
+        h,
+        wc,
+        h > 30 ? 1 : 0,
+        FB_BURN,
+        0,
+        uv
+      );
+      // 崩れた階の床と、むき出しの柱・鉄筋
+      const up = Math.min(f.H, h + f.ch * 2.2);
+      const ho = fHash(i * 5 + f.seed, j * 3);
+      if (f.st < 4) {
+        boxA(
+          B,
+          x0 - 1 + lx * k,
+          h,
+          z0 - 1 + lz * k,
+          x0 + W0 + 1 + lx * k,
+          h + 1.6,
+          z0 + D0 + 1 + lz * k,
+          FB_CONC
+        );
+        if (ho < 0.55 && up < f.H) {
+          boxA(B, x0 + 1, h, z0 + 1, x0 + 3.4, up, z0 + 3.4, FB_CONC);
+          boxA(B, x0 + W0 - 3.4, h, z0 + D0 - 3.4, x0 + W0 - 1, h + (up - h) * 0.6, z0 + D0 - 1, FB_CONC);
+          boxA(B, x0 + 1, h + f.ch, z0 + 1, x0 + W0 * 0.7, h + f.ch + 1.5, z0 + D0 * 0.6, FB_CONC);
+        }
+      }
+      for (let t = 0; t < 4; t++) {
+        const bx = x0 + W0 * fHash(t + i, j + 2) + lx * k,
+          bz = z0 + D0 * fHash(t + j, i + 4) + lz * k;
+        boxA(B, bx - 0.35, h, bz - 0.35, bx + 0.35, h + 4 + 11 * fHash(t, i + j), bz + 0.35, FB_BAR);
+      }
+    }
+  if (f.st < 4) fbHoles(B, f, f.st === 3 ? 26 : 18);
+}
+function fbRubble(B, f) {
+  const o = f.o,
+    hw = (o.x1 - o.x0) / 2,
+    hz = (o.y1 - o.y0) / 2,
+    all = f.st === 4,
+    k = all ? 1 - f.sink * 0.8 : 1,
+    n = all ? 90 : f.st === 3 ? 46 : 24,
+    mh = Math.min(26, 7 + f.H * 0.05) * k;
+  if (all) {
+    rectY(B, o.x0 - 4, o.y0 - 4, o.x1 + 4, o.y1 + 4, 1.2, FB_BURN);
+    for (let i = 0; i < 9; i++) {
+      const cx = o.cx + (fHash(i, f.seed) - 0.5) * hw * 1.1,
+        cz = o.cy + (fHash(i + 9, f.seed) - 0.5) * hz * 1.1,
+        r = Math.min(hw, hz) * (0.35 + 0.35 * fHash(i, 3));
+      hexa(
+        B,
+        yawM(fHash(i, 1) * 3, cx, 0, cz),
+        -r,
+        r,
+        -r * 0.8,
+        r * 0.8,
+        -r * 0.25,
+        r * 0.4,
+        -r * 0.3,
+        r * 0.2,
+        1,
+        mh * (0.6 + 0.6 * fHash(i, 6)),
+        FB_RUB[i % 5]
+      );
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    const a = fHash(f.seed, 100 + i) * 6.2832,
+      e = all ? Math.sqrt(fHash(f.seed, 200 + i)) * 1.25 : 1.02 + fHash(f.seed, 200 + i) * 0.3,
+      s = (1.6 + fHash(f.seed, 300 + i) * (all ? 7 : 4.5)) * (0.4 + 0.6 * k),
+      sq = all ? 1 : 1 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))),
+      x = o.cx + Math.cos(a) * hw * e * sq,
+      z = o.cy + Math.sin(a) * hz * e * sq,
+      y = all ? Math.max(0.8, mh * 0.75 * (1 - e)) : 0.8,
+      M = mulM(yawM(a * 3, x, y, z), rotZ((fHash(i, 8) - 0.5) * 0.9, 0, 0));
+    if (i % 7 === 0)
+      boxM(B, M, 0, s * 0.2, 0, s * 2, 0.8, s * 1.3, FB_CONC); // 床の板
+    else if (i % 9 === 0) boxM(B, M, 0, s * 0.6, 0, s * 1.8, 0.35, 0.35, FB_BAR);
+    else
+      hexa(B, M, -s, s, -s * 0.8, s * 0.8, -s * 0.5, s * 0.6, -s * 0.4, s * 0.5, 0, s * 0.9, FB_RUB[i % 5]);
+  }
+}
+function drawFireBld() {
+  for (const f of FBS) {
+    if (!f.bufs) continue;
+    const d = Math.hypot(f.o.cx - cam3.x, f.o.cy - cam3.z);
+    if (d < 4200) for (const b of f.bufs) drawBuf(b);
+  }
+}
+// 壁の面の四角（中心・面の向き・半幅・半高・壁からの浮き）
+function fbQuad(B, p, h, hw, hh, out, c, fl) {
+  const tx = p.ay ? 1 : 0,
+    tz = p.ax ? 1 : 0,
+    x = p.x + p.ax * out,
+    z = p.y + p.ay * out,
+    b = gb(B, 4, 6);
+  if (!b) return;
+  const n = b.nv;
+  b.vt(x - tx * hw, h - hh, z - tz * hw, c, 0, 0, fl);
+  b.vt(x + tx * hw, h - hh, z + tz * hw, c, 0, 0, fl);
+  b.vt(x + tx * hw, h + hh, z + tz * hw, c, 0, 0, fl);
+  b.vt(x - tx * hw, h + hh, z - tz * hw, c, 0, 0, fl);
+  b.q(n, n + 1, n + 2, n + 3);
+}
+// 炎の舌：根元はぼけ、まん中がふくらみ、先が細くちぎれる。外側は赤橙、芯だけ明るい
+function flame(x, y, z, w, h, sd, R_, q, out) {
+  const t = G.time * (2 + sd) + sd * 40,
+    N = 6,
+    cyc = (t * 0.55) % 1, // 先がちぎれて伸び直す
+    hh = h * (0.72 + 0.42 * Math.sin(cyc * Math.PI)),
+    b = gb(ALP, (N + 1) * 3, N * 12);
+  if (!b) return;
+  const n = b.nv,
+    A = Math.min(1, q * 1.9);
+  for (let i = 0; i <= N; i++) {
+    const u = i / N,
+      sway = (Math.sin(t * 1.9 + u * 4.5) * 0.42 + Math.sin(t * 3.7 + u * 8 + sd * 9) * 0.2) * w * u,
+      ww =
+        w *
+          Math.sin(Math.PI * Math.pow(0.16 + u * 0.84, 0.72)) *
+          (0.86 + 0.26 * Math.sin(t * 3.1 + u * 7 + sd * 5)) +
+        0.15,
+      yy = y + hh * u,
+      ox = x + R_[0] * sway + FWX * u * hh * 0.5 + out[0] * u * 4,
+      oz = z + R_[2] * sway + FWY * u * hh * 0.5 + out[1] * u * 4,
+      a = A * Math.min(1, u * 5 + 0.12) * Math.pow(1 - u, 0.55),
+      co =
+        u < 0.3
+          ? [1, 0.7, 0.2, a * 0.95]
+          : u < 0.62
+            ? [1, 0.43, 0.06, a * 0.88]
+            : [0.82, 0.17, 0.03, a * 0.66];
+    b.vt(ox - R_[0] * ww, yy, oz - R_[2] * ww, [0.85, 0.16, 0.02, 0], 0, 0, 2);
+    b.vt(ox, yy, oz, co, 0, 0, 2);
+    b.vt(ox + R_[0] * ww, yy, oz + R_[2] * ww, [0.85, 0.16, 0.02, 0], 0, 0, 2);
+  }
+  for (let i = 0; i < N; i++)
+    for (const e of [0, 1]) {
+      const a = i * 3 + e;
+      b.q(n + a, n + a + 1, n + a + 4, n + a + 3);
+    }
+  const b2 = gb(ADD, 9, 24);
+  if (b2)
+    bill(
+      ADD,
+      x + out[0] * 2,
+      y + hh * 0.22,
+      z + out[1] * 2,
+      w * 0.95,
+      [1, 0.45, 0.08, 0.2 * A],
+      2,
+      R_,
+      [0, 1, 0]
+    );
+}
+let FWX = 0,
+  FWY = 0;
+function drawFire3D(R_, U_, vis) {
+  const wx = Math.cos(FIRE.wind.a) * FIRE.wind.s,
+    wy = Math.sin(FIRE.wind.a) * FIRE.wind.s,
+    dt = Math.min(4, Math.max(0, G.time - (FIRE.drT || G.time))),
+    low = G.q === 'low';
+  FIRE.drT = G.time;
+  FWX = wx * 0.6;
+  FWY = wy * 0.6;
+  for (const f of FBS) {
+    const o = f.o,
+      dc = Math.hypot(o.cx - cam3.x, o.cy - cam3.z);
+    if (dc > 2600) continue;
+    const seen = vis(o.cx, o.cy, 2700) >= 0 || dc < 260,
+      hot = [];
+    if (f.st < 4)
+      for (let r = 0; r < f.nr; r++) {
+        for (let k = 0; k < f.nf; k++) {
+          const i = k * f.nr + r,
+            p = f.PK[i],
+            face = (cam3.x - p.x) * p.ax + (cam3.z - p.y) * p.ay > 0,
+            q = f.q[i],
+            c = f.c[i];
+          if (q > 0.05) hot.push([r, k, q]);
+          if (!seen || !face || (c < 0.04 && q <= 0) || !fbRowOn(f, r, k)) continue;
+          const h = (k + 0.5) * f.ch,
+            hh = f.ch / 2;
+          if (dc < 1500 && c > 0.04 && !(f.lm && f.lm.lat)) {
+            // すす：壁の黒ずみと、割れて黒くなった窓
+            fbQuad(ALP, p, h, p.hw, hh, 0.7, [0.05, 0.045, 0.04, 0.12 + c * 0.66], 0);
+            if (c > 0.3)
+              for (const s of p.hw > 9 ? [-0.5, 0.5] : [0]) {
+                const e = Object.assign({}, p);
+                if (p.ay) e.x += s * p.hw;
+                else e.y += s * p.hw;
+                fbQuad(ALP, e, h, p.hw * (p.hw > 9 ? 0.32 : 0.6), hh * 0.55, 0.9, [0.01, 0.01, 0.01, 0.9], 0);
+              }
+          }
+          if (q > 0.05) {
+            const fk = 0.75 + 0.25 * Math.sin(G.time * 13 + i * 3.7);
+            // 窓の中の明かり
+            fbQuad(ADD, p, h, p.hw * 0.62, hh * 0.6, 1.1, [1, 0.36, 0.06, 0.26 * q * fk], 2);
+            const m = low || dc > 900 ? 1 : 2,
+              tx = p.ay ? 1 : 0,
+              tz = p.ax ? 1 : 0;
+            for (let t = 0; t < m; t++) {
+              const u = (fHash(i, t) - 0.5) * p.hw * (m > 1 ? 1.1 : 0.5) + (m > 1 ? (t - 0.5) * p.hw : 0);
+              flame(
+                p.x + p.ax * 2.2 + tx * u,
+                h - hh * (0.75 - 0.5 * fHash(i, t + 13)),
+                p.y + p.ay * 2.2 + tz * u,
+                p.hw * (0.34 + 0.38 * q) * (0.7 + 0.7 * fHash(i, t + 8)) * (m > 1 ? 1 : 1.5),
+                f.ch *
+                  (0.55 + 1.25 * q) *
+                  (0.7 + 0.75 * fHash(i, t + 11)) *
+                  (f.flash > 0 ? 1.35 : 1) *
+                  (0.85 + 0.3 * fHash(i, t + 5)),
+                fHash(i, t + 2),
+                R_,
+                q,
+                [p.ax, p.ay]
+              );
+            }
+          }
+        }
+      }
+    // 屋根の火
+    if (seen && f.st < 4 && hot.length && !f.lm) {
+      const top = [];
+      for (const e of hot) if (e[1] === f.nf - 1 && e[2] > 0.3) top.push(e);
+      const n = Math.min(low ? 5 : 12, top.length);
+      for (let i = 0; i < n; i++) {
+        const e = top[i % top.length],
+          p = f.P[e[0]],
+          x = lerp(p.x, o.cx, 0.15 + 0.6 * fHash(i, 1)),
+          z = lerp(p.y, o.cy, 0.15 + 0.6 * fHash(i, 2));
+        flame(
+          x,
+          fbTop(f) * (f.st >= 2 ? 0.8 : 1),
+          z,
+          9 + 7 * e[2],
+          26 + 30 * e[2],
+          fHash(i, 3),
+          R_,
+          e[2],
+          [0, 0]
+        );
+      }
+    }
+    // 煙：燃えている区画から立ちのぼり、風に流れる
+    const want =
+      f.st >= 4 ? (f.sinkT < 60 ? 7 : 0) : hot.length ? Math.min(low ? 26 : 54, 10 + hot.length * 0.9) : 0;
+    while (f.puffs.length < want) f.puffs.push({ t: 99, m: 1 });
+    for (let i = f.puffs.length - 1; i >= 0; i--) {
+      const s = f.puffs[i];
+      s.t += dt;
+      if (s.t > s.m) {
+        if (i >= want || (!hot.length && f.st < 4)) {
+          f.puffs.splice(i, 1);
+          continue;
+        }
+        let e = null;
+        if (hot.length) {
+          e = hot[(RR() * hot.length) | 0];
+          const e2 = hot[(RR() * hot.length) | 0];
+          if (e2[1] > e[1]) e = e2;
+        }
+        const p = e
+          ? f.PK[e[1] * f.nr + e[0]]
+          : { x: o.x0 + RR() * (o.x1 - o.x0), y: o.y0 + RR() * (o.y1 - o.y0), ax: 0, ay: 0 };
+        const fresh = s.t > 50;
+        Object.assign(s, {
+          x: p.x + p.ax * 5,
+          y: p.y + p.ay * 5,
+          h: e ? (e[1] + 0.8) * f.ch : 6,
+          m: 6 + RR() * 4,
+          q: e ? e[2] : 0.15,
+          v: 34 + RR() * 22,
+          g: RR(),
+          t: 0
+        });
+        if (fresh) s.t = RR() * s.m * 0.4;
+      }
+      if (!seen && dc > 700) continue;
+      const u = s.t / s.m,
+        w = 26 + s.t * 12,
+        x = s.x + wx * s.t * w,
+        z = s.y + wy * s.t * w,
+        y = s.h + s.v * s.t * (1 - u * 0.25),
+        g = 0.1 + 0.13 * s.g + 0.2 * u;
+      bill(
+        ALP,
+        x,
+        y,
+        z,
+        (8 + 11 * s.q) * (1 + u * 4.4),
+        [g, g * 0.96, g * 0.93, Math.min(1, u * 9) * Math.pow(1 - u, 1.1) * (0.6 + 0.35 * s.q)],
+        4,
+        R_,
+        U_
+      );
+    }
+    if (seen && f.lit && (G.tod > 0 || G.weather === 'rain'))
+      fan(ADD, o.cx, o.cy, 0.6, 130 + f.burn * 170, [1, 0.42, 0.1, 0.1 + 0.3 * f.burn], 2, 18);
+  }
+  // 消防車の放水：屋根の放水砲から弧を描く水
+  for (const t of FT) {
+    if (t.st !== 'on' || !t.cell || vis(t.v.x, t.v.y, 1200) < 0) continue;
+    const v = t.v,
+      c = t.cell,
+      x0 = v.x + Math.cos(v.a) * 2,
+      y0 = v.y + Math.sin(v.a) * 2,
+      up = 16 + hyp(c.x - x0, c.y - y0) * 0.12,
+      at = u => [lerp(x0, c.x, u), lerp(32, c.h, u) + Math.sin(u * Math.PI) * up, lerp(y0, c.y, u)];
+    let a = at(0);
+    for (let i = 1; i <= 12; i++) {
+      const b = at(i / 12);
+      beam(
+        ALP,
+        a[0],
+        a[1],
+        a[2],
+        b[0],
+        b[1],
+        b[2],
+        0.35 + i * 0.09,
+        [0.86, 0.95, 1, 0.42 + 0.12 * Math.sin(G.time * 30 + i * 2)],
+        2
+      );
+      a = b;
+    }
+    for (let i = 0; i < 3; i++)
+      bill(
+        ALP,
+        c.x + (RR() - 0.5) * 14,
+        c.h + (RR() - 0.5) * 12,
+        c.y + (RR() - 0.5) * 14,
+        7 + RR() * 7,
+        [0.92, 0.97, 1, 0.28],
+        4,
+        R_,
+        U_
+      );
+  }
+  for (const j of JETS) {
+    const u = j.t / j.m;
+    bill(ALP, j.x, j.h, j.y, j.s * (0.6 + u * 1.6), [1, 0.6 - u * 0.4, 0.12, (1 - u) * 0.8], 2, R_, U_);
+    bill(ADD, j.x, j.h, j.y, j.s * (0.4 + u), [1, 0.55, 0.15, (1 - u) * 0.7], 2, R_, U_);
+  }
+}
+// 炎の明かり（近くの道や壁を照らす）
+function fireLights(add) {
+  for (const f of FBS) {
+    if (!f.lit) continue;
+    let bx = 0,
+      by = 0,
+      bh = 0,
+      s = 0;
+    for (let r = 0; r < f.nr; r++)
+      for (let k = 0; k < f.nf; k++) {
+        const q = f.q[k * f.nr + r];
+        if (q <= 0) continue;
+        const p = f.PK[k * f.nr + r],
+          w = q * ((cam3.x - p.x) * p.ax + (cam3.z - p.y) * p.ay > 0 ? 1 : 0.15);
+        bx += (p.x + p.ax * 24) * w;
+        by += (p.y + p.ay * 24) * w;
+        bh += (k + 0.5) * f.ch * w;
+        s += w;
+      }
+    if (s < 0.05) continue;
+    const e = (0.5 + Math.min(0.75, s * 0.05)) * (0.85 + 0.15 * Math.sin(G.time * 11 + f.seed));
+    add(bx / s, Math.min(60, bh / s), by / s, 170 + Math.min(230, s * 14), 1.35 * e, 0.5 * e, 0.12 * e, 7);
   }
 }
 
@@ -30826,14 +34625,7 @@ const LOOK = { yaw: 0, pit: 0, k: 1 };
 const LOOKP = { min: -0.52, max: 0.87, eye: 15.3, dist: 46 };
 // 徒歩で視線を自分で動かすモード（一人称・追跡）か
 function footLook() {
-  return !!(
-    G.started &&
-    gl3ok &&
-    player &&
-    player.spec.draw === 'foot' &&
-    (G.view === 'fps' || G.view === 'chase') &&
-    !OF.dead
-  );
+  return false; // タクシー版の徒歩は、いつも後ろからの追跡カメラ（移動は sim/foot.js の footInput）
 }
 function isFPS() {
   return footLook() && G.view === 'fps';
@@ -31692,7 +35484,7 @@ function render3D() {
   // 自分の体・車体：一人称とスコープでは描かない（視界をふさがない）。追跡・上空に切り替えるとすぐ描く
   const fpv = isFPS() || vehFPS();
   G.offVis = 0;
-  if (!fpv && !player.hidden) {
+  if (!fpv && !player.hidden && player.spec.draw !== 'foot') {
     VHI = hiOK;
     veh3D(DYN, player, false);
     VHI = false;
@@ -31702,6 +35494,8 @@ function render3D() {
   drawGuardStatue3D(DYN, vis); // ダイバーシティの巨大ロボの立像
   drawTurbo3D(R_, U_, vis); // 街中のターボ
   drawArcade3D(DYN, R_, U_, vis); // ジャンプ台・工事・花火・ライバル
+  drawFire3D(R_, U_, vis); // 建物の炎と煙（render3d/ruin3d.js）
+  drawChaos3D(DYN, R_, U_, vis); // 抗争・検問・消火（render3d/chaos3d.js）
   if (isHeli() && !player.dead) {
     // ヘリの影（真下に丸く。高いほど大きく薄い）と、地面の照準リング
     const a = player.alt || 0,
@@ -31710,9 +35504,10 @@ function render3D() {
     fan(ALP, player.x, player.y, 0.9 + heliRoof(player.x, player.y, 0, a - 1), sr, [0, 0, 0, sa], 4, 18); // 建物の上なら屋上に落ちる
     // ヘリの影（真下に丸く。高いほど大きく薄い）
   }
-  if (!fpv && !isHeli() && !player.hidden) {
+  if (!fpv && !isHeli() && !player.hidden && player.spec.draw !== 'foot') {
     carShadow(ALP, player.x, player.y, player.a, player.l / 2 + 1.5, player.w / 2 + 1.5, 0.36, carAO * 1.08);
   }
+  drawFootMe3D(DYN, hiOK); // 徒歩の自分
   for (const q of peds) {
     if (q.gone) continue;
     const d = vis(q.x, q.y, pR);
@@ -31857,6 +35652,7 @@ function render3D() {
         v.kind === 'rick' ||
         v.kind === 'heli' ||
         v.kind === 'horse' ||
+        v.kind === 'foot' ||
         vis(v.x, v.y, 1200) < 0
       )
         continue;
@@ -31952,6 +35748,7 @@ function render3D() {
       for (const b of c.bufs) drawBuf(b);
       for (const b of c.sbufs) drawBuf(b);
     }
+    drawFireBld(); // 燃えた・崩れた建物の影
     drawDB(dynO);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
@@ -32021,6 +35818,7 @@ function render3D() {
     for (const b of c.bufs) drawBuf(b);
     for (const b of c.sbufs) drawBuf(b);
   }
+  drawFireBld();
   drawDetail(false); // 近くの細部（遠く・速く走っている間は描かない）
   drawDB(dynO);
   gl.enable(gl.BLEND);
@@ -32264,7 +36062,8 @@ function policeBand(B, M, L, Wd, y, dead) {
 function playerModel(B, v, M, st, dead) {
   const k = v.spec.draw,
     rot = v.wrot || 0;
-  if (k === 'taxi') jpnTaxi(B, v, M, st, dead, rot);
+  if (v.spec.hire) hireModel(B, v, M, st, dead);
+  else if (k === 'taxi') jpnTaxi(B, v, M, st, dead, rot);
   else if (k === 'moto') sportBike(B, v, M, st, dead, rot);
   else if (k === 'hummer') hummer(B, v, M, st, dead, rot);
   else if (k === 'super') superCar(B, v, M, st, dead, rot);
@@ -32327,6 +36126,244 @@ function patrolCar(B, v, M, st, dead, rot) {
     boxM(B, M, L + 0.18, 7.1, z * 2.2, 0.14, 0.36, 0.72, lit ? C('#ff1a1a') : C('#5a0808'), 2);
     beamX(B, M, -L + 1.6, o.top - 0.1, z * (Wd - 1.6), M, -L + 0.6, o.top + 5.8, z * (Wd - 1.4), 0.1, C('#202226'), 11);
   }
+}
+
+// 消防車（ポンプ車。『東京119』から移植。独自デザイン）：赤い車体・白帯・銀のシャッター・屋根の放水砲
+function pumperModel(B, v, M, st, dead, rot) {
+  const L = 33,
+    Wd = 13,
+    dirt = 1 - st * 0.045,
+    red = dead ? CHAR : CS_(C('#d3231f'), dirt),
+    wht = dead ? CHAR : C('#f1f1ee'),
+    slv = dead ? CHAR : C('#b9c0c6'),
+    slv2 = dead ? CHAR : C('#8d959c'),
+    blk = dead ? CHAR : MBLK,
+    pf = dead ? 0 : 11,
+    [gc, gf] = glassC(st, dead);
+  for (const [i, x] of [
+    [0, 20],
+    [2, -18]
+  ])
+    for (const s of [0, 1]) {
+      if (v.lostWheel === i + s) continue;
+      wheel3(B, M, x, 5.4, (s ? 1 : -1) * (Wd - 2), 5.4, 2.3, rot, {
+        dark: 1,
+        rim: slv,
+        hub: CHROME,
+        spokes: 8
+      });
+    }
+  hexa(B, M, -L + 1, L - 1, -Wd + 1, Wd - 1, -L + 1, L - 1, -Wd + 1, Wd - 1, 3.4, 6.4, blk);
+  // 運転席（ダブルキャブ）
+  hexa(B, M, 6, L, -Wd, Wd, 6, L - 0.6, -Wd, Wd, 6, 15.4, red, pf);
+  hexa(B, M, 6, L - 0.6, -Wd + 0.2, Wd - 0.2, 6, L - 3.6, -Wd + 1, Wd - 1, 15.4, 23.4, gc, gf);
+  hexa(B, M, 5.6, L - 3.4, -Wd + 0.8, Wd - 0.8, 5.8, L - 4, -Wd + 1.2, Wd - 1.2, 23.4, 25.2, red, pf);
+  for (const z of [-1, 1]) {
+    beamX(B, M, L - 0.6, 15.4, z * (Wd - 0.4), M, L - 3.6, 23.6, z * (Wd - 1.2), 0.9, red);
+    for (const x of [18.6, 6.4]) beamX(B, M, x, 15.4, z * (Wd - 0.2), M, x, 23.6, z * (Wd - 1), 1, red);
+    boxM(B, M, 13, 12.4, z * (Wd + 0.05), 0.06, 5, 0.05, blk);
+    boxM(B, M, 25, 12.4, z * (Wd + 0.05), 0.06, 5, 0.05, blk);
+    for (const x of [15, 22]) boxM(B, M, x, 13.4, z * (Wd + 0.1), 1.1, 0.3, 0.1, CHROME, 11);
+    boxM(B, M, L - 1.6, 19.5, z * (Wd + 1.7), 0.5, 2, 1, blk);
+    // 白帯
+    boxM(B, M, 0, 9.4, z * (Wd + 0.07), L - 0.6, 0.95, 0.06, wht);
+    // 銀のシャッターと、ポンプの操作盤
+    for (const x of [-26, -14.4]) {
+      boxM(B, M, x, 15.6, z * (Wd + 0.06), 5.2, 4.6, 0.08, slv, 11);
+      for (let k = 0; k < 6; k++) boxM(B, M, x, 11.8 + k * 1.5, z * (Wd + 0.16), 5.1, 0.12, 0.04, slv2);
+    }
+    boxM(B, M, -3, 14.4, z * (Wd + 0.06), 4.6, 5.6, 0.08, slv2, 11);
+    for (const [x, y, r, c] of [
+      [-5, 17.6, 1, wht],
+      [-2.4, 17.6, 1, wht],
+      [-0.4, 14.6, 0.7, C('#e8c14a')],
+      [-3.6, 12.4, 1.5, CHROME],
+      [-6, 14.6, 0.7, C('#e53935')]
+    ])
+      cylZ(B, M, x, y, z * (Wd + 0.3), r, 0.3, c, c, 10);
+    if (!dead) {
+      lamp(B, M, L - 0.1, 9.6, z * (Wd - 3.2), 1.5, 1.9, HEAD, true, true);
+      lamp(B, M, -L - 0.1, 9, z * (Wd - 2), 1.6, 1.2, v.brake ? BRAKE : TAIL, true, false);
+      boxM(
+        B,
+        M,
+        L + 0.05,
+        13.6,
+        z * 5,
+        0.12,
+        0.7,
+        1.1,
+        sirenOn(v) && (G.time * 4) % 1 < 0.5 ? C('#ff2a2a') : C('#7a1010'),
+        2
+      );
+    }
+  }
+  // 荷台
+  hexa(B, M, -L, 5.4, -Wd, Wd, -L, 5.4, -Wd, Wd, 6, 21.6, red, pf);
+  boxM(B, M, -14, 21.9, 0, 19, 0.35, Wd - 0.6, slv, 11);
+  for (const z of [-1, 1]) boxM(B, M, -14, 23, z * (Wd - 0.6), 19, 0.9, 0.35, slv2, 11);
+  // 屋根のはしご
+  for (const z of [4.4, 9]) beamX(B, M, -L + 1, 24.6, z, M, 4, 24.6, z, 0.5, slv, 11);
+  for (let i = 0; i < 9; i++) beamX(B, M, -30 + i * 4, 24.6, 4.4, M, -30 + i * 4, 24.6, 9, 0.32, slv, 11);
+  // ホースの束
+  for (const x of [-27, -20, -13])
+    cylZ(
+      B,
+      mulM(M, mulM(trM(x, 23.8, -7), rotX(Math.PI / 2, 0, 0))),
+      0,
+      0,
+      0,
+      2.7,
+      1.1,
+      C('#e6dcc0'),
+      C('#b9ad8a'),
+      12
+    );
+  // 前のグリル・バンパー・後ろの手すり
+  boxM(B, M, L + 0.05, 9.4, 0, 0.12, 1.9, 6.4, blk);
+  for (let i = 0; i < 4; i++) boxM(B, M, L + 0.16, 8.1 + i * 0.9, 0, 0.1, 0.16, 6.2, CHROME, 11);
+  boxM(B, M, L + 0.8, 5.2, 0, 1.1, 1.5, Wd, wht);
+  boxM(B, M, L + 0.1, 13.4, 0, 0.12, 0.9, 3.2, C('#e8c14a'), 11);
+  boxM(B, M, -L - 0.9, 4.6, 0, 0.9, 0.4, Wd - 1, slv2);
+  boxM(B, M, -L - 0.12, 14, 0, 0.12, 6, Wd - 4, slv, 11);
+  if (!dead) lightBar(B, M, 20.5, 25.2, Wd - 0.6, v, dead);
+  // 放水砲：照準の向きへ回る
+  if (!dead) {
+    let T = mulM(M, mulM(trM(1.5, 22, 0), yawM(v.aimOff || 0, 0, 0, 0)));
+    cyl2(B, T);
+    T = mulM(T, rotZ(0.28 + clamp((v.aimP || 0) * 0.8, -0.2, 0.5), 0, 9));
+    beamX(B, T, -2, 9, 0, T, 9, 9, 0, 1.5, C('#c0c6cb'), 11);
+    beamX(B, T, 9, 9, 0, T, 13, 9, 0, 2.1, C('#2b2e33'), 5);
+    beamX(B, T, 12.6, 9, 0, T, 13.4, 9, 0, 2.4, C('#d4af37'), 11);
+  }
+}
+function cyl2(B, T) {
+  boxM(B, T, 0, 3.6, 0, 1.6, 3.8, 1.6, C('#8d959c'), 11);
+  boxM(B, T, 0, 8.2, 0, 2.3, 1.6, 2.1, C('#d3231f'), 11);
+}
+
+// 3D：徒歩の自分・止めた車の目印・検問・消防士の放水・黒塗りハイヤー
+function drawFootMe3D(B, hi) {
+  if (!isFoot() || player.hidden || player.dead) return;
+  const q = footMe();
+  human3D(B, q, false, 40, hi);
+  pedShadow(ALP, q.x, q.y, 5, blockAt(q.x, q.y) ? 1.12 : 0.38, 0.32);
+}
+function drawChaos3D(B, R_, U_, vis) {
+  const T = G.time;
+  const v = FOOT.car;
+  if (v && isFoot()) {
+    const y = 36 + Math.sin(T * 4) * 3;
+    cyl(ADD, v.x, v.y, y, y + 7, 0.4, 3.4, [1, 0.8, 0.15, 0.45], 8, 2, false);
+    ring(ADD, v.x, v.y, 0.8, 30, 34, [1, 0.85, 0.2, 0.5], 2, 24);
+  }
+  for (const q of RAID.foes)
+    if (q.foe && !q.gone && vis(q.x, q.y, 900) >= 0) {
+      ring(ADD, q.x, q.y, 1.3, 8, 10, [1, 0.25, 0.2, 0.75], 2, 16);
+      const u = clamp(q.hp / 100, 0, 1);
+      bill(ADD, q.x, 25, q.y, 1.6 + u * 2, [1, 0.3 + 0.4 * u, 0.2, 0.7], 2, R_, U_);
+    }
+  for (const c of CHK) {
+    if (vis(c.x, c.y, 1600) < 0) continue;
+    const M = yawM(c.v ? Math.PI / 2 : 0, c.x, 0.3, c.y),
+      bl = (T * 3) % 1 < 0.5;
+    for (const s of [-1, 1])
+      for (let k = 0; k < 6; k++) {
+        const x = s * (22 + k * 11);
+        for (const z of [-26, 26])
+          if (k % 2 === (z > 0 ? 0 : 1))
+            hexa(
+              B,
+              M,
+              x - 1.6,
+              x + 1.6,
+              z - 1.6,
+              z + 1.6,
+              x - 0.4,
+              x + 0.4,
+              z - 0.4,
+              z + 0.4,
+              0,
+              6,
+              C('#ff6d00'),
+              5
+            );
+      }
+    for (const z of [-46, 46]) {
+      boxM(B, M, 0, 9, z, 0.6, 9, 0.6, C('#3a3f45'));
+      boxM(B, M, 0, 19, z, 1, 4, 8, C('#15489e'), 5);
+      boxM(B, M, 0, 19, z, 1.2, 1, 6.2, C('#ffffff'), 2);
+      boxM(B, M, 0, 24, z, 1, 1, 1, bl ? C('#ff2a2a') : C('#5a1010'), 2);
+    }
+    if (hyp(c.x - player.x, c.y - player.y) > 140)
+      beam(ADD, c.x, 8, c.y, c.x, 90, c.y, 2.2, [0.3, 0.55, 1, 0.25], 2);
+  }
+  // 消火に加わった消防士
+  for (const t of FT)
+    if (t.man && vis(t.v.x, t.v.y, 900) >= 0) {
+      const q =
+        t.ped ||
+        (t.ped = {
+          seed: 0.4,
+          h: 1.02,
+          state: 'gun',
+          anim: 0,
+          sk: '#e9c39b',
+          lk: {
+            hd: 'helmet',
+            hc: '#e8c14a',
+            sk: '#e9c39b',
+            bd: 'vest',
+            c1: '#c96a1a',
+            c2: '#2b2b2f',
+            c3: '#e8e14a',
+            it: 'pistolH',
+            sc: [1, 1]
+          }
+        });
+      q.x = t.v.x;
+      q.y = t.v.y;
+      q.a = t.v.a;
+      human3D(B, q, false, 90, false);
+    }
+}
+// 黒塗りハイヤー・社長専用車（役職で解放。オリジナルのデザイン）
+function hireModel(B, v, M, st, dead) {
+  const boss = v.spec.boss,
+    L = v.spec.l / 2,
+    Wd = v.spec.w / 2,
+    paint = dead ? CHAR : CS_(C(boss ? '#f0ece0' : paintHex('hire', '#0d0e12')), 1 - st * 0.045),
+    trim = boss ? GOLD : CHROME;
+  const o = {
+    L,
+    Wd,
+    top: 10.8,
+    cab0: -L * 0.6,
+    cab1: L * 0.2,
+    roof: 16.2,
+    sr: 5,
+    sf: 6.4,
+    wr: 4.4,
+    rideY: 3,
+    paint,
+    lower: boss && !dead ? C('#7a5a1c') : null,
+    tint: 1,
+    plate: PLATEG,
+    dualEx: 1
+  };
+  carBody(B, M, v, o, st, dead);
+  if (dead) return;
+  for (const z of [-1, 1]) {
+    boxM(B, M, 0, 9.6, z * (Wd + 0.1), L - 1.5, 0.28, 0.1, trim, 11);
+    boxM(B, M, 0, 4.4, z * (Wd + 0.1), L - 2, 0.3, 0.1, trim, 11);
+  }
+  for (let k = -4; k <= 4; k++) boxM(B, M, L + 0.35, 7.2, k * 0.95, 0.12, 1.7, 0.16, trim, 11);
+  boxM(B, M, -1, 17.7, 0, 1.5, 0.7, 3, C(boss ? '#ffd76a' : '#fff4dc'), 12); // 小さな行灯
+  if (boss)
+    for (const z of [-1, 1]) {
+      boxM(B, M, L - 3, 14.5, z * (Wd - 1), 0.15, 3.6, 0.15, GOLD, 11);
+      boxM(B, M, L - 4.6, 16.6, z * (Wd - 1), 1.6, 1.1, 0.08, C('#b71c1c'), 2);
+    }
 }
 
 // JPNタクシーの3Dモデル
@@ -35740,6 +39777,7 @@ function gatherLights(T) {
     }
     cand[i] = e;
   };
+  fireLights(add); // 燃えている建物の明かり
   for (const v of vehicles) {
     if ((v.siren || v.sirenL) && !v.dead && !v.fallen) {
       const k = 0.55 + 0.45 * Math.cos(((G.time * 3.2 + v.seed) % 1) * 12.566);
@@ -37265,6 +41303,7 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyB' && !e.repeat) bribe();
   if (e.code === 'KeyV' && !e.repeat) camReset();
   if (e.code === 'KeyM' && !e.repeat) toggleBigMap();
+  if (e.code === 'KeyG' && !e.repeat) footToggle();
   if ((e.code === 'KeyN' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') && !e.repeat) useBoost();
   if (e.code === 'KeyR' && player) {
     player.aimT = 0;
@@ -37447,6 +41486,7 @@ const AIMTAP = {
     'bribeBtn',
     'pauseBtn',
     'viewBtn',
+    'footBtn',
     'mmHit'
   ]
 };
@@ -37626,6 +41666,10 @@ addEventListener('gamepadconnected', e => {
   );
 });
 function readInput(dt) {
+  if (isFoot() && !player.dead) {
+    footInput(dt); // 徒歩（sim/foot.js）
+    return;
+  }
   const kbS = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0);
   if (kbS !== 0) {
     const rate = Math.sign(kbS) !== Math.sign(kbSteer) && kbSteer !== 0 ? 10 : 6.5;
@@ -37698,6 +41742,7 @@ function readInput(dt) {
     if (edge(9) && G.started) togglePause();
     if (edge(2)) cycleTod();
     if (edge(12) && G.started) useBoost(); // 十字キー上：ブースト
+    if (edge(13) && G.started) footToggle(); // 十字キー下：降りる・乗る
     if (edge(8)) toggleBigMap(); // Select（ビュー）：全体マップ
     G.gpFire = bv(4) > 0.5 ? 1 : 0;
     const rx = gp.axes[2] || 0,
@@ -37972,12 +42017,13 @@ function buildVsel() {
     const s = VEH[k];
     const d = document.createElement('div');
     d.className = 'vc' + (k === G.vehKey ? ' sel' : '');
+    const lock = s.rk > (G.rank || 0);
     const spot = !vehPickable(k); // 馬・ヘリ：ゲーム中にその場所でだけ乗れる
     if (spot) d.className += ' spot';
     const hpMax = VEH.tank.hp,
       str = s.inv ? 100 : Math.sqrt(s.hp / hpMax) * 100,
       tag = spot
-        ? `<span class="vtag b">${k === 'heli' ? 'ヘリポート' : '馬小屋'}</span>`
+        ? `<span class="vtag b">${lock ? '🔒' + JOBS[s.rk].n : k === 'heli' ? 'ヘリポート' : '馬小屋'}</span>`
         : s.isYoko
           ? '<span class="vtag">無敵</span>'
           : s.isRick
@@ -37990,8 +42036,9 @@ function buildVsel() {
     d.onclick = () => {
       if (spot) {
         SND.click();
-        $('menuSub').innerHTML =
-          k === 'heli'
+        $('menuSub').innerHTML = lock
+          ? `💼 ${s.name}は、<b>${JOBS[s.rk].n}</b>に昇進すると乗れるようになります（いま ${rkNow().n}）。昇進の条件は📖スタンプ帳の「人事」で確認できます。`
+          : k === 'heli'
             ? '🚁 ヘリコプターは、走っている途中で<b>ヘリポート</b>（ミニマップの黄色の H。北西と南東）に入って止まると乗り換えられます。'
             : '🐎 馬は、走っている途中で<b>馬小屋</b>（ミニマップの茶色の丸。北東と南西）の放牧場で止まると乗り換えられます。';
         return;
@@ -38140,7 +42187,7 @@ $('bribeBtn').addEventListener('click', e => {
   bribe();
   e.currentTarget.blur();
 });
-for (const id of ['cheatBtn', 'boostBtn', 'bribeBtn', 'pauseBtn', 'viewBtn'])
+for (const id of ['cheatBtn', 'boostBtn', 'bribeBtn', 'pauseBtn', 'viewBtn', 'footBtn'])
   $(id).addEventListener('pointerdown', e => e.stopPropagation());
 // 右上のミニマップ：タップで東京全体マップを一時展開（照準・視点・拡大の指には使わない）
 $('mmHit').addEventListener('pointerdown', e => {
@@ -38166,7 +42213,11 @@ $('startBtn').onclick = e => {
   } else {
     // 大破中でも「車両を変えて続ける」から確実に新車で再開できるように
     if (player.dead) respawn();
-    else if (player.spec !== VEH[G.vehKey]) {
+    else if (isFoot()) {
+      const v = FOOT.car; // 徒歩で一時停止していた：車を選び直したときだけ乗せ直す
+      if (!v || v.spec !== VEH[G.vehKey])
+        newPlayer(v ? v.x : player.x, v ? v.y : player.y, v ? v.a : player.a);
+    } else if (player.spec !== VEH[G.vehKey]) {
       const o = player;
       newPlayer(o.x, o.y, o.a);
     }
@@ -38188,6 +42239,10 @@ $('startBtn').onclick = e => {
   e && e.currentTarget && e.currentTarget.blur && e.currentTarget.blur();
 };
 $('pauseBtn').onclick = () => togglePause();
+$('footBtn').onclick = e => {
+  footToggle();
+  e.currentTarget.blur();
+};
 // 一時停止メニュー：終了してホームへ（誤操作防止のため2回押しで確定）
 var quitT = 0;
 function quitReset() {
@@ -38261,7 +42316,7 @@ document.addEventListener('fullscreenchange', () => {
 });
 document.addEventListener('webkitfullscreenchange', () => setTimeout(resize, 120));
 function togglePause() {
-  if (!$('result').hidden) return;
+  if (!$('result').hidden || !$('choice').hidden) return;
   if (!$('menu').hidden) {
     $('startBtn').click();
     return;
@@ -38328,8 +42383,12 @@ function refreshExtras() {
   $('daily').innerHTML =
     `<span>📅 今日のお題</span><b>${D.t}</b><i>${D.done ? '✅ 達成' : `${Math.min(D.n, D.g).toLocaleString()} / ${D.g.toLocaleString()}`}</i>`;
   $('daily').classList.toggle('done', D.done);
+  const M = PG.mon;
+  if (G.mode === 'shift')
+    $('modeInfo').innerHTML +=
+      `　💼 <b>${rkNow().n}</b>・${M.n}か月目 ${M.k}/${MONTHC.shifts}回（ノルマ ${yen(M.s)} / ${yen(rkNow().quota)}）`;
   $('mBank').textContent = '🏦 ' + yen(PG.bank);
-  $('mTitle').textContent = titleName() ? '🎖 ' + titleName() : '';
+  $('mTitle').textContent = '💼 ' + rkNow().n + (titleName() ? '　🎖 ' + titleName() : '');
 }
 // ===== ガレージ
 let gvk = 'taxi';
@@ -38345,7 +42404,7 @@ function drawGarage() {
   const row = part => {
     const U = UPG[part],
       lv = upgLv(gvk, part);
-    if (part === 'body' && !BASEHP[gvk])
+    if (part === 'body' && !hasHP(gvk))
       return `<div class="grow"><span>${U.ic} ${U.n}</span><em>大破しないので不要</em></div>`;
     const c = UPG.cost[lv];
     return `<div class="grow"><span>${U.ic} ${U.n} <i class="lv">${'■'.repeat(lv)}${'□'.repeat(3 - lv)}</i><em>${U.d}（1段階ごと）</em></span>${
@@ -38354,17 +42413,18 @@ function drawGarage() {
         : '<b class="mx">MAX</b>'
     }</div>`;
   };
-  const buy = (own, c) => (own ? '' : `<small>${yen(c)}</small>`);
+  const lk = r => r > (G.rank || 0), // 役職がまだ足りない（役職で解放される品）
+    buy = (own, c, r) => (own ? '' : `<small>${lk(r) ? '🔒' + JOBS[r].n + 'で解放' : yen(c)}</small>`);
   $('garageBody').innerHTML =
     `<div class="xh"><h2>🔧 ガレージ</h2><b>🏦 ${yen(PG.bank)}</b><button class="b xc" data-close="1">✕</button></div>
 <div class="gtabs">${keys.map(k => `<button class="b${k === gvk ? ' on' : ''}" data-v="${k}">${VEH[k].name}</button>`).join('')}</div>
-<div class="gcar">${THUMBS[gvk] ? `<img src="${THUMBS[gvk]}" alt="">` : ''}<div><b>${s.name}</b><br>最高 ${Math.round(topSp(s) * KMH)}km/h${BASEHP[gvk] ? `<br>大破まで ${s.hp}回` : ''}</div></div>
+<div class="gcar">${THUMBS[gvk] ? `<img src="${THUMBS[gvk]}" alt="">` : ''}<div><b>${s.name}</b><br>最高 ${Math.round(topSp(s) * KMH)}km/h${hasHP(gvk) ? `<br>大破まで ${s.hp}回` : ''}</div></div>
 ${row('engine')}${row('tire')}${row('body')}
 ${
   PAINTABLE.includes(gvk)
     ? `<div class="sect">塗装（買った色はどの車にも使える）</div><div class="gsw">${PAINTS.map(p => {
         const own = PG.own.includes(p[0]);
-        return `<button class="b${pn === p[0] ? ' on' : ''}" data-p="${p[0]}"${!own && PG.bank < p[3] ? ' disabled' : ''}><i style="background:${p[2] || VBASE[gvk].color}"></i>${p[1]}${buy(own, p[3])}</button>`;
+        return `<button class="b${pn === p[0] ? ' on' : ''}" data-p="${p[0]}"${!own && (PG.bank < p[3] || lk(p[4])) ? ' disabled' : ''}><i style="background:${p[2] || VBASE[gvk].color}"></i>${p[1]}${buy(own, p[3], p[4])}</button>`;
       }).join('')}</div>`
     : ''
 }
@@ -38372,7 +42432,7 @@ ${
   gvk === 'taxi'
     ? `<div class="sect">屋根の行灯（JPNタクシー）</div><div class="gsw">${LAMPS_T.map(p => {
         const own = PG.lamps.includes(p[0]);
-        return `<button class="b${PG.lamp === p[0] ? ' on' : ''}" data-l="${p[0]}"${!own && PG.bank < p[2] ? ' disabled' : ''}>${p[1]}${buy(own, p[2])}</button>`;
+        return `<button class="b${PG.lamp === p[0] ? ' on' : ''}" data-l="${p[0]}"${!own && (PG.bank < p[2] || lk(p[3])) ? ' disabled' : ''}>${p[1]}${buy(own, p[2], p[3])}</button>`;
       }).join('')}</div>`
     : ''
 }
@@ -38404,7 +42464,7 @@ function garageAct(b) {
   } else if (d.p) {
     const q = PAINTS.find(p => p[0] === d.p);
     if (!PG.own.includes(q[0])) {
-      if (PG.bank < q[3]) return;
+      if (PG.bank < q[3] || q[4] > (G.rank || 0)) return;
       PG.bank -= q[3];
       PG.own.push(q[0]);
       SND.cash();
@@ -38414,7 +42474,7 @@ function garageAct(b) {
   } else if (d.l) {
     const q = LAMPS_T.find(p => p[0] === d.l);
     if (!PG.lamps.includes(q[0])) {
-      if (PG.bank < q[2]) return;
+      if (PG.bank < q[2] || q[3] > (G.rank || 0)) return;
       PG.bank -= q[2];
       PG.lamps.push(q[0]);
       SND.cash();
@@ -38437,8 +42497,8 @@ function openBook() {
     n = LANDMARKS.filter(L => PG.stamps[L.key]).length,
     g = k => (S[k] || 0).toLocaleString();
   $('bookBody').innerHTML =
-    `<div class="xh"><h2>📖 スタンプ帳</h2><b>${n}/${LANDMARKS.length}</b><button class="b xc" data-close="1">✕</button></div>
-<div class="dim" style="font-size:11px">お客さんを乗せて名所の前を通ると押せる。全部集めると貯金 +${yen(STAMP_ALL)}</div>
+    `<div class="xh"><h2>📖 スタンプ帳・人事</h2><b>${n}/${LANDMARKS.length}</b><button class="b xc" data-close="1">✕</button></div>
+${rankInfoHTML()}<div class="sect">名所スタンプ</div><div class="dim" style="font-size:11px">お客さんを乗せて名所の前を通ると押せる。全部集めると貯金 +${yen(STAMP_ALL)}</div>
 <div class="stamps">${LANDMARKS.map(L => {
       const d = PG.stamps[L.key];
       return `<div class="${d ? 'on' : ''}"><b>${d ? '済' : '？'}</b>${L.name}${d ? `<small>${((d / 100) | 0) % 100}/${d % 100}</small>` : ''}</div>`;
@@ -38447,7 +42507,7 @@ function openBook() {
       const on = PG.titles.includes(t[0]);
       return `<button class="b${on ? '' : ' lock'}${PG.title === t[0] ? ' on' : ''}" data-t="${t[0]}"${on ? '' : ' disabled'}>${on ? '🎖 ' + t[1] : '🔒 ？？？'}<small>${t[4]}${on ? '' : `（${Math.min(S[t[2]] || 0, t[3])}/${t[3]}）`}</small></button>`;
     }).join('')}</div>
-<div class="sect">通算の記録</div><table><tr><td>運んだ人数</td><td>${g('rides')} 人</td></tr><tr><td>売上</td><td>¥${g('sales')}</td></tr><tr><td>★5</td><td>${g('s5')} 回</td></tr><tr><td>無事故の連続（最高）</td><td>${g('safeBest')} 人</td></tr><tr><td>💨すり抜け / 🌀ドリフト / 🛫ジャンプ</td><td>${g('nm')} / ${g('drift')} / ${g('jump')}</td></tr><tr><td>特別なお客さん</td><td>${g('vip')} 人</td></tr><tr><td>ライバルに勝った数</td><td>${g('rival')}</td></tr><tr><td>営業回数</td><td>${g('shift')} 回${PG.shift ? `（最高 ${yen(PG.shift.s)}・${PG.shift.r}）` : ''}</td></tr></table>`;
+<div class="sect">通算の記録</div><table><tr><td>運んだ人数</td><td>${g('rides')} 人</td></tr><tr><td>売上</td><td>¥${g('sales')}</td></tr><tr><td>★5</td><td>${g('s5')} 回</td></tr><tr><td>無事故の連続（最高）</td><td>${g('safeBest')} 人</td></tr><tr><td>💨すり抜け / 🌀ドリフト / 🛫ジャンプ</td><td>${g('nm')} / ${g('drift')} / ${g('jump')}</td></tr><tr><td>特別なお客さん</td><td>${g('vip')} 人</td></tr><tr><td>ライバルに勝った数</td><td>${g('rival')}</td></tr><tr><td>襲撃を切り抜けた</td><td>${g('raidWin')} 回</td></tr><tr><td>営業回数</td><td>${g('shift')} 回${PG.shift ? `（最高 ${yen(PG.shift.s)}・${PG.shift.r}）` : ''}</td></tr></table>`;
   $('book').hidden = false;
 }
 $('bookBody').addEventListener('click', e => {
@@ -38482,6 +42542,14 @@ function updateXbar() {
       `<span class="cb">🔥 ${G.combo}連続<b>${comboMult(G.combo) > 1 ? '×' + comboMult(G.combo) : ''}</b></span>`
     );
   if (EV.k) a.push(`<span class="ev">${EVENTS[EV.k].ic} ${EVENTS[EV.k].n}<b>${Math.ceil(EV.t)}</b></span>`);
+  if (RAID.on && RAID.phase !== 'ask')
+    a.push(
+      `<span class="hot">⚔️ ${RAID.phase === 'fight' ? `敵 残り<b>${RAID.foes.filter(q => q.foe).length}人</b>` : RAID.k === 'rob' ? `振り落とせ <b>${Math.round(RAID.g)}%・${Math.max(0, Math.ceil(RAIDC.shake - RAID.t))}秒</b>` : `逃げ切れ <b>${Math.max(0, Math.ceil(RAIDC.flee - RAID.t))}秒</b>`}</span>`
+    );
+  if (isFoot())
+    a.push(
+      `<span class="${player.dmg > 60 ? 'hot' : ''}">❤️ <b>${Math.max(0, Math.round(100 - player.dmg))}</b></span>`
+    );
   if (ride.state === 'ride' && ride.vip) {
     const V = VIPS[ride.vip];
     a.push(
@@ -38494,7 +42562,17 @@ function updateXbar() {
             ? `衝突 <b>${ride.hits || 0}/1</b>`
             : ride.vip === 'idol'
               ? `注目度 <b>${Math.round(ride.att)}%</b>`
-              : `立ち寄り <b>${ride.stopN + 1}/${ride.stops.length}</b>`
+              : ride.vip === 'yakuza'
+                ? '幹部を目的地へ'
+                : ride.vip === 'police'
+                  ? `違反 <b>${ride.cop || 0}/1</b>`
+                  : ride.vip === 'fire'
+                    ? ride.fireF && ride.fireF.st < 4
+                      ? `建物の強度 <b>${Math.round(ride.fireF.str)}%</b>`
+                      : '倒壊してしまった…'
+                    : ride.vip === 'flee'
+                      ? '遠くへ逃がせ！'
+                      : `立ち寄り <b>${ride.stopN + 1}/${ride.stops.length}</b>`
       }</span>`
     );
   }
@@ -38608,6 +42686,41 @@ window.__T = {
   AIMTAP,
   BIGMAP,
   PG,
+  FBS,
+  FCFG,
+  FT,
+  fbOK,
+  fbBlast,
+  fbHurt,
+  startFire,
+  firePlace,
+  ftSpawn,
+  lmFire,
+  LMF,
+  repairCost,
+  FOOT,
+  fbBlastF,
+  isOpen: (x, y) => (blockAt(x, y) ? 0 : 1) + (solidsNear(x, y, 20, tmpS2), tmpS2.some(o => x > o.x0 - 12 && x < o.x1 + 12 && y > o.y0 - 12 && y < o.y1 + 12) ? -2 : 0),
+  touch,
+  isFoot,
+  footToggle,
+  footEnter,
+  footFire,
+  RAID,
+  raidStart,
+  raidChoose,
+  JOBS,
+  rkSet,
+  careerShift,
+  repAdd,
+  demerit,
+  NEWS,
+  newsAdd,
+  TURF,
+  CHK,
+  vipWeight,
+  buildVsel,
+  vehPickable,
   SH,
   SHIFT,
   EV,
