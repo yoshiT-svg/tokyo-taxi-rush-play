@@ -2823,7 +2823,7 @@ body.tablet #msg {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='275288e1af';window.__BUILD=BUILD_ID;
+const BUILD_ID='1170dcf6dd';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -36771,6 +36771,27 @@ function ycabModel(B, v, M, st, dead, rot) {
   const ax = (o.cab0 + o.sr + o.cab1 - o.sf) / 2;
   hexa(B, M, ax - 2.6, ax + 2.6, -4.6, 4.6, ax - 1.8, ax + 1.8, -3.6, 3.6, o.roof + 0.8, o.roof + 4.2, C('#fff4dc'), 12);
   boxM(B, M, ax, o.roof + 2.4, 0, 2.65, 0.6, 4.65, C('#e65100'), 2);
+  // 作り込みの追加（JPNタクシーと同水準へ）：ドアの継ぎ目と取っ手、窓まわりのメッキ、
+  // 空車／賃走の表示、リアのメッキ帯とアンテナ
+  for (const z of [-1, 1]) {
+    for (const x of [5.2, -3, -13.5]) boxM(B, M, x, 8, z * (Wd + 0.02), 0.08, 3.6, 0.05, C('#8a6d00'));
+    for (const x of [2.5, -6]) boxM(B, M, x, 10, z * (Wd + 0.06), 0.9, 0.25, 0.08, CHROME, 11);
+    boxM(B, M, -2, 11.7, z * (Wd - 0.85), 14.5, 0.15, 0.12, CHROME, 11);
+  }
+  boxM(
+    B,
+    M,
+    5.4,
+    12.2,
+    -(Wd - 3.4),
+    0.4,
+    0.7,
+    1.8,
+    ride.state === 'ride' || ride.state === 'done' ? C('#30ff6a') : C('#ff2b2b'),
+    2
+  );
+  boxM(B, M, -L + 0.35, 9.8, 0, 0.15, 1, Wd - 2, CHROME, 11);
+  beamX(B, M, -L + 4, 16, -2, M, -L + 2.5, 19.4, -2, 0.18, MBLK);
 }
 
 // バイクの3Dモデル
@@ -40810,7 +40831,7 @@ const THUMB_CAM = {
   hummer: [11.5, 0.95],
   pickup: [10.5, 0.95],
   rick: [15, 0.9],
-  armor: [10.5, 0.95],
+  armor: [11.5, 0.95],
   hire: [9.8, 0.97],
   boss: [9.8, 0.97],
   heli: [10, 0.9]
