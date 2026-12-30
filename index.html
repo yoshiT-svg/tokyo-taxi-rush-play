@@ -2823,7 +2823,7 @@ body.tablet #msg {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='7af21ed75d';window.__BUILD=BUILD_ID;
+const BUILD_ID='5078ed4faa';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -4999,6 +4999,23 @@ const VEH = {
     hp: 14,
     color: '#1b2440',
     draw: 'taxi'
+  },
+  // イエローキャブ：ロゴ・ホーム画の顔の旧型セダン。見た目はレトロでも中身は現行最強クラス（ユーザー指示 2026-12-30・性能特化）
+  ycab: {
+    name: 'イエローキャブ',
+    sn: '黄タクシー',
+    l: 46,
+    w: 20,
+    max: 740,
+    acc: 480,
+    turn: 3.6,
+    grip: 9.2,
+    mass: 1,
+    hp: 16,
+    brk: 1.7,
+    color: '#f2b705',
+    draw: 'ycab',
+    ycab: 1
   },
   moto: {
     name: 'バイク',
@@ -31828,6 +31845,7 @@ function veh3Dm(B, v, lod) {
     if (
       !dead &&
       (dr === 'taxi' ||
+        dr === 'ycab' ||
         dr === 'hummer' ||
         dr === 'armor' ||
         dr === 'tank' ||
@@ -33860,6 +33878,7 @@ function gunLights(add) {
 // オーラの高さの目安（だいたい車体の高さ）
 const AURA_H = {
   taxi: 26,
+  ycab: 24,
   moto: 28,
   super: 19,
   hummer: 30,
@@ -34883,6 +34902,7 @@ const VEYE = {
   tank: [-3, 24.5, 0],
   heli: [12, 11, 0], // ヘリは操縦席から。高さは機体の高度に足す
   taxi: [2, 15.5, -2.5],
+  ycab: [2, 15.5, -2.5],
   pickup: [3, 18.5, -3],
   armor: [5, 22, -3],
   rick: [12, 15, 0], // 人力車は引き手の目線
@@ -36295,6 +36315,7 @@ function playerModel(B, v, M, st, dead) {
     rot = v.wrot || 0;
   if (v.spec.hire) hireModel(B, v, M, st, dead);
   else if (k === 'taxi') jpnTaxi(B, v, M, st, dead, rot);
+  else if (k === 'ycab') ycabModel(B, v, M, st, dead, rot);
   else if (k === 'moto') sportBike(B, v, M, st, dead, rot);
   else if (k === 'hummer') hummer(B, v, M, st, dead, rot);
   else if (k === 'super') superCar(B, v, M, st, dead, rot);
@@ -36709,6 +36730,47 @@ function jpnTaxi(B, v, M, st, dead, rot) {
     ); // 空車/賃走 表示
   hoodFlip(B, M, 6.5, L - 1.2, 11.6, Wd, P_, st, dead);
   dentsDraw(B, M, v, 11.6, Wd);
+}
+
+// イエローキャブの3Dモデル（旧型セダン：角張ったボディ、メッキバンパー、赤い帯、フェンダーミラー）
+function ycabModel(B, v, M, st, dead, rot) {
+  const L = v.spec.l / 2,
+    Wd = v.spec.w / 2,
+    dirt = 1 - st * 0.045;
+  const paint = dead ? CHAR : CS_(C(paintHex('ycab', '#f2b705')), dirt);
+  const o = {
+    L,
+    Wd,
+    top: 10.6,
+    cab0: -L * 0.55,
+    cab1: L * 0.15,
+    roof: 16,
+    sr: 4.6,
+    sf: 6,
+    wr: 4.4,
+    rideY: 3,
+    paint,
+    plate: PLATEG,
+    dualEx: 1
+  };
+  carBody(B, M, v, o, st, dead);
+  if (dead) return;
+  // 赤い帯（側面）とメッキのモール
+  for (const z of [-1, 1]) {
+    boxM(B, M, 0, 8.2, z * (Wd + 0.08), L - 1, 1.1, 0.06, C('#c1272d'), 5);
+    boxM(B, M, 0, 4.6, z * (Wd + 0.1), L - 2, 0.3, 0.1, CHROME, 11);
+    // フェンダーミラー（旧型の味）
+    boxM(B, M, L - 5.5, 12.4, z * (Wd - 0.7), 0.5, 1.1, 0.5, MBLK);
+    boxM(B, M, L - 5.2, 13.4, z * (Wd - 0.4), 0.7, 0.6, 0.4, MBLK);
+  }
+  // メッキバンパー（前後）とグリル
+  boxM(B, M, L + 0.5, 5.4, 0, 0.7, 2.2, Wd - 1, CHROME, 11);
+  boxM(B, M, -L - 0.5, 5.4, 0, 0.7, 2.2, Wd - 1, CHROME, 11);
+  for (let k = -4; k <= 4; k++) boxM(B, M, L + 0.35, 7.4, k * 0.95, 0.12, 1.6, 0.16, CHROME, 11);
+  // 行灯（屋根の中央。NPCタクシーと同じ形で、帯はオレンジ）
+  const ax = (o.cab0 + o.sr + o.cab1 - o.sf) / 2;
+  hexa(B, M, ax - 2.6, ax + 2.6, -4.6, 4.6, ax - 1.8, ax + 1.8, -3.6, 3.6, o.roof + 0.8, o.roof + 4.2, C('#fff4dc'), 12);
+  boxM(B, M, ax, o.roof + 2.4, 0, 2.65, 0.6, 4.65, C('#e65100'), 2);
 }
 
 // バイクの3Dモデル
@@ -44431,7 +44493,9 @@ function buildVsel() {
             ? '<span class="vtag">無敵</span>'
             : k === 'tank'
               ? '<span class="vtag r">主砲</span>'
-              : '';
+              : s.ycab
+                ? '<span class="vtag r">最強</span>'
+                : '';
     d.dataset.k = k;
     d.innerHTML = `${THUMBS[k] ? `<img class="vth" src="${THUMBS[k]}" alt="">` : thumbPending(k) ? '<div class="vth vph"></div>' : ''}<div class="nm${s.name.length > 6 ? ' ln' : ''}">${s.name}${tag}</div><div class="st2"><span>速度</span><div class="bar"><i style="width:${Math.min(100, (s.max / VMAXN) * 100)}%"></i>${topSp(s) > s.max ? `<i class="ext" style="left:${(s.max / VMAXN) * 100}%;width:${((topSp(s) - s.max) / VMAXN) * 100}%"></i>` : ''}</div><b class="kmh">${Math.round(topSp(s) * KMH)}</b></div><div class="st2"><span>強度</span><div class="bar"><i style="width:${str}%"></i></div></div><div class="st2"><span>加速</span><div class="bar"><i style="width:${Math.min(100, (s.acc / 470) * 100)}%"></i></div></div><div class="bst">BEST ${fmtT(G.best[k])}</div>`;
     d.onclick = () => {
