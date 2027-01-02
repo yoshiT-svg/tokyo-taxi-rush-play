@@ -2823,7 +2823,7 @@ body.tablet #msg {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='8be567483e';window.__BUILD=BUILD_ID;
+const BUILD_ID='fc9a1c52fb';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -4237,7 +4237,7 @@ for (const k of PARKS) {
 const LM = {
   near: 64, // 名所ブロックの外周からこの距離（px）以内を通れば「前を通った」（隣の道路の両車線が入る）
   hachiR: 190, // ハチ公像からこの距離（px）以内（スクランブル交差点が入る）
-  tip: 1500, // 名所1か所あたりのチップ（円）
+  tip: 2000, // 名所1か所あたりのチップ（円）
   score: 14, // 人力車：総合評価（100点満点）への加点（1か所あたり）
   extraT: 40, // 人力車：目標タイムに足す観光時間（秒、1か所あたり）→ 遠回りして遅れても減点されにくい
   star: 1 // 横綱：評価の★を1か所あたり何個上げるか
@@ -11145,7 +11145,7 @@ function rateYoko() {
   ][stars];
   if (cs.say) say = cs.say;
   if (lmb.n && !cs.vip) say = `${lmb.names}まで見られるなんて！横綱と東京観光、最高でした！`;
-  const tip = [0, 0, 300, 900, 2000, 4000][stars] + w * 250 + lmb.tip + cs.tip;
+  const tip = [0, 0, 500, 1500, 3000, 6000][stars] + w * 250 + lmb.tip + cs.tip;
   const pw = clamp((w / 10) * 100, 0, 100);
   const bar = (l, v, c) =>
     `<div style="display:flex;align-items:center;gap:6px;font-size:12px;margin:2px 0"><span style="width:62px">${l}</span><div style="flex:1;height:7px;background:rgba(255,255,255,.12);border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:${v | 0}%;background:${c}"></i></div><span style="width:30px;text-align:right">${v | 0}</span></div>`;
@@ -11232,12 +11232,18 @@ function rateRide(t, dmg) {
   const cs = custFinish(stars);
   if (cs.say) say = cs.say;
   if (lmb.n && stars >= 3 && !cs.vip) say = `${lmb.names}も見られて、最高の東京観光でした！`;
+  // 特別ボーナス: 長距離（3km以上で +¥1,000／5km以上で +¥2,500）と、★5かつ無事故のパーフェクト（+¥1,500）
+  const kmM = ride.meter * PX2M;
+  const longB = kmM >= 5000 ? 2500 : kmM >= 3000 ? 1000 : 0;
+  const perfB = stars === 5 && !crash ? 1500 : 0;
   const tip =
-    [0, 0, 0, 200, 500, 1000][stars] +
-    (veryFast ? 500 : 0) +
+    [0, 0, 300, 800, 1500, 3000][stars] +
+    (veryFast ? 1000 : 0) +
     (ty === 'hurry' && fast ? 300 : 0) +
     lmb.tip +
-    cs.tip;
+    cs.tip +
+    longB +
+    perfB;
   const bar = (l, v, c) =>
     `<div style="display:flex;align-items:center;gap:6px;font-size:12px;margin:2px 0"><span style="width:62px">${l}</span><div style="flex:1;height:7px;background:rgba(255,255,255,.12);border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:${v | 0}%;background:${c}"></i></div><span style="width:30px;text-align:right">${v | 0}</span></div>`;
   const typeName = CT.name;
@@ -11246,7 +11252,14 @@ function rateRide(t, dmg) {
     tip,
     say,
     typeName,
-    rows: cs.rows,
+    rows:
+      cs.rows +
+      (longB
+        ? `<tr><td>🛣 ロングボーナス</td><td style="color:#ffe082">+¥${longB.toLocaleString()}</td></tr>`
+        : '') +
+      (perfB
+        ? `<tr><td>🏆 パーフェクトボーナス</td><td style="color:#ffe082">+¥${perfB.toLocaleString()}</td></tr>`
+        : ''),
     bars:
       bar('スピード', sp, 'linear-gradient(90deg,#29b6f6,#4dd0e1)') +
       bar('安全', safe, 'linear-gradient(90deg,#66bb6a,#c0ca33)') +
